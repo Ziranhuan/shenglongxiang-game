@@ -1,0 +1,259 @@
+﻿======================================================================
+背景图使用分析 (backgrounds/)
+======================================================================
+  UNUSED    ch2_old_street_arch.png
+  USED      ch2_title_card.png
+  USED      food_craft.png
+  UNUSED    old_warehouse.png
+  UNUSED    opera_stage.png
+  UNUSED    riverside_wharf.png
+  USED      shop_exterior.png
+  USED      shop_interior.png
+  USED      shop_window.png
+  UNUSED    steamer_marking.png
+  USED      street.png
+  UNUSED    tea_house.png
+  UNUSED    umbrella_shop.png
+
+======================================================================
+立绘使用分析 (portraits/)
+======================================================================
+  UNUSED    black_glove_back.png
+  UNUSED    black_glove_far_silhouette.png
+  UNUSED    black_glove_hand_closeup.png
+  UNUSED    black_glove_silhouette.png
+  UNUSED    chapter1_01_steamer.png
+  UNUSED    chapter1_02_grandpa_xiaoman.png
+  UNUSED    chapter1_03_xiaoman_open_shop.png
+  UNUSED    lin_grandpa_calm.png
+  UNUSED    lin_grandpa_examining.png
+  UNUSED    lin_grandpa_focused.png
+  UNUSED    lin_grandpa_helpless.png
+  UNUSED    lin_grandpa_normal.png
+  USED      lin_grandpa_serious.png
+  UNUSED    lin_grandpa_smile.png
+  UNUSED    lin_xiaoman_alone.png
+  USED      lin_xiaoman_confused.png
+  UNUSED    lin_xiaoman_determined.png
+  USED      lin_xiaoman_normal.png
+  USED      lin_xiaoman_roll_sleeves.png
+  UNUSED    lin_xiaoman_side.png
+  USED      lin_xiaoman_urgent.png
+  UNUSED    qiu_apo_budong.png
+  UNUSED    qiu_apo_danxin.png
+  UNUSED    qiu_apo_duding.png
+  UNUSED    qiu_apo_huainian.png
+  UNUSED    qiu_apo_huishou.png
+  UNUSED    qiu_apo_kanxiangjiaoluo.png
+  UNUSED    qiu_apo_pingjing.png
+  UNUSED    qiu_apo_taochujiuzhi.png
+  USED      qiu_apo_wenhe.png
+  USED      qiu_apo_xinwei.png
+  USED      qiu_apo_zhengzhong.png
+  UNUSED    xiaohe9.png
+  UNUSED    zhu_xiaohe_clever.png
+  UNUSED    zhu_xiaohe_normal.png
+  UNUSED    zhu_xiaohe_urgent.png
+  UNUSED    修伞老金专注工作.png
+  UNUSED    修伞老金冷淡防备.png
+  UNUSED    修伞老金惊讶停顿.png
+  UNUSED    修伞老金松动.png
+  UNUSED    修伞老金释然.png
+  USED      免费午场账册.png
+  USED      兴奋剪影.png
+  USED      刻字伞骨.png
+  USED      后台改建口供.png
+  UNUSED    复杂陈伯.png
+  UNUSED    失落剪影.png
+  USED      学生剪影.png
+  USED      屋檐老照片.png
+  UNUSED    工装剪影.png
+  UNUSED    平静陈伯.png
+  USED      微笑剪影.png
+  UNUSED    意外剪影.png
+  USED      戏台旧木签.png
+  UNUSED    摆手陈伯.png
+  USED      新茶壶口供.png
+  USED      旧节目单.png
+  USED      期待剪影.png
+  USED      未完工的伞.png
+  USED      林小满一愣.png
+  USED      林小满专注.png
+  USED      林小满低声念.png
+  USED      林小满低头.png
+  UNUSED    林小满催促.png
+  USED      林小满克制.png
+  USED      林小满决断.png
+  USED      林小满叫住对方.png
+  USED      林小满思索.png
+  USED      林小满思考.png
+  UNUSED    林小满惭愧.png
+  USED      林小满意外.png
+  UNUSED    林小满愤怒.png
+  UNUSED    林小满戒备.png
+  UNUSED    林小满担心.png
+  UNUSED    林小满握紧配方.png
+  UNUSED    林小满收好纸条.png
+  USED      林小满权衡.png
+  USED      林小满松气.png
+  USED      林小满歉意.png
+  UNUSED    林小满皱眉.png
+  USED      林小满直视.png
+  USED      林小满看钟.png
+  USED      林小满看面团.png
+  USED      林小满紧张.png
+  UNUSED    林小满翻牌.png
+  USED      林小满若有所思.png
+  USED      林小满认真.png
+  USED      林小满迟疑.png
+  USED      林小满震惊.png
+  UNUSED    林爷爷忍笑.png
+  UNUSED    林爷爷惊喜.png
+  USED      林爷爷欣慰.png
+  USED      林爷爷疲惫.png
+  USED      林爷爷示范.png
+  USED      林爷爷避而不答.png
+  USED      桐油铺闲话.png
+  UNUSED    欣慰陈伯.png
+  USED      每年寄伞口供.png
+  UNUSED    沉默陈伯.png
+  UNUSED    温和陈伯.png
+  USED      焦急剪影.png
+  USED      熏黑菜单碎片.png
+  UNUSED    犹豫剪影.png
+  UNUSED    犹豫陈伯.png
+  UNUSED    王伯（茶馆老板）坚决拒绝.png
+  UNUSED    王伯（茶馆老板）平静.png
+  UNUSED    王伯（茶馆老板）感动.png
+  UNUSED    王伯（茶馆老板）松动苦笑.png
+  UNUSED    王伯（茶馆老板）被戳穿的窘迫.png
+  UNUSED    祝小禾低声念.png
+  UNUSED    祝小禾大喊.png
+  UNUSED    祝小禾思索.png
+  UNUSED    祝小禾思考.png
+  UNUSED    祝小禾意外.png
+  UNUSED    祝小禾权衡.png
+  UNUSED    祝小禾看钟.png
+  UNUSED    祝小禾若有所思.png
+  UNUSED    祝小禾迟疑.png
+  UNUSED    笑着挥手剪影.png
+  UNUSED    第二张配方页奖励图.png
+  USED      认真剪影.png
+  USED      违约金欠条.png
+  UNUSED    陈班主圆滑寒暄.png
+  UNUSED    陈班主心虚.png
+  UNUSED    陈班主恼怒.png
+  UNUSED    陈班主正常.png
+  UNUSED    陈班主真诚.png
+  UNUSED    陈班主退让.png
+
+======================================================================
+总结
+======================================================================
+背景图: 6/13 (UNUSED: 7)
+立绘:   51/128 (UNUSED: 77)
+总计:   57/141
+
+===== 未用背景图（需要接入剧情）=====
+  - ch2_old_street_arch.png
+  - old_warehouse.png
+  - opera_stage.png
+  - riverside_wharf.png
+  - steamer_marking.png
+  - tea_house.png
+  - umbrella_shop.png
+
+===== 未用立绘（需要接入剧情）=====
+
+  [black_glove_黑手套]
+    - black_glove_back.png
+    - black_glove_far_silhouette.png
+    - black_glove_hand_closeup.png
+    - black_glove_silhouette.png
+
+  [chapter1_CG]
+    - chapter1_01_steamer.png
+    - chapter1_02_grandpa_xiaoman.png
+    - chapter1_03_xiaoman_open_shop.png
+
+  [lin_grandpa_林外公]
+    - lin_grandpa_calm.png
+    - lin_grandpa_examining.png
+    - lin_grandpa_focused.png
+    - lin_grandpa_helpless.png
+    - lin_grandpa_normal.png
+    - lin_grandpa_smile.png
+
+  [lin_xiaoman_林小满]
+    - lin_xiaoman_alone.png
+    - lin_xiaoman_determined.png
+    - lin_xiaoman_side.png
+
+  [qiu_apo_裘阿婆]
+    - qiu_apo_budong.png
+    - qiu_apo_danxin.png
+    - qiu_apo_duding.png
+    - qiu_apo_huainian.png
+    - qiu_apo_huishou.png
+    - qiu_apo_kanxiangjiaoluo.png
+    - qiu_apo_pingjing.png
+    - qiu_apo_taochujiuzhi.png
+
+  [xiaohe9_祝小禾CG]
+    - xiaohe9.png
+
+  [zhu_xiaohe_祝小禾]
+    - zhu_xiaohe_clever.png
+    - zhu_xiaohe_normal.png
+    - zhu_xiaohe_urgent.png
+
+  [其他]
+    - 修伞老金专注工作.png
+    - 修伞老金冷淡防备.png
+    - 修伞老金惊讶停顿.png
+    - 修伞老金松动.png
+    - 修伞老金释然.png
+    - 复杂陈伯.png
+    - 失落剪影.png
+    - 工装剪影.png
+    - 平静陈伯.png
+    - 意外剪影.png
+    - 摆手陈伯.png
+    - 林小满催促.png
+    - 林小满惭愧.png
+    - 林小满愤怒.png
+    - 林小满戒备.png
+    - 林小满担心.png
+    - 林小满握紧配方.png
+    - 林小满收好纸条.png
+    - 林小满皱眉.png
+    - 林小满翻牌.png
+    - 林爷爷忍笑.png
+    - 林爷爷惊喜.png
+    - 欣慰陈伯.png
+    - 沉默陈伯.png
+    - 温和陈伯.png
+    - 犹豫剪影.png
+    - 犹豫陈伯.png
+    - 王伯（茶馆老板）坚决拒绝.png
+    - 王伯（茶馆老板）平静.png
+    - 王伯（茶馆老板）感动.png
+    - 王伯（茶馆老板）松动苦笑.png
+    - 王伯（茶馆老板）被戳穿的窘迫.png
+    - 祝小禾低声念.png
+    - 祝小禾大喊.png
+    - 祝小禾思索.png
+    - 祝小禾思考.png
+    - 祝小禾意外.png
+    - 祝小禾权衡.png
+    - 祝小禾看钟.png
+    - 祝小禾若有所思.png
+    - 祝小禾迟疑.png
+    - 笑着挥手剪影.png
+    - 第二张配方页奖励图.png
+    - 陈班主圆滑寒暄.png
+    - 陈班主心虚.png
+    - 陈班主恼怒.png
+    - 陈班主正常.png
+    - 陈班主真诚.png
+    - 陈班主退让.png

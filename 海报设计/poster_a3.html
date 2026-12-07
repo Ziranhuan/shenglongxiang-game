@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>嵊笼乡：剡城寻味 — A3 项目展示海报</title>
+<style>
+  @font-face {
+    font-family: 'TsukuOldMin';
+    src: url('../%E5%B5%8A%E7%AC%BC%E4%B9%A1%EF%BC%9A%E5%89%A1%E5%9F%8E%E5%AF%BB%E5%91%B3%E7%AC%AC%E4%B8%80%E7%89%88/assets/fonts/TsukuOldMin_%E5%BA%B7%E7%86%99.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+
+  @font-face {
+    font-family: 'PosterSerif';
+    src: url('file:///C:/Windows/Fonts/NotoSerifSC-VF.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+
+  @font-face {
+    font-family: 'PosterSans';
+    src: url('file:///C:/Windows/Fonts/NotoSansSC-VF.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+
+  @page {
+    size: 297mm 420mm;
+    margin: 0;
+  }
+
+  :root {
+    --ink: #0d100c;
+    --ink-panel: #151913;
+    --ink-raised: #1c211a;
+    --paper: #f0e7d5;
+    --paper-dim: #cfc4ae;
+    --paper-faint: #989385;
+    --gold: #d4b678;
+    --gold-dim: #9c824e;
+    --gold-line: rgba(212, 182, 120, 0.28);
+    --vermilion: #a63a2e;
+    --vermilion-soft: rgba(166, 58, 46, 0.16);
+    --bamboo: #758c7a;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    width: 297mm;
+    height: 420mm;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'PosterSans', 'Microsoft YaHei', sans-serif;
+    overflow: hidden;
+  }
+
+  .poster {
+    width: 297mm;
+    height: 420mm;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 140mm 90mm at 78% 18%, rgba(212, 152, 74, 0.12), transparent 70%),
+      radial-gradient(ellipse 120mm 100mm at 18% 68%, rgba(117, 140, 122, 0.08), transparent 72%),
+      var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Subtle xuan-paper noise overlay */
+  .paper-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 25;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Outer Editorial Border + Corner Brackets */
+  .outer-frame {
+    position: absolute;
+    inset: 5.5mm;
+    border: 0.3mm solid rgba(212, 182, 120, 0.34);
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  .outer-frame::before {
+    content: "";
+    position: absolute;
+    inset: 1.4mm;
+    border: 0.18mm solid rgba(212, 182, 120, 0.15);
+  }
+
+  .corner {
+    position: absolute;
+    width: 5.5mm;
+    height: 5.5mm;
+    border-color: var(--gold);
+    border-style: solid;
+    z-index: 31;
+    pointer-events: none;
+  }
+  .corner.tl { top: 4.7mm; left: 4.7mm; border-width: 0.6mm 0 0 0.6mm; }
+  .corner.tr { top: 4.7mm; right: 4.7mm; border-width: 0.6mm 0.6mm 0 0; }
+  .corner.bl { bottom: 4.7mm; left: 4.7mm; border-width: 0 0 0.6mm 0.6mm; }
+  .corner.br { bottom: 4.7mm; right: 4.7mm; border-width: 0 0.6mm 0.6mm 0; }
+
+  /* =========================================================
+     BAND 1: FULL-BLEED CINEMATIC HERO (0 -> 146mm)
+     ========================================================= */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 144mm;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .hero-bg-wrap {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 34%;
+    transform: scale(1.07);
+    transform-origin: 48% 35%;
+    filter: contrast(1.06) saturate(1.04) brightness(0.92);
+  }
+
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(13, 16, 12, 0.94) 0%, rgba(13, 16, 12, 0.80) 36%, rgba(13, 16, 12, 0.34) 68%, rgba(13, 16, 12, 0.72) 100%),
+      linear-gradient(180deg, rgba(13, 16, 12, 0.74) 0%, rgba(13, 16, 12, 0.08) 28%, rgba(13, 16, 12, 0.14) 66%, rgba(13, 16, 12, 0.98) 98%, #0d100c 100%);
+  }
+
+  .hero-steam-glow {
+    position: absolute;
+    left: 118mm;
+    top: 40mm;
+    width: 120mm;
+    height: 90mm;
+    background: radial-gradient(circle, rgba(240, 231, 213, 0.13) 0%, rgba(212, 182, 120, 0.06) 42%, transparent 74%);
+    pointer-events: none;
+  }
+
+  .masthead {
+    position: absolute;
+    top: 9.5mm;
+    left: 13mm;
+    right: 13mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 2.6mm;
+    border-bottom: 0.22mm solid rgba(212, 182, 120, 0.32);
+    z-index: 6;
+  }
+
+  .masthead-left {
+    display: flex;
+    align-items: center;
+    gap: 2.5mm;
+    font-size: 8.6pt;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .masthead-badge {
+    display: inline-block;
+    padding: 0.7mm 2.2mm;
+    background: var(--vermilion);
+    color: #fbf5e9;
+    font-size: 7.8pt;
+    letter-spacing: 0.1em;
+    border-radius: 0.7mm;
+    font-weight: 700;
+  }
+
+  .masthead-right {
+    font-size: 8.4pt;
+    letter-spacing: 0.1em;
+    color: var(--paper-dim);
+  }
+
+  .masthead-right strong {
+    color: var(--paper);
+    font-weight: 700;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 5;
+    padding: 27mm 13mm 0 13mm;
+    width: 202mm;
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5mm;
+    font-size: 9pt;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 3.5mm;
+  }
+
+  .hero-kicker::before {
+    content: "";
+    width: 7mm;
+    height: 0.35mm;
+    background: var(--gold);
+  }
+
+  .title-lockup {
+    display: flex;
+    align-items: flex-start;
+    gap: 4.5mm;
+    margin-bottom: 2mm;
+  }
+
+  .main-title {
+    font-family: 'TsukuOldMin', 'PosterSerif', 'SimSun', serif;
+    font-size: 74pt;
+    line-height: 1.02;
+    color: #f6eedc;
+    letter-spacing: 0.04em;
+    text-shadow: 0 2mm 6mm rgba(0, 0, 0, 0.75);
+    font-weight: 700;
+  }
+
+  .cinnabar-seal {
+    margin-top: 3mm;
+    width: 11.5mm;
+    padding: 2mm 0.8mm;
+    background: var(--vermilion);
+    border: 0.35mm solid rgba(246, 238, 220, 0.45);
+    border-radius: 1mm;
+    box-shadow: 0 1.5mm 4mm rgba(0, 0, 0, 0.5);
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-family: 'TsukuOldMin', 'PosterSerif', serif;
+    font-size: 13pt;
+    line-height: 1.15;
+    letter-spacing: 0.14em;
+    color: #faf3e4;
+    text-align: center;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sub-title-row {
+    display: flex;
+    align-items: center;
+    gap: 3.5mm;
+    margin-bottom: 5.5mm;
+  }
+
+  .sub-title-cn {
+    font-family: 'PosterSerif', 'SimSun', serif;
+    font-size: 16pt;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .sub-title-en {
+    font-size: 8.5pt;
+    letter-spacing: 0.22em;
+    color: var(--paper-faint);
+    padding-left: 3.5mm;
+    border-left: 0.25mm solid rgba(212, 182, 120, 0.4);
+  }
+
+  .slogan-box {
+    border-left: 0.9mm solid var(--gold);
+    padding: 0.6mm 0 0.6mm 4mm;
+    margin-bottom: 6mm;
+    max-width: 158mm;
+  }
+
+  .slogan-headline {
+    font-family: 'PosterSerif', 'SimSun', serif;
+    font-size: 15pt;
+    color: var(--paper);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.5mm;
+  }
+
+  .slogan-sub {
+    font-size: 9.2pt;
+    line-height: 1.52;
+    color: var(--paper-dim);
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 2.2mm;
+  }
+
+  .hero-pill {
+    padding: 1.25mm 2.8mm;
+    background: rgba(18, 22, 17, 0.88);
+    border: 0.26mm solid rgba(212, 182, 120, 0.5);
+    border-radius: 1mm;
+    font-size: 8.1pt;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .hero-pill span {
+    color: var(--paper);
+    font-weight: 500;
+  }
+
+  .hero-character-wrap {
+    position: absolute;
+    right: 11mm;
+    bottom: 0;
+    width: 82mm;
+    height: 109mm;
+    z-index: 4;
+    pointer-events: none;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .hero-character-glow {
+    position: absolute;
+    bottom: 8mm;
+    width: 72mm;
+    height: 78mm;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 182, 120, 0.20) 0%, rgba(166, 58, 46, 0.08) 45%, transparent 72%);
+    z-index: 1;
+  }
+
+  .hero-character {
+    position: relative;
+    z-index: 2;
+    height: 106mm;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 3mm 7mm rgba(0, 0, 0, 0.82));
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+  }
+
+  /* =========================================================
+     INNER BODY CONTAINER (13mm safe margins)
+     ========================================================= */
+  .body-content {
+    padding: 0 13mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4mm;
+    flex: 1;
+    margin-bottom: 4.5mm;
+  }
+
+  .card {
+    background: linear-gradient(160deg, rgba(26, 31, 24, 0.96) 0%, rgba(18, 22, 17, 0.98) 100%);
+    border: 0.25mm solid var(--gold-line);
+    border-radius: 1.6mm;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 2.5mm;
+  }
+
+  .card-title-group {
+    display: flex;
+    align-items: center;
+    gap: 2.2mm;
+  }
+
+  .diamond {
+    width: 2mm;
+    height: 2mm;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-family: 'PosterSerif', 'SimSun', serif;
+    font-size: 12pt;
+    color: var(--paper);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .card-en {
+    font-size: 7.4pt;
+    letter-spacing: 0.14em;
+    color: var(--gold-dim);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  /* =========================================================
+     BAND 2: STORY ARC & CULTURAL VALUE SPLIT
+     ========================================================= */
+  .band-2 {
+    display: grid;
+    grid-template-columns: 154mm 112mm;
+    gap: 5mm;
+    height: 63mm;
+    flex-shrink: 0;
+  }
+
+  .story-card {
+    padding: 4.2mm 4.6mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .story-lead {
+    font-size: 9pt;
+    line-height: 1.62;
+    color: var(--paper-dim);
+  }
+
+  .story-lead strong {
+    color: var(--paper);
+    font-weight: 600;
+  }
+
+  .story-quote {
+    font-family: 'PosterSerif', serif;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .folds-section {
+    padding-top: 2.4mm;
+    border-top: 0.2mm dashed rgba(212, 182, 120, 0.25);
+  }
+
+  .folds-label {
+    font-size: 7.8pt;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 2.2mm;
+  }
+
+  .folds-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5mm;
+  }
+
+  .folds-track::before {
+    content: "";
+    position: absolute;
+    top: 3mm;
+    left: 6%;
+    right: 6%;
+    height: 0.25mm;
+    background: linear-gradient(90deg, rgba(212, 182, 120, 0.25), rgba(212, 182, 120, 0.7), rgba(212, 182, 120, 0.25));
+    z-index: 0;
+  }
+
+  .fold-node {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .fold-dot {
+    width: 6mm;
+    height: 6mm;
+    border-radius: 50%;
+    background: var(--ink-panel);
+    border: 0.35mm solid var(--gold);
+    color: var(--gold);
+    font-size: 7.3pt;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2mm;
+  }
+
+  .fold-name {
+    font-family: 'PosterSerif', serif;
+    font-size: 8.6pt;
+    color: var(--paper);
+    font-weight: 700;
+    margin-bottom: 0.4mm;
+  }
+
+  .fold-desc {
+    font-size: 7pt;
+    color: var(--paper-faint);
+    line-height: 1.2;
+  }
+
+  /* Cultural Value Card */
+  .value-card {
+    padding: 4mm 4.5mm;
+    background: linear-gradient(155deg, rgba(35, 22, 20, 0.94) 0%, rgba(19, 22, 17, 0.98) 100%);
+    border-color: rgba(166, 58, 46, 0.45);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.2mm;
+  }
+
+  .kpi-tile {
+    background: rgba(13, 16, 12, 0.68);
+    border: 0.22mm solid rgba(212, 182, 120, 0.26);
+    border-radius: 1.2mm;
+    padding: 2.2mm 1.5mm;
+    text-align: center;
+  }
+
+  .kpi-num {
+    font-family: 'PosterSerif', serif;
+    font-size: 14.5pt;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1.1;
+    margin-bottom: 0.8mm;
+  }
+
+  .kpi-label {
+    font-size: 7.3pt;
+    color: var(--paper-dim);
+    line-height: 1.25;
+  }
+
+  .value-copy {
+    font-size: 8.6pt;
+    line-height: 1.56;
+    color: var(--paper-dim);
+  }
+
+  .value-loop-bar {
+    background: rgba(166, 58, 46, 0.22);
+    border-left: 0.7mm solid var(--vermilion);
+    padding: 1.4mm 2.5mm;
+    font-size: 8pt;
+    color: var(--paper);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  /* =========================================================
+     BAND 3: GAMEPLAY & AI COMPANION SHOWCASE
+     ========================================================= */
+  .section-bar {
+    display: flex;
+    align-items: center;
+    gap: 3.5mm;
+    margin-top: 0.5mm;
+  }
+
+  .section-bar-title {
+    font-family: 'PosterSerif', serif;
+    font-size: 12.5pt;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+  }
+
+  .section-bar-line {
+    flex: 1;
+    height: 0.25mm;
+    background: linear-gradient(90deg, rgba(212, 182, 120, 0.6), rgba(212, 182, 120, 0.08));
+  }
+
+  .section-bar-en {
+    font-size: 7.8pt;
+    letter-spacing: 0.18em;
+    color: var(--paper-faint);
+    white-space: nowrap;
+  }
+
+  .band-3 {
+    display: grid;
+    grid-template-columns: 162mm 104mm;
+    gap: 5mm;
+    height: 135mm;
+    flex-shrink: 0;
+  }
+
+  .gameplay-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3.8mm;
+  }
+
+  .gp-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gp-img-wrap {
+    position: relative;
+    height: 31mm;
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 0.25mm solid rgba(212, 182, 120, 0.28);
+  }
+
+  .gp-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gp-img-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(13,16,12,0.05) 35%, rgba(18,22,17,0.88) 100%);
+  }
+
+  .gp-idx {
+    position: absolute;
+    top: 2.2mm;
+    left: 2.5mm;
+    padding: 0.6mm 2mm;
+    background: rgba(13, 16, 12, 0.85);
+    border: 0.22mm solid var(--gold);
+    border-radius: 0.7mm;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+
+  .gp-tag {
+    position: absolute;
+    bottom: 2mm;
+    right: 2.5mm;
+    padding: 0.5mm 1.8mm;
+    background: rgba(166, 58, 46, 0.9);
+    border-radius: 0.6mm;
+    font-size: 7pt;
+    color: #fbf5e9;
+    font-weight: 600;
+  }
+
+  .gp-body {
+    padding: 2.8mm 3.4mm;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .gp-title {
+    font-family: 'PosterSerif', serif;
+    font-size: 10.6pt;
+    color: var(--paper);
+    font-weight: 700;
+    margin-bottom: 1.4mm;
+    letter-spacing: 0.04em;
+  }
+
+  .gp-desc {
+    font-size: 8.1pt;
+    line-height: 1.48;
+    color: var(--paper-dim);
+  }
+
+  /* Right Spotlight Column: Pet + Engine */
+  .spotlight-col {
+    display: flex;
+    flex-direction: column;
+    gap: 3.8mm;
+  }
+
+  .pet-card {
+    flex: 1;
+    padding: 3.8mm 4.2mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(165deg, rgba(28, 34, 27, 0.96) 0%, rgba(16, 20, 15, 0.98) 100%);
+    border-color: rgba(212, 182, 120, 0.36);
+  }
+
+  .pet-stage {
+    position: relative;
+    height: 45mm;
+    background: radial-gradient(circle at 28% 54%, rgba(212, 182, 120, 0.18) 0%, rgba(13, 16, 12, 0.76) 72%);
+    border: 0.22mm solid rgba(212, 182, 120, 0.24);
+    border-radius: 1.4mm;
+    display: flex;
+    align-items: center;
+    padding: 2mm 3.2mm;
+    gap: 2.8mm;
+    overflow: hidden;
+  }
+
+  .pet-mascot {
+    width: 37mm;
+    height: 37mm;
+    object-fit: contain;
+    filter: drop-shadow(0 2mm 4.5mm rgba(0, 0, 0, 0.72));
+    flex-shrink: 0;
+  }
+
+  .pet-speech-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2mm;
+  }
+
+  .pet-badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.5mm 2mm;
+    background: rgba(117, 140, 122, 0.24);
+    border: 0.22mm solid var(--bamboo);
+    border-radius: 0.7mm;
+    font-size: 7.3pt;
+    color: #b7ceb9;
+    font-weight: 600;
+  }
+
+  .pet-bubble {
+    background: rgba(240, 231, 213, 0.95);
+    color: #1c1914;
+    padding: 2.2mm 2.8mm;
+    border-radius: 1.4mm;
+    font-family: 'PosterSerif', serif;
+    font-size: 8.8pt;
+    line-height: 1.42;
+    font-weight: 700;
+    box-shadow: 0 1.2mm 3mm rgba(0, 0, 0, 0.35);
+  }
+
+  .pet-subnote {
+    font-size: 7.2pt;
+    color: var(--gold-dim);
+    letter-spacing: 0.04em;
+  }
+
+  .pet-features {
+    display: flex;
+    flex-direction: column;
+    gap: 2.2mm;
+  }
+
+  .pet-feat {
+    display: flex;
+    align-items: flex-start;
+    gap: 2mm;
+    font-size: 8.2pt;
+    line-height: 1.46;
+    color: var(--paper-dim);
+  }
+
+  .pet-feat-dot {
+    width: 1.5mm;
+    height: 1.5mm;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 1.7mm;
+    flex-shrink: 0;
+  }
+
+  .pet-feat strong {
+    color: var(--paper);
+    font-weight: 600;
+  }
+
+  .engine-card {
+    height: 31.5mm;
+    padding: 3.2mm 4.2mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(155deg, rgba(22, 27, 21, 0.96), rgba(14, 17, 13, 0.98));
+  }
+
+  .engine-stats {
+    display: flex;
+    align-items: center;
+    gap: 2.2mm;
+    margin-top: 0.5mm;
+  }
+
+  .engine-pill {
+    padding: 0.8mm 2.2mm;
+    background: rgba(212, 182, 120, 0.12);
+    border: 0.2mm solid rgba(212, 182, 120, 0.36);
+    border-radius: 0.8mm;
+    font-size: 7.8pt;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .engine-desc {
+    font-size: 8pt;
+    line-height: 1.44;
+    color: var(--paper-dim);
+  }
+
+  /* =========================================================
+     BAND 4: EXHIBITION FOOTER & QR SLOT
+     ========================================================= */
+  .footer {
+    margin: 0 13mm 9.5mm 13mm;
+    height: 46mm;
+    background: linear-gradient(95deg, rgba(24, 28, 22, 0.98) 0%, rgba(16, 19, 15, 0.98) 100%);
+    border: 0.3mm solid rgba(212, 182, 120, 0.42);
+    border-radius: 1.8mm;
+    padding: 4mm 5.5mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .footer::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3mm;
+    bottom: 3mm;
+    width: 1.1mm;
+    background: var(--vermilion);
+    border-radius: 0 0.6mm 0.6mm 0;
+  }
+
+  .footer-left {
+    padding-left: 2.5mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.5mm;
+  }
+
+  .footer-event {
+    display: flex;
+    align-items: center;
+    gap: 2.6mm;
+    font-size: 8.6pt;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .footer-event-en {
+    font-size: 7.4pt;
+    color: var(--paper-faint);
+    letter-spacing: 0.16em;
+    font-weight: 500;
+  }
+
+  .team-row {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+  }
+
+  .team-tag {
+    padding: 0.9mm 2.6mm;
+    background: var(--vermilion);
+    color: #fbf5e9;
+    font-size: 8.2pt;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    border-radius: 0.8mm;
+  }
+
+  .team-name {
+    font-family: 'PosterSerif', 'SimSun', serif;
+    font-size: 20pt;
+    color: var(--paper);
+    font-weight: 800;
+    letter-spacing: 0.12em;
+  }
+
+  .members-row {
+    display: flex;
+    align-items: center;
+    gap: 3.2mm;
+    font-size: 11pt;
+    color: var(--paper);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .member-sep {
+    color: var(--gold-dim);
+    font-size: 8pt;
+  }
+
+  .footer-note {
+    font-size: 7.8pt;
+    color: var(--paper-faint);
+    letter-spacing: 0.06em;
+  }
+
+  /* QR Slot */
+  .footer-qr {
+    display: flex;
+    align-items: center;
+    gap: 3.8mm;
+    padding-left: 5mm;
+    border-left: 0.22mm solid rgba(212, 182, 120, 0.25);
+  }
+
+  .qr-frame {
+    position: relative;
+    width: 30mm;
+    height: 30mm;
+    background: #f6efe0;
+    border-radius: 1.4mm;
+    padding: 1.6mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1.5mm 4mm rgba(0, 0, 0, 0.45);
+  }
+
+  .qr-frame::before, .qr-frame::after {
+    content: "";
+    position: absolute;
+    width: 3.2mm;
+    height: 3.2mm;
+    border-color: var(--vermilion);
+    border-style: solid;
+  }
+  .qr-frame::before { top: -0.9mm; left: -0.9mm; border-width: 0.5mm 0 0 0.5mm; }
+  .qr-frame::after  { bottom: -0.9mm; right: -0.9mm; border-width: 0 0.5mm 0.5mm 0; }
+
+  .qr-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .qr-placeholder {
+    width: 100%;
+    height: 100%;
+    border: 0.35mm dashed #8c764c;
+    border-radius: 0.8mm;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #3c3428;
+    padding: 1.2mm;
+  }
+
+  .qr-placeholder svg {
+    width: 11mm;
+    height: 11mm;
+    margin-bottom: 1.2mm;
+    opacity: 0.85;
+  }
+
+  .qr-ph-title {
+    font-size: 7.4pt;
+    font-weight: 700;
+    color: #2b241b;
+  }
+
+  .qr-ph-sub {
+    font-size: 6pt;
+    color: #6d5f4a;
+    margin-top: 0.4mm;
+  }
+
+  .qr-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2mm;
+    max-width: 31mm;
+  }
+
+  .qr-cta {
+    font-family: 'PosterSerif', serif;
+    font-size: 10.2pt;
+    color: var(--gold);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .qr-hint {
+    font-size: 7.4pt;
+    line-height: 1.4;
+    color: var(--paper-dim);
+  }
+</style>
+</head>
+<body>
+  <main class="poster" id="poster">
+    <div class="paper-grain"></div>
+    <div class="outer-frame"></div>
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <!-- BAND 1: HERO -->
+    <section class="hero">
+      <div class="hero-bg-wrap">
+        <img class="hero-bg" src="../%E5%B5%8A%E7%AC%BC%E4%B9%A1%EF%BC%9A%E5%89%A1%E5%9F%8E%E5%AF%BB%E5%91%B3%E7%AC%AC%E4%B8%80%E7%89%88/assets/backgrounds/shop_exterior.png" alt="林记包子铺晨景" />
+      </div>
+      <div class="hero-vignette"></div>
+      <div class="hero-steam-glow"></div>
+
+      <header class="masthead">
+        <div class="masthead-left">
+          <span class="masthead-badge">浦客松黑客松 · 游戏赛道</span>
+          <span>PUKESONG HACKATHON · GAME TRACK</span>
+        </div>
+        <div class="masthead-right">
+          团队：<strong>包子大王</strong> ｜ 地方非遗文化剧情冒险 × AI 交互演示
+        </div>
+      </header>
+
+      <div class="hero-content">
+        <div class="hero-kicker">嵊州小吃非遗文化剧情冒险游戏</div>
+
+        <div class="title-lockup">
+          <h1 class="main-title">嵊笼乡</h1>
+          <div class="cinnabar-seal">剡城寻味</div>
+        </div>
+
+        <div class="sub-title-row">
+          <span class="sub-title-cn">剡 城 寻 味</span>
+          <span class="sub-title-en">SHENG LONG XIANG · YAN CHENG XUN WEI</span>
+        </div>
+
+        <div class="slogan-box">
+          <div class="slogan-headline">一笼包子的温度，一座城市的记忆</div>
+          <p class="slogan-sub">你要做的不是全世界最标准的小笼包，而是会打招呼的那一笼。—— 标准之外，还有温度。</p>
+        </div>
+
+        <div class="hero-pills">
+          <div class="hero-pill">6 章主线 <span>· 3 结局</span></div>
+          <div class="hero-pill">4 项非遗 <span>· 竹编/书法/越剧/小笼包</span></div>
+          <div class="hero-pill">AI 桌宠 <span>· 「笼宝」语音伴游</span></div>
+        </div>
+      </div>
+
+      <div class="hero-character-wrap">
+        <div class="hero-character-glow"></div>
+        <img class="hero-character" src="../%E5%B5%8A%E7%AC%BC%E4%B9%A1%EF%BC%9A%E5%89%A1%E5%9F%8E%E5%AF%BB%E5%91%B3%E7%AC%AC%E4%B8%80%E7%89%88/assets/portraits/lin_xiaoman_normal.png" alt="主角林小满" />
+      </div>
+    </section>
+
+    <!-- BAND 2 & 3: BODY -->
+    <div class="body-content">
+      <section class="band-2">
+        <!-- Story Arc -->
+        <article class="card story-card">
+          <div>
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="diamond"></span>
+                <h2 class="card-title">故事缘起 · 一页撕成六份的老面配方</h2>
+              </div>
+              <span class="card-en">Story Arc</span>
+            </div>
+            <p class="story-lead">
+              工科毕业的杭州女孩<strong>林小满</strong>返乡重开外公的老包子铺，外公手账里的“老面配方”却被撕成六片。她在与五岁女孩迟迟、竹编老人、越剧艺人及速冻厂主赵建国的羁绊中一页页拼回答案——<span class="story-quote">“老面没有秘方，引子不是面粉做的，是日子养出来的。”</span>
+            </p>
+          </div>
+
+          <div class="folds-section">
+            <div class="folds-label">六褶叙事弧线 · SIX FOLDS, ONE RECIPE</div>
+            <div class="folds-track">
+              <div class="fold-node">
+                <div class="fold-dot">一</div>
+                <div class="fold-name">早起</div>
+                <div class="fold-desc">第一笼起步</div>
+              </div>
+              <div class="fold-node">
+                <div class="fold-dot">二</div>
+                <div class="fold-name">掌心</div>
+                <div class="fold-desc">会打招呼</div>
+              </div>
+              <div class="fold-node">
+                <div class="fold-dot">三</div>
+                <div class="fold-name">四艺</div>
+                <div class="fold-desc">墨韵传承</div>
+              </div>
+              <div class="fold-node">
+                <div class="fold-dot">四</div>
+                <div class="fold-name">日子</div>
+                <div class="fold-desc">手上有一把尺</div>
+              </div>
+              <div class="fold-node">
+                <div class="fold-dot">五</div>
+                <div class="fold-name">温度</div>
+                <div class="fold-desc">共富园之味</div>
+              </div>
+              <div class="fold-node">
+                <div class="fold-dot">六</div>
+                <div class="fold-name">归处</div>
+                <div class="fold-desc">无法割舍</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cultural & Tourism Value -->
+        <article class="card value-card">
+          <div>
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="diamond"></span>
+                <h2 class="card-title">文旅价值 · 让百亿非遗可玩可传播</h2>
+              </div>
+              <span class="card-en">ICH &amp; Tourism</span>
+            </div>
+
+            <div class="kpi-row">
+              <div class="kpi-tile">
+                <div class="kpi-num">3万+</div>
+                <div class="kpi-label">覆盖全球21国门店</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-num">百亿级</div>
+                <div class="kpi-label">省级非遗富民产业</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-num">4项</div>
+                <div class="kpi-label">嵊州非遗深度融合</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="value-copy">
+            破解地方美食「产业强、文化弱」与“只知美味、不知嵊州”的认知错位，以游戏替代单向文旅宣讲。
+          </p>
+
+          <div class="value-loop-bar">
+            闭环：玩一笼 → 懂嵊州 → 线下消费与打卡 → 文旅出圈
+          </div>
+        </article>
+      </section>
+
+      <!-- Section Bar -->
+      <div class="section-bar">
+        <h2 class="section-bar-title">核心玩法与技术创新</h2>
+        <div class="section-bar-line"></div>
+        <span class="section-bar-en">CORE GAMEPLAY · AI PET · ENGINE</span>
+      </div>
+
+      <!-- BAND 3: GAMEPLAY 2x2 + AI PET & ENGINE -->
+      <section class="band-3">
+        <div class="gameplay-grid">
+          <article class="card gp-card">
+            <div class="gp-img-wrap">
+              <img class="gp-img" src="../%E5%B5%8A%E7%AC%BC%E4%B9%A1%EF%BC%9A%E5%89%A1%E5%9F%8E%E5%AF%BB%E5%91%B3%E7%AC%AC%E4%B8%80%E7%89%88/assets/backgrounds/food_craft.png" alt="五步手作小笼包" />
+              <div class="gp-img-fade"></div>
+              <span class="gp-idx">01</span>
+              <span class="gp-tag">手艺即叙事</span>
+            </div>
+            <div class="gp-body">
+              <h3 class="gp-title">五步手作 × 五大特色小游戏</h3>
+              <p class="gp-desc">和面、调馅、制皮、包馅、蒸制实操落地，结合记忆拼合、嵊州拼图、高峰出餐与双路老面醒发温度调控。</p>
+            </div>
+          </article>
+
+          <article class="card gp-card">
+            <div class="gp-img-wrap">
+              <img class="gp-img" src="../%E5%B5%8A%E7%AC%BC%E4%B9%A1%EF%BC%9A%E5%89%A1%E5%9F%8E%E5%AF%BB%E5%91%B3%E7%AC%AC%E4%B8%80%E7%89%88/assets/backgrounds/ch2_title_card.png" alt="街坊老街对质场景" />
+              <div class="gp-img-fade"></div>
+              <span class="gp-idx">02</span>
+              <span class="gp-tag">证词 · 矛盾 · 举证</span>
+            </div>
+            <div class="gp-body">
+              <h3 class="gp-title">双「对质」推理交互系统</h3>
+              <p class="gp-desc">以童言证物开启「心灵对质」瓦解工科标准执念；借四十年尺寸单进入「匠人对质」，揭开外公无声守候。</p>
+            </div>
+          </article>
+
+          <article class="card gp-card">
+            <div class="gp-img-wrap">
+              <img class="gp-img" src="../%E5%B5%8A%E7%AC%BC%E4%B9%A1%EF%BC%9A%E5%89%A1%E5%9F%8E%E5%AF%BB%E5%91%B3%E7%AC%AC%E4%B8%80%E7%89%88/assets/backgrounds/steamer_marking.png" alt="竹编老蒸笼刻痕" />
+              <div class="gp-img-fade"></div>
+              <span class="gp-idx">03</span>
+              <span class="gp-tag">文化不惩罚</span>
+            </div>
+            <div class="gp-body">
+              <h3 class="gp-title">四项非遗深度融入关卡</h3>
+              <p class="gp-desc">小笼包、竹编、王羲之临帖与越剧唱腔化作工序；零惩罚文化问答传风物，集非遗之心挂守真匾。</p>
+            </div>
+          </article>
+
+          <article class="card gp-card">
+            <div class="gp-img-wrap">
+              <img class="gp-img" src="../%E5%B5%8A%E7%AC%BC%E4%B9%A1%EF%BC%9A%E5%89%A1%E5%9F%8E%E5%AF%BB%E5%91%B3%E7%AC%AC%E4%B8%80%E7%89%88/assets/backgrounds/opera_stage.png" alt="越剧古戏台实景风物" />
+              <div class="gp-img-fade"></div>
+              <span class="gp-idx">04</span>
+              <span class="gp-tag">全流程可玩</span>
+            </div>
+            <div class="gp-body">
+              <h3 class="gp-title">实景风物 × 四维养成三结局</h3>
+              <p class="gp-desc">取材崇仁古镇、洗墨池与小吃共富产业园；手艺/城味/口碑/蒸汽四维联动，60 步回退与五分类图鉴通向三结局。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="spotlight-col">
+          <!-- AI Pet Spotlight -->
+          <article class="card pet-card">
+            <div>
+              <div class="card-header">
+                <div class="card-title-group">
+                  <span class="diamond"></span>
+                  <h3 class="card-title">AI 伴游桌宠 · 笼宝</h3>
+                </div>
+                <span class="card-en">AI Companion</span>
+              </div>
+
+              <div class="pet-stage">
+                <img class="pet-mascot" src="../%E5%B5%8A%E7%AC%BC%E4%B9%A1%EF%BC%9A%E5%89%A1%E5%9F%8E%E5%AF%BB%E5%91%B3%E7%AC%AC%E4%B8%80%E7%89%88/assets/pet/%E5%B7%A6%E5%89%8D%E6%96%B9%2045%C2%B0%20%E5%9B%9B%E5%88%86%E4%B9%8B%E4%B8%89%E8%A7%86%E5%9B%BE%EF%BC%88%E5%BC%80%E5%BF%83%E7%8A%B6%E6%80%81%EF%BC%89.png" alt="AI桌宠笼宝" />
+                <div class="pet-speech-wrap">
+                  <span class="pet-badge">小笼包拟人化桌宠</span>
+                  <div class="pet-bubble">“今天有会打招呼的包子吗？”</div>
+                  <div class="pet-subnote">实时语音 · 状态机 · 温情提示</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pet-features">
+              <div class="pet-feat">
+                <span class="pet-feat-dot"></span>
+                <div><strong>多视角状态机</strong>：12 态立绘驱动，支持呼吸巡逻、拖拽与悬停切表情</div>
+              </div>
+              <div class="pet-feat">
+                <span class="pet-feat-dot"></span>
+                <div><strong>本地 KB + 大模型</strong>：内置嵊州风物知识库 RAG，结合 GLM 实时问答</div>
+              </div>
+              <div class="pet-feat">
+                <span class="pet-feat-dot"></span>
+                <div><strong>语音双工交互</strong>：支持 edge-tts 柔和朗读与 PTT 按键语音对话</div>
+              </div>
+              <div class="pet-feat">
+                <span class="pet-feat-dot"></span>
+                <div><strong>25 条卡关守护</strong>：停留 30 秒主动温柔提示，从不评判你的包子</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Engine & Verification -->
+          <article class="card engine-card">
+            <div class="card-header" style="margin-bottom: 1mm;">
+              <div class="card-title-group">
+                <span class="diamond"></span>
+                <h3 class="card-title">自研引擎与自动化验证</h3>
+              </div>
+              <span class="card-en">Tech Stack</span>
+            </div>
+            <div class="engine-stats">
+              <span class="engine-pill">Python / Tkinter 自研</span>
+              <span class="engine-pill">44 / 44 测试全通过</span>
+            </div>
+            <p class="engine-desc">
+              全屏自适应渲染与字体防重叠排版；覆盖 6 章主线、35 分支与 3 结局全路径自动化通关校验。
+            </p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- BAND 4: FOOTER & QR SLOT -->
+    <footer class="footer">
+      <div class="footer-left">
+        <div class="footer-event">
+          <span>浦客松黑客松 · 游戏赛道项目展示</span>
+          <span class="footer-event-en">PUKESONG HACKATHON · GAME TRACK</span>
+        </div>
+
+        <div class="team-row">
+          <span class="team-tag">TEAM / 团队</span>
+          <span class="team-name">包子大王</span>
+        </div>
+
+        <div class="members-row">
+          <span>彭俊哲</span>
+          <span class="member-sep">◆</span>
+          <span>魏焕诚</span>
+          <span class="member-sep">◆</span>
+          <span>苑鼎祥</span>
+          <span class="member-sep">◆</span>
+          <span>橘子León</span>
+        </div>
+
+        <div class="footer-note">《嵊笼乡：剡城寻味》 · 浙江嵊州非遗小吃文化创新互动体验</div>
+      </div>
+
+      <div class="footer-qr">
+        <div class="qr-frame">
+          <img
+            class="qr-img"
+            src="./qr.png"
+            alt="项目二维码"
+            onerror="this.style.display='none'; document.getElementById('qr-ph').style.display='flex';"
+          />
+          <div class="qr-placeholder" id="qr-ph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#3c3428" stroke-width="1.6">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="5" y="5" width="3" height="3" fill="#3c3428" stroke="none"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="16" y="5" width="3" height="3" fill="#3c3428" stroke="none"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <rect x="5" y="16" width="3" height="3" fill="#3c3428" stroke="none"/>
+              <path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z" fill="#3c3428" stroke="none"/>
+            </svg>
+            <div class="qr-ph-title">预留二维码位</div>
+            <div class="qr-ph-sub">放置 qr.png 自动替换</div>
+          </div>
+        </div>
+        <div class="qr-meta">
+          <div class="qr-cta">扫码试玩<br/>观看演示</div>
+          <div class="qr-hint">路演现场试玩<br/>演示视频直达</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

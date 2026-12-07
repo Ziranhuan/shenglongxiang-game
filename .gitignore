@@ -1,0 +1,23 @@
+# Python & IDE
+**/venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.idea/
+.trae/
+.ai/
+.vscode/
+*.log
+
+# Large local archives & raw video (> GitHub 100 MB limit / redundant)
+*.zip
+10组-分组路演.pptx
+演示视频/
+
+# Local saves & API keys (NEVER commit)
+**/saves/
+**/pet_config.json
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《嵊笼乡：剡城寻味》— 在线试玩 · 浦客松黑客松</title>
+  <meta name="description" content="浙江嵊州小吃非遗文化剧情冒险游戏《嵊笼乡：剡城寻味》第一章在线试玩、实机演示与 AI 伴游桌宠「笼宝」体验。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23a63a2e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='38' font-weight='bold' fill='%23fbf5e9'%3E%E5%89%A1%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Nav -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-seal">剡</span>
+        <span class="brand-text">
+          <strong>嵊笼乡</strong>
+          <small>剡城寻味</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#play">在线试玩</a>
+        <a href="#demo">实机演示</a>
+        <a href="#features">玩法非遗</a>
+        <a href="#team">团队介绍</a>
+        <a href="https://github.com/Ziranhuan/shenglongxiang-game" target="_blank" rel="noopener" class="nav-gh">GitHub 源码</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero">
+    <img class="hero-bg" src="assets/bg_shop_exterior.webp" alt="林记包子铺晨景" />
+    <div class="hero-scrim"></div>
+    <div class="hero-container">
+      <div class="hero-left">
+        <div class="hero-badge-row">
+          <span class="cinnabar-tag">浦客松黑客松 · 游戏赛道</span>
+          <span class="team-pill">团队：包子大王</span>
+        </div>
+        <div class="hero-title-lockup">
+          <h1 class="hero-title">嵊笼乡</h1>
+          <span class="hero-seal" aria-hidden="true">剡城寻味</span>
+        </div>
+        <p class="hero-subtitle">一笼包子的温度，一座城市的记忆</p>
+        <blockquote class="hero-quote">
+          你要做的不是全世界最标准的小笼包，而是会打招呼的那一笼。—— 标准之外，还有温度。
+        </blockquote>
+        <div class="hero-actions">
+          <a href="#play" id="hero-start-btn" class="btn btn-primary">立即试玩 · 第一章</a>
+          <a href="#demo" class="btn btn-ghost">观看实机演示</a>
+        </div>
+        <div class="hero-meta-pills">
+          <span>6 章主线 · 3 结局</span>
+          <span>4 项非遗融入玩法</span>
+          <span>AI 桌宠「笼宝」伴游</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-glow"></div>
+        <img class="hero-portrait" src="assets/p_xm_normal.webp" alt="主角林小满" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Playable Chapter 1 Stage -->
+  <section id="play" class="section play-section">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">WEB INTERACTIVE DEMO · CHAPTER 1</span>
+        <h2 class="section-title">第一章在线试玩 · 第一笼包子</h2>
+      </div>
+      <p class="section-note">包含完整序幕剧情、5 道零惩罚嵊州文化问答、5 步手作小游戏与张思铭品尝终局</p>
+    </div>
+
+    <div class="game-shell" id="game-shell">
+      <!-- Top HUD -->
+      <div class="game-hud">
+        <div class="hud-left">
+          <span class="hud-chapter" id="hud-chapter">第一章 · 第一笼包子</span>
+          <div class="hud-stats" id="hud-stats">
+            <span class="stat-pill">手艺 <strong id="stat-craft">0</strong></span>
+            <span class="stat-pill">城味 <strong id="stat-taste">0</strong></span>
+            <span class="stat-pill">口碑 <strong id="stat-rep">0</strong></span>
+            <span class="stat-pill">蒸汽 <strong id="stat-steam">68</strong></span>
+          </div>
+        </div>
+        <div class="hud-controls">
+          <button type="button" class="hud-btn" id="btn-bgm" title="背景音乐开关">BGM: 关</button>
+          <button type="button" class="hud-btn" id="btn-back" title="回退上一步" disabled>回退</button>
+          <button type="button" class="hud-btn" id="btn-restart" title="重新开始第一章">重开</button>
+          <button type="button" class="hud-btn" id="btn-fullscreen" title="全屏体验">全屏</button>
+        </div>
+      </div>
+
+      <!-- Visual Stage -->
+      <div class="stage" id="game-stage">
+        <img class="stage-bg" id="stage-bg" src="assets/bg_shop_exterior.webp" alt="游戏场景" />
+        <div class="stage-vignette"></div>
+        <div class="steam-layer" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Portrait -->
+        <div class="portrait-wrap" id="portrait-wrap">
+          <img class="stage-portrait" id="stage-portrait" src="" alt="" />
+        </div>
+
+        <!-- Start Overlay -->
+        <div class="stage-overlay start-overlay" id="start-overlay">
+          <div class="overlay-card start-card">
+            <div class="overlay-kicker">CHAPTER 01 · WEB DEMO</div>
+            <h3>《嵊笼乡：剡城寻味》第一章试玩版</h3>
+            <p>工科毕业的林小满回到嵊州老宅，翻开外公留下的手账，却发现「老面配方」那一页空白一片。从零开始，做出第一笼属于自己的小笼包吧。</p>
+            <div class="overlay-actions">
+              <button type="button" class="btn btn-primary" id="btn-play-start">开始第一章</button>
+              <button type="button" class="btn btn-ghost hidden" id="btn-play-resume">继续上次进度</button>
+            </div>
+            <p class="overlay-tip">点击对话框或按 空格 / Enter 推进剧情 · 右下角可随时询问「笼宝」</p>
+          </div>
+        </div>
+
+        <!-- Title Card Overlay (c012) -->
+        <div class="stage-overlay titlecard-overlay hidden" id="titlecard-overlay">
+          <div class="titlecard-box">
+            <span class="titlecard-kicker" id="tc-sub">嵊笼乡 · 剡城寻味</span>
+            <div class="titlecard-chap" id="tc-chap">第一章</div>
+            <h3 class="titlecard-title" id="tc-title">第一笼包子</h3>
+            <button type="button" class="btn btn-primary" id="btn-tc-next">推开厨房门</button>
+          </div>
+        </div>
+
+        <!-- Cultural QA Choices Overlay -->
+        <div class="stage-overlay choices-overlay hidden" id="choices-overlay">
+          <div class="choices-box">
+            <div class="choices-kicker">嵊州文化问答 · 答错不扣分</div>
+            <h3 class="choices-prompt" id="choices-prompt"></h3>
+            <p class="choices-context" id="choices-context"></p>
+            <div class="choices-list" id="choices-list"></div>
+          </div>
+        </div>
+
+        <!-- Mini-game Overlay -->
+        <div class="stage-overlay minigame-overlay hidden" id="minigame-overlay">
+          <div class="minigame-box" id="minigame-box"></div>
+        </div>
+
+        <!-- Ending Overlay -->
+        <div class="stage-overlay ending-overlay hidden" id="ending-overlay">
+          <div class="ending-box" id="ending-box"></div>
+        </div>
+
+        <!-- Dialogue Bar -->
+        <div class="dialogue-bar hidden" id="dialogue-bar" role="button" tabindex="0" aria-label="推进对话">
+          <div class="dialogue-head">
+            <span class="speaker-tag hidden" id="speaker-tag"></span>
+            <span class="advance-hint">点击或按空格继续 ▸</span>
+          </div>
+          <p class="dialogue-text" id="dialogue-text"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Video -->
+  <section id="demo" class="section demo-section">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">GAMEPLAY RECORDING</span>
+        <h2 class="section-title">完整版实机演示视频</h2>
+      </div>
+      <p class="section-note">展示桌面端完整引擎界面、对话演出、小游戏手作与「笼宝」桌宠联动</p>
+    </div>
+    <div class="video-frame">
+      <video controls playsinline preload="metadata" poster="assets/bg_ch2_title.webp">
+        <source src="assets/demo_highlight.mp4" type="video/mp4" />
+        您的浏览器暂不支持 HTML5 视频播放。
+      </video>
+    </div>
+  </section>
+
+  <!-- Features & Cultural Tourism -->
+  <section id="features" class="section features-section">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">SIX FOLDS · FOUR INTANGIBLE HERITAGES</span>
+        <h2 class="section-title">六褶叙事与非遗文旅设计</h2>
+      </div>
+      <p class="section-note">完整版 PC 端包含六章主线剧情 · 五种核心小游戏 · 双「对质」推理 · 三结局分支</p>
+    </div>
+
+    <div class="folds-strip">
+      <div class="fold-item"><span>一</span><strong>早起</strong><small>第一笼起步</small></div>
+      <div class="fold-item"><span>二</span><strong>掌心</strong><small>会打招呼</small></div>
+      <div class="fold-item"><span>三</span><strong>四艺</strong><small>墨韵传承</small></div>
+      <div class="fold-item"><span>四</span><strong>日子</strong><small>手上有一把尺</small></div>
+      <div class="fold-item"><span>五</span><strong>温度</strong><small>共富园之味</small></div>
+      <div class="fold-item"><span>六</span><strong>归处</strong><small>无法割舍</small></div>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card">
+        <img src="assets/bg_food_craft.webp" alt="五步手作小笼包" />
+        <div class="feature-body">
+          <span class="feature-tag">01 · 手艺即叙事</span>
+          <h3>五步手作 × 五大特色小游戏</h3>
+          <p>和面、调馅、制皮、包馅、蒸制全实操落地，并延伸记忆拼合、嵊州拼图、高峰出餐与双路老面醒发。</p>
+        </div>
+      </article>
+      <article class="feature-card">
+        <img src="assets/bg_ch2_title.webp" alt="双对质推理系统" />
+        <div class="feature-body">
+          <span class="feature-tag">02 · 证词与举证</span>
+          <h3>双「对质」心理与匠人推理</h3>
+          <p>用五岁女孩迟迟的童言证物瓦解工科标准执念；借四十年尺寸单读懂竹编爷爷无声的守候。</p>
+        </div>
+      </article>
+      <article class="feature-card">
+        <img src="assets/bg_steamer_marking.webp" alt="四项非遗融入关卡" />
+        <div class="feature-body">
+          <span class="feature-tag">03 · 文化不惩罚</span>
+          <h3>四项嵊州非遗深度入玩法</h3>
+          <p>嵊州小笼包、陈记竹编、王羲之书法临帖与越剧唱腔自然化作工序，问答零扣分温柔传递风物。</p>
+        </div>
+      </article>
+      <article class="feature-card">
+        <img src="assets/bg_opera_stage.webp" alt="越剧古戏台实景" />
+        <div class="feature-body">
+          <span class="feature-tag">04 · 游戏+文旅</span>
+          <h3>百亿小吃产业的文化出圈</h3>
+          <p>全球 3 万+ 门店背后的文化共鸣：通过「玩一笼 → 懂嵊州 → 线下打卡消费」激活非遗文旅闭环。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Footer / Team -->
+  <footer id="team" class="site-footer">
+    <div class="footer-card">
+      <div class="footer-left">
+        <div class="footer-kicker">PUKESONG HACKATHON · GAME TRACK</div>
+        <div class="footer-team-line">
+          <span class="cinnabar-tag">TEAM / 团队</span>
+          <strong class="footer-team-name">包子大王</strong>
+        </div>
+        <div class="footer-members">
+          <span>彭俊哲</span> ◆ <span>魏焕诚</span> ◆ <span>苑鼎祥</span> ◆ <span>橘子León</span>
+        </div>
+        <p class="footer-sub">《嵊笼乡：剡城寻味》 · 完整 6 章 PC 版及 44/44 全路径自动化测试已随源码开源至 GitHub。</p>
+      </div>
+      <div class="footer-right">
+        <a href="#play" class="btn btn-primary">回到试玩区</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Pet 「笼宝」 -->
+  <div class="pet-widget" id="pet-widget">
+    <div class="pet-panel hidden" id="pet-panel" role="dialog" aria-label="AI 伴游桌宠笼宝">
+      <div class="pet-panel-head">
+        <div class="pet-id">
+          <img id="pet-panel-avatar" src="assets/pet_happy.webp" alt="笼宝" />
+          <div>
+            <strong>笼宝 · 嵊州小吃百事通</strong>
+            <small>本地知识库 + 关卡温柔提示</small>
+          </div>
+        </div>
+        <button type="button" class="pet-close" id="pet-close" aria-label="关闭笼宝对话框">×</button>
+      </div>
+      <div class="pet-messages" id="pet-messages"></div>
+      <div class="pet-chips">
+        <button type="button" class="pet-chip" data-q="嵊州小笼包">嵊州小笼包</button>
+        <button type="button" class="pet-chip" data-q="嵊州榨面">嵊州榨面</button>
+        <button type="button" class="pet-chip" data-q="豆腐包">豆腐包</button>
+        <button type="button" class="pet-chip" data-q="__HINT__">当前提示</button>
+      </div>
+      <form class="pet-form" id="pet-form">
+        <input type="text" id="pet-input" placeholder="问笼宝：榨面、烤饺、春饼、炒年糕…" autocomplete="off" />
+        <button type="submit">发送</button>
+      </form>
+    </div>
+
+    <button type="button" class="pet-fab" id="pet-fab" aria-label="打开笼宝助手">
+      <img id="pet-fab-img" src="assets/pet_happy.webp" alt="笼宝桌宠" />
+      <span class="pet-fab-label">问问笼宝</span>
+    </button>
+  </div>
+
+  <audio id="bgm-audio" src="assets/bgm_theme.mp3" loop preload="none"></audio>
+  <script src="app.js"></script>
+</body>
+</html>

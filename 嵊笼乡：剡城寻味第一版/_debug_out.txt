@@ -1,0 +1,12 @@
+﻿gallery 节点数: 138
+"素材赏" in PORTRAIT_VARIANTS: False
+
+测试 resolve('黑手套', '剪影') → filename?
+  黑手套 variants keys: ['背影', '远景剪影', '手部特写', '剪影', '_default']
+  剪影 → black_glove_silhouette.png
+
+gallery_000 bg=ch2_old_street_arch, portrait=, emo=
+
+老金 variants 中的 '冷淡防备' → 修伞老金冷淡防备.png
+gallery_008: 素材赏/black_glove_back → None
+gallery_009: 素材赏/black_glove_far_silhouette → None
