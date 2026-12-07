@@ -1,0 +1,4 @@
+# Preserve print exports and presentation files byte-for-byte in Git.
+*.pdf binary
+*.png binary
+*.pptx binary

@@ -97,6 +97,14 @@ def render() -> None:
         page.locator("#poster").screenshot(path=str(raw_shot))
         browser.close()
 
+    # Normalize Chromium's rounded media box to exact ISO A3 dimensions.
+    with fitz.open(PDF_PATH) as print_doc:
+        if len(print_doc) != 1:
+            raise RuntimeError("A3 poster must contain exactly one page!")
+        print_doc[0].set_mediabox(fitz.Rect(0, 0, 297 * 72 / 25.4, 420 * 72 / 25.4))
+        print_pdf_bytes = print_doc.tobytes(garbage=4, deflate=True)
+    PDF_PATH.write_bytes(print_pdf_bytes)
+
     # Resample to exact 300 DPI A3 (3508 x 4961)
     with Image.open(raw_shot) as im:
         print("Raw capture size:", im.size)
