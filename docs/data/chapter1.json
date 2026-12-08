@@ -996,9 +996,105 @@
       "portrait": "小满",
       "emotion": "低头",
       "text": "老面，到底差在哪里呢？",
-      "next": "q_grade",
+      "next": "t003",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_headdown.webp"
+    },
+    "t003": {
+      "type": "line",
+      "bg": "shop_interior",
+      "brightness": 1.0,
+      "speaker": "",
+      "portrait": "",
+      "emotion": "",
+      "text": "林小满收拾案板时，发现柜门夹层里卡着一张折过几次的油纸。边角沾着一点面粉，像是被人反复拿起又放下。",
+      "next": "t004",
+      "bg_src": "assets/bg_shop_interior.webp"
+    },
+    "t004": {
+      "type": "line",
+      "bg": "shop_interior",
+      "brightness": 1.0,
+      "speaker": "",
+      "portrait": "",
+      "emotion": "",
+      "text": "纸上是外公的字：「阿满不爱吃葱段，切细些。考试那晚她说不饿，还是留两个，放笼里温着。醋嫌酸，她那碟里点一点糖。」背面还有一行：「这不算店里的配方。她长大了想换口味，就让她自己调。」",
+      "next": "t005",
+      "bg_src": "assets/bg_shop_interior.webp"
+    },
+    "t005": {
+      "type": "line",
+      "bg": "shop_interior",
+      "brightness": 1.0,
+      "speaker": "林小满",
+      "portrait": "小满",
+      "emotion": "思索",
+      "text": "这几行字不能告诉我老面该发多久，却把外公记得的我留在了纸上……我想找回的，也许不只是那个味道。",
+      "next": "t006",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "portrait_src": "assets/p_xm_think.webp"
+    },
+    "t006": {
+      "type": "choice",
+      "bg": "shop_interior",
+      "brightness": 1.0,
+      "portrait": "小满",
+      "emotion": "思索",
+      "prompt": "这张便签要怎么收好？",
+      "context": "按自己的心意收好，两个选择都会继续故事。",
+      "options": [
+        {
+          "id": "t006a",
+          "label": "抄到食谱边上，免得以后忘了。",
+          "note": "",
+          "next": "t006a",
+          "effects": {},
+          "primary": false
+        },
+        {
+          "id": "t006b",
+          "label": "折好放进围裙口袋。",
+          "note": "",
+          "next": "t006b",
+          "effects": {},
+          "primary": false
+        }
+      ],
+      "bg_src": "assets/bg_shop_interior.webp",
+      "portrait_src": "assets/p_xm_think.webp"
+    },
+    "t006a": {
+      "type": "line",
+      "bg": "shop_interior",
+      "brightness": 1.0,
+      "speaker": "",
+      "portrait": "",
+      "emotion": "",
+      "text": "林小满把几行字认真抄在食谱边上。她仍想先照着外公的做法试一遍。",
+      "next": "t007",
+      "bg_src": "assets/bg_shop_interior.webp"
+    },
+    "t006b": {
+      "type": "line",
+      "bg": "shop_interior",
+      "brightness": 1.0,
+      "speaker": "",
+      "portrait": "",
+      "emotion": "",
+      "text": "林小满把油纸折好收进围裙口袋，指尖在「她那碟」三个字上停了一会儿。",
+      "next": "t007",
+      "bg_src": "assets/bg_shop_interior.webp"
+    },
+    "t007": {
+      "type": "line",
+      "bg": "shop_interior",
+      "brightness": 1.0,
+      "speaker": "",
+      "portrait": "",
+      "emotion": "",
+      "text": "她还说不清这张便签意味着什么，只知道自己仍想先做出一笼像外公的包子。",
+      "next": "q_grade",
+      "bg_src": "assets/bg_shop_interior.webp"
     },
     "q_grade": {
       "type": "line",

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "shenglongxiang_ch1_save_v1";
+  const STORAGE_KEY = "shenglongxiang_ch1_save_v2";
 
   const DEFAULT_STATE = {
     node: "c001",
@@ -13,8 +13,39 @@
     flags: [],
     applied_nodes: [],
     minigame_results: {},
+    craft_metrics: {
+      knead: null,
+      filling: null,
+      wrapper: null,
+      pleat: null,
+      steam: null,
+    },
     chapter1_grade: "unset",
+    express_mode: false,
   };
+
+  const SKIP_PRE_MINIGAME_NODES = new Set([
+    "s1_game",
+    "s2_game",
+    "s3_game",
+    "s4_game",
+    "s5_game",
+  ]);
+
+  const EXPRESS_CHAIN = {
+    s1_game__action: "s2_game__action",
+    s2_game__action: "s3_game__action",
+    s3_game__action: "s4_game__action",
+    s4_game__action: "s5_game__action",
+  };
+
+  const STEP_LABELS = [
+    ["knead", "和面"],
+    ["filling", "调馅"],
+    ["wrapper", "制皮"],
+    ["pleat", "包馅"],
+    ["steam", "蒸制"],
+  ];
 
   let gameData = null;
   let state = clone(DEFAULT_STATE);
@@ -24,15 +55,20 @@
   let isTyping = false;
   let bgmPlaying = false;
   let activeLoopId = null;
+  let activeMinigameDestroy = null;
+  let isPlayingStage = false;
 
   const els = {
     shell: document.getElementById("game-shell"),
-    hudChapter: document.getElementById("hud-chapter"),
+    heroStartBtn: document.getElementById("hero-start-btn"),
+    heroExpressBtn: document.getElementById("hero-express-btn"),
+    demoVideo: document.getElementById("demo-video"),
     statCraft: document.getElementById("stat-craft"),
     statTaste: document.getElementById("stat-taste"),
     statRep: document.getElementById("stat-rep"),
     statSteam: document.getElementById("stat-steam"),
     btnBgm: document.getElementById("btn-bgm"),
+    btnSfx: document.getElementById("btn-sfx"),
     btnBack: document.getElementById("btn-back"),
     btnRestart: document.getElementById("btn-restart"),
     btnFullscreen: document.getElementById("btn-fullscreen"),
@@ -42,13 +78,14 @@
     startOverlay: document.getElementById("start-overlay"),
     btnPlayStart: document.getElementById("btn-play-start"),
     btnPlayResume: document.getElementById("btn-play-resume"),
-    heroStartBtn: document.getElementById("hero-start-btn"),
+    btnExpressCook: document.getElementById("btn-express-cook"),
     titlecardOverlay: document.getElementById("titlecard-overlay"),
     tcChap: document.getElementById("tc-chap"),
     tcTitle: document.getElementById("tc-title"),
     tcSub: document.getElementById("tc-sub"),
     btnTcNext: document.getElementById("btn-tc-next"),
     choicesOverlay: document.getElementById("choices-overlay"),
+    choicesBadge: document.getElementById("choices-badge"),
     choicesPrompt: document.getElementById("choices-prompt"),
     choicesContext: document.getElementById("choices-context"),
     choicesList: document.getElementById("choices-list"),
@@ -74,16 +111,47 @@
     return JSON.parse(JSON.stringify(obj));
   }
 
+  function mergeState(saved) {
+    const base = clone(DEFAULT_STATE);
+    if (!saved || typeof saved !== "object") return base;
+    return Object.assign(base, saved, {
+      craft_metrics: Object.assign(
+        clone(DEFAULT_STATE.craft_metrics),
+        saved.craft_metrics || {}
+      ),
+      flags: Array.isArray(saved.flags) ? saved.flags : [],
+      applied_nodes: Array.isArray(saved.applied_nodes) ? saved.applied_nodes : [],
+      minigame_results:
+        saved.minigame_results && typeof saved.minigame_results === "object"
+          ? saved.minigame_results
+          : {},
+    });
+  }
+
+  function stopActiveMinigame() {
+    if (typeof activeMinigameDestroy === "function") {
+      try {
+        activeMinigameDestroy();
+      } catch (_) {}
+      activeMinigameDestroy = null;
+    }
+  }
+
   function stopAnimLoop() {
     if (activeLoopId !== null) {
       cancelAnimationFrame(activeLoopId);
       activeLoopId = null;
     }
+    stopActiveMinigame();
   }
 
   function saveProgress() {
+    if (!isPlayingStage || state.express_mode) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ state, historyStack: historyStack.slice(-60) }));
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ state, historyStack: historyStack.slice(-60) })
+      );
     } catch (_) {}
   }
 
@@ -102,7 +170,7 @@
     els.statTaste.textContent = state.city_taste;
     els.statRep.textContent = state.reputation;
     els.statSteam.textContent = state.steam;
-    els.btnBack.disabled = historyStack.length === 0;
+    els.btnBack.disabled = !isPlayingStage || historyStack.length === 0;
   }
 
   function applyEffects(effects, key) {
@@ -197,9 +265,21 @@
 
   function gotoNode(nodeId, pushHist = true) {
     stopAnimLoop();
-    if (!gameData || !gameData.nodes[nodeId]) return;
+    if (!gameData) return;
+
+    let targetId = nodeId;
+    if (
+      SKIP_PRE_MINIGAME_NODES.has(targetId) &&
+      gameData.nodes[targetId] &&
+      gameData.nodes[targetId].next
+    ) {
+      targetId = gameData.nodes[targetId].next;
+    }
+
+    if (!gameData.nodes[targetId]) return;
     if (pushHist) pushSnapshot();
-    state.node = nodeId;
+    isPlayingStage = true;
+    state.node = targetId;
     saveProgress();
     renderCurrentNode();
   }
@@ -207,6 +287,7 @@
   function renderCurrentNode() {
     const node = gameData.nodes[state.node];
     if (!node) return;
+    isPlayingStage = true;
     updateHud();
 
     if (node.type === "grade_check") {
@@ -222,7 +303,8 @@
       if (node.effects) applyEffects(node.effects, state.node);
       els.dialogueBar.classList.remove("hidden");
       if (node.speaker) {
-        els.speakerTag.textContent = node.speaker;
+        els.speakerTag.textContent =
+          node.speaker === "文化札记" ? "外公手账札记" : node.speaker;
         els.speakerTag.classList.remove("hidden");
       } else {
         els.speakerTag.classList.add("hidden");
@@ -240,8 +322,18 @@
     }
 
     if (node.type === "choice") {
-      els.choicesPrompt.textContent = node.prompt || "请做出选择";
-      els.choicesContext.textContent = node.context || "";
+      const rawPrompt = node.prompt || "请做出选择";
+      const isCultureQuiz = /^嵊州文化问答/.test(rawPrompt);
+      const cleanPrompt = rawPrompt.replace(/^嵊州文化问答[①②③④⑤][：:]\s*/, "");
+      if (els.choicesBadge) {
+        els.choicesBadge.textContent = isCultureQuiz
+          ? "外公手账边注 · 嵊州风物"
+          : "这一刻的选择";
+      }
+      els.choicesPrompt.textContent = cleanPrompt;
+      els.choicesContext.textContent = isCultureQuiz
+        ? "答错不扣分，随口聊聊剡城里的老讲究。"
+        : node.context || "按自己的心意选择，故事会继续。";
       els.choicesList.innerHTML = "";
       (node.options || []).forEach((opt) => {
         const btn = document.createElement("button");
@@ -285,33 +377,170 @@
   }
 
   /* =====================================================
-     5 COOKING MINI-GAMES
+     EXPRESS MODE & COVER RESET
      ===================================================== */
-  function completeMinigame(node, quality) {
+  function returnToCover() {
     stopAnimLoop();
-    const route = (node.quality_routes && (node.quality_routes[quality] || node.quality_routes["合格"] || node.quality_routes["普通"])) || {};
+    clearInterval(typingTimer);
+    isTyping = false;
+    isPlayingStage = false;
+    state = clone(DEFAULT_STATE);
+    historyStack = [];
+    hideAllOverlays();
+    els.portraitWrap.classList.add("hidden");
+    els.stageBg.setAttribute("src", "assets/bg_shop_exterior.webp");
+    els.stageBg.style.filter = "brightness(1)";
+    els.startOverlay.classList.remove("hidden");
+    const saved = loadSavedProgress();
+    els.btnPlayResume.classList.toggle("hidden", !saved);
+    updateHud();
+  }
+
+  function startExpressCooking() {
+    stopAnimLoop();
+    state = clone(DEFAULT_STATE);
+    state.express_mode = true;
+    historyStack = [];
+    gotoNode("s1_game__action", false);
+  }
+
+  /* =====================================================
+     5 TACTILE CANVAS COOKING MINI-GAMES
+     ===================================================== */
+  function completeMinigame(node, quality, stepMetrics) {
+    stopAnimLoop();
+    const cfg = node.game_config || {};
+    const step = cfg.step || "knead";
+    const route =
+      (node.quality_routes &&
+        (node.quality_routes[quality] ||
+          node.quality_routes["合格"] ||
+          node.quality_routes["普通"])) ||
+      {};
+
     state.minigame_results[node.order_key || state.node] = quality;
-    setPetMood(quality === "惊艳" ? "cheer" : "happy");
+    state.craft_metrics[step] = stepMetrics || { quality };
+
+    if (!state.express_mode) {
+      setPetMood(quality === "惊艳" ? "cheer" : "happy");
+    }
+
+    if (state.express_mode && step === "steam") {
+      applyEffects(route.effects, `${state.node}:${quality}`);
+      renderExpressSummary();
+      return;
+    }
+
+    const isSteamStep = step === "steam";
+    const nextExpressId = EXPRESS_CHAIN[state.node];
+    const nextBtnLabel =
+      state.express_mode && nextExpressId ? "下一步工序" : "继续剧情";
+
+    const review =
+      isSteamStep && window.SLXMiniGames
+        ? window.SLXMiniGames.getBasketReview(state.craft_metrics)
+        : null;
+
+    if (review) {
+      setPetMood(review.mood);
+      appendPetMsg(review.comment, "bot");
+    }
+
     els.minigameBox.innerHTML = `
       <div class="mg-head">
         <span class="mg-title">${node.order_label || "手作完成"}</span>
-        <span class="mg-progress">评价：${quality}</span>
+        <span class="mg-progress">手艺判定：${quality}</span>
       </div>
-      <div class="mg-feedback">本步手艺判定：<strong>${quality}</strong></div>
-      <p class="mg-inst" style="text-align:center;">${
-        quality === "惊艳" ? "手感恰到好处，像外公手把手教过一般。" :
-        quality === "合格" ? "稳稳做成了这一步，继续往下走吧。" :
-        "虽然手忙脚乱了些，但做坏的一笼最会教人。"
-      }</p>
+      ${
+        isSteamStep
+          ? `<div class="basket-showcase">
+               <canvas class="basket-canvas" id="mg-basket-canvas" data-size="180"></canvas>
+               <p class="basket-review-note">笼宝：「${review ? review.comment : "热乎乎出笼啦！"}」</p>
+             </div>`
+          : `<div class="mg-feedback">本步手艺判定：<strong>${quality}</strong></div>
+             <p class="mg-inst" style="text-align:center;">${
+               quality === "惊艳"
+                 ? "手感恰到好处，像外公手把手教过一般。"
+                 : quality === "合格"
+                 ? "稳稳做成了这一步，继续往下走吧。"
+                 : "虽然手忙脚乱了些，但做坏的一笼最会教人。"
+             }</p>`
+      }
       <div class="mg-actions">
-        <button type="button" class="btn btn-primary" id="mg-continue-btn">继续剧情</button>
+        <button type="button" class="btn btn-primary" id="mg-continue-btn">${nextBtnLabel}</button>
       </div>
     `;
-    document.getElementById("mg-continue-btn").addEventListener("click", () => {
-      pushSnapshot();
-      applyEffects(route.effects, `${state.node}:${quality}`);
-      gotoNode(route.next, false);
-    });
+
+    if (isSteamStep && window.SLXMiniGames) {
+      window.SLXMiniGames.renderBasketCanvas(
+        document.getElementById("mg-basket-canvas"),
+        state.craft_metrics
+      );
+    }
+
+    document
+      .getElementById("mg-continue-btn")
+      .addEventListener("click", () => {
+        if (state.express_mode && nextExpressId) {
+          applyEffects(route.effects, `${state.node}:${quality}`);
+          gotoNode(nextExpressId, false);
+        } else {
+          pushSnapshot();
+          applyEffects(route.effects, `${state.node}:${quality}`);
+          gotoNode(route.next, false);
+        }
+      });
+  }
+
+  function renderExpressSummary() {
+    const review = window.SLXMiniGames
+      ? window.SLXMiniGames.getBasketReview(state.craft_metrics)
+      : { mood: "cheer", comment: "第一笼热气腾腾出锅啦！" };
+
+    setPetMood(review.mood);
+    appendPetMsg(review.comment, "bot");
+
+    const tagsHtml = STEP_LABELS.map(([key, label]) => {
+      const q = (state.craft_metrics[key] && state.craft_metrics[key].quality) || "完成";
+      return `<span class="stat-pill">${label} <strong>${q}</strong></span>`;
+    }).join("");
+
+    els.minigameBox.innerHTML = `
+      <div class="mg-head">
+        <span class="mg-title">五步手作体验完成 · 第一笼出锅</span>
+        <span class="mg-progress">直奔厨房模式</span>
+      </div>
+      <div class="basket-showcase">
+        <canvas class="basket-canvas" id="express-basket-canvas" data-size="180"></canvas>
+        <p class="basket-review-note">笼宝：「${review.comment}」</p>
+      </div>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        ${tagsHtml}
+      </div>
+      <div class="mg-actions">
+        <button type="button" class="btn btn-primary" id="express-full-btn">从头体验第一章完整剧情</button>
+        <button type="button" class="btn btn-ghost" id="express-retry-btn">再做一笼包子</button>
+      </div>
+    `;
+
+    if (window.SLXMiniGames) {
+      window.SLXMiniGames.renderBasketCanvas(
+        document.getElementById("express-basket-canvas"),
+        state.craft_metrics
+      );
+    }
+
+    document
+      .getElementById("express-full-btn")
+      .addEventListener("click", () => {
+        state = clone(DEFAULT_STATE);
+        historyStack = [];
+        gotoNode(gameData.start || "c001", false);
+      });
+
+    document
+      .getElementById("express-retry-btn")
+      .addEventListener("click", startExpressCooking);
   }
 
   function renderCookingMinigame(node) {
@@ -319,265 +548,40 @@
     const step = cfg.step || "knead";
     const craftBonus = Math.min(10, state.craft * 1.2);
 
-    if (step === "knead") {
-      let round = 1;
-      let hits = 0;
-      let pos = 10;
-      let dir = 1;
-      const zoneStart = 38 - craftBonus * 0.4;
-      const zoneWidth = 24 + craftBonus * 0.8;
+    stopActiveMinigame();
 
-      els.minigameBox.innerHTML = `
-        <div class="mg-head">
-          <span class="mg-title">${node.order_label || "第一步 · 和面"}</span>
-          <span class="mg-progress" id="knead-prog">第 1 / 3 次揉压</span>
-        </div>
-        <p class="mg-inst">${cfg.instruction || "指针进入金色区域时点击揉压（或按空格）。"}</p>
-        <div class="mg-track">
-          <div class="mg-zone" style="left:${zoneStart}%;width:${zoneWidth}%;"></div>
-          <div class="mg-pointer" id="knead-ptr" style="left:10%;"></div>
-        </div>
-        <div class="mg-feedback" id="knead-fb">看准金色力度区！</div>
-        <div class="mg-actions">
-          <button type="button" class="btn btn-primary" id="knead-hit">揉压面团</button>
-        </div>
-      `;
-
-      const ptr = document.getElementById("knead-ptr");
-      const fb = document.getElementById("knead-fb");
-      const prog = document.getElementById("knead-prog");
-
-      function tick() {
-        pos += dir * 1.35;
-        if (pos >= 96) { pos = 96; dir = -1; }
-        if (pos <= 4) { pos = 4; dir = 1; }
-        ptr.style.left = `${pos}%`;
-        activeLoopId = requestAnimationFrame(tick);
-      }
-      activeLoopId = requestAnimationFrame(tick);
-
-      function trigger() {
-        const ok = pos >= zoneStart && pos <= zoneStart + zoneWidth;
-        if (ok) { hits += 1; fb.textContent = "力度刚刚好！"; }
-        else { fb.textContent = "稍微偏了一点~"; }
-        if (round >= 3) {
-          const quality = hits === 3 ? "惊艳" : hits >= 1 ? "合格" : "普通";
-          completeMinigame(node, quality);
-          return;
+    if (window.SLXMiniGames) {
+      activeMinigameDestroy = window.SLXMiniGames.mount(
+        els.minigameBox,
+        step,
+        {
+          craftBonus,
+          node,
+          metrics: state.craft_metrics,
+          onPetReact(mood, msg) {
+            if (mood) setPetMood(mood);
+            if (msg) appendPetMsg(msg, "bot");
+          },
+          onComplete(quality, stepMetrics) {
+            completeMinigame(node, quality, stepMetrics);
+          },
         }
-        round += 1;
-        prog.textContent = `第 ${round} / 3 次揉压`;
-      }
-      document.getElementById("knead-hit").addEventListener("click", trigger);
-      return;
+      );
     }
-
-    if (step === "filling") {
-      const order = ["猪肉", "葱花", "酱油", "料酒"];
-      let nextIdx = 0;
-      let mistakes = 0;
-      let stirs = 0;
-
-      els.minigameBox.innerHTML = `
-        <div class="mg-head">
-          <span class="mg-title">${node.order_label || "第二步 · 调馅"}</span>
-          <span class="mg-progress" id="fill-prog">顺序：猪肉 → 葱花 → 酱油 → 料酒</span>
-        </div>
-        <p class="mg-inst">${cfg.instruction || "按顺序加入食材，再顺时针搅拌 6 次。"}</p>
-        <div class="mg-btn-grid" id="fill-grid">
-          ${order.map((item) => `<button type="button" class="mg-item-btn" data-item="${item}">${item}</button>`).join("")}
-        </div>
-        <div class="mg-feedback" id="fill-fb">先点击「猪肉」下盆</div>
-        <div class="mg-actions">
-          <button type="button" class="btn btn-primary hidden" id="fill-stir">顺时针搅拌 (0 / 6)</button>
-        </div>
-      `;
-
-      const fb = document.getElementById("fill-fb");
-      const stirBtn = document.getElementById("fill-stir");
-      const buttons = els.minigameBox.querySelectorAll(".mg-item-btn");
-
-      buttons.forEach((b) => {
-        b.addEventListener("click", () => {
-          const name = b.dataset.item;
-          if (name === order[nextIdx]) {
-            b.classList.add("done");
-            b.disabled = true;
-            nextIdx += 1;
-            if (nextIdx >= order.length) {
-              fb.textContent = "食材齐了！现在顺时针搅拌 6 下。";
-              stirBtn.classList.remove("hidden");
-            } else {
-              fb.textContent = `已加入 ${name}，下一步：${order[nextIdx]}`;
-            }
-          } else {
-            mistakes += 1;
-            b.classList.add("wrong");
-            fb.textContent = `顺序不对哦，现在需要「${order[nextIdx]}」`;
-          }
-        });
-      });
-
-      stirBtn.addEventListener("click", () => {
-        stirs += 1;
-        stirBtn.textContent = `顺时针搅拌 (${stirs} / 6)`;
-        if (stirs >= 6) {
-          const quality = mistakes === 0 ? "惊艳" : mistakes <= 2 ? "合格" : "普通";
-          completeMinigame(node, quality);
-        }
-      });
-      return;
-    }
-
-    if (step === "wrapper") {
-      let round = 1;
-      let hits = 0;
-      let size = 44;
-      let dir = 1;
-
-      els.minigameBox.innerHTML = `
-        <div class="mg-head">
-          <span class="mg-title">${node.order_label || "第三步 · 制皮"}</span>
-          <span class="mg-progress" id="wrap-prog">第 1 / 3 张面皮</span>
-        </div>
-        <p class="mg-inst">${cfg.instruction || "白圈贴近金色圆环（82px–110px）时点击定型，控制中间厚、边缘薄。"}</p>
-        <div class="wrapper-ring-stage">
-          <div class="wrapper-target-ring"></div>
-          <div class="wrapper-active-ring" id="wrap-ring" style="width:44px;height:44px;"></div>
-        </div>
-        <div class="mg-feedback" id="wrap-fb">圆圈重合金色环时落手！</div>
-        <div class="mg-actions">
-          <button type="button" class="btn btn-primary" id="wrap-hit">擀好这一张</button>
-        </div>
-      `;
-
-      const ring = document.getElementById("wrap-ring");
-      const fb = document.getElementById("wrap-fb");
-      const prog = document.getElementById("wrap-prog");
-
-      function tick() {
-        size += dir * 1.45;
-        if (size >= 134) { size = 134; dir = -1; }
-        if (size <= 40) { size = 40; dir = 1; }
-        ring.style.width = `${size}px`;
-        ring.style.height = `${size}px`;
-        activeLoopId = requestAnimationFrame(tick);
-      }
-      activeLoopId = requestAnimationFrame(tick);
-
-      document.getElementById("wrap-hit").addEventListener("click", () => {
-        const minOk = 82 - craftBonus * 0.5;
-        const maxOk = 110 + craftBonus * 0.5;
-        if (size >= minOk && size <= maxOk) {
-          hits += 1;
-          fb.textContent = "中间留骨、边上留路，匀称！";
-        } else {
-          fb.textContent = "稍厚或稍薄了一点";
-        }
-        if (round >= 3) {
-          const quality = hits === 3 ? "惊艳" : hits >= 1 ? "合格" : "普通";
-          completeMinigame(node, quality);
-          return;
-        }
-        round += 1;
-        prog.textContent = `第 ${round} / 3 张面皮`;
-      });
-      return;
-    }
-
-    if (step === "pleat") {
-      let pleats = 0;
-      let startTime = null;
-      const total = cfg.pleats || 22;
-
-      els.minigameBox.innerHTML = `
-        <div class="mg-head">
-          <span class="mg-title">${node.order_label || "第四步 · 包馅"}</span>
-          <span class="mg-progress" id="pleat-prog">0 / ${total} 褶</span>
-        </div>
-        <p class="mg-inst">${cfg.instruction || "快速点击「捏一褶」完成 22 个褶子，最后收紧顶部！"}</p>
-        <div class="pleat-stage">
-          <div class="pleat-dots" id="pleat-dots">
-            ${Array.from({ length: total }, () => `<span class="pleat-dot"></span>`).join("")}
-          </div>
-        </div>
-        <div class="mg-feedback" id="pleat-fb">顺时针捏出均匀的褶子</div>
-        <div class="mg-actions">
-          <button type="button" class="btn btn-primary" id="pleat-hit">捏一褶</button>
-          <button type="button" class="btn btn-primary hidden" id="pleat-seal">收紧顶部封口</button>
-        </div>
-      `;
-
-      const dots = els.minigameBox.querySelectorAll(".pleat-dot");
-      const prog = document.getElementById("pleat-prog");
-      const fb = document.getElementById("pleat-fb");
-      const hitBtn = document.getElementById("pleat-hit");
-      const sealBtn = document.getElementById("pleat-seal");
-
-      hitBtn.addEventListener("click", () => {
-        if (!startTime) startTime = Date.now();
-        if (pleats < total) {
-          dots[pleats].classList.add("filled");
-          pleats += 1;
-          prog.textContent = `${pleats} / ${total} 褶`;
-          if (pleats === 11) fb.textContent = "第一轮 11 褶完成，继续顺时针捏完！";
-          if (pleats >= total) {
-            hitBtn.classList.add("hidden");
-            sealBtn.classList.remove("hidden");
-            fb.textContent = "22 褶到位！点击收紧顶部封口。";
-          }
-        }
-      });
-
-      sealBtn.addEventListener("click", () => {
-        const elapsed = (Date.now() - (startTime || Date.now())) / 1000;
-        const quality = elapsed <= 12 ? "惊艳" : elapsed <= 22 ? "合格" : "普通";
-        completeMinigame(node, quality);
-      });
-      return;
-    }
-
-    // steam step
-    let temp = 15;
-    let dir = 1;
-    const zStart = 58 - craftBonus * 0.4;
-    const zWidth = 22 + craftBonus * 0.8;
-
-    els.minigameBox.innerHTML = `
-      <div class="mg-head">
-        <span class="mg-title">${node.order_label || "第五步 · 蒸制"}</span>
-        <span class="mg-progress">控火开笼</span>
-      </div>
-      <p class="mg-inst">${cfg.instruction || "等待蒸汽温度到达金色最佳窗口，按下「揭盖开笼」！"}</p>
-      <div class="mg-track">
-        <div class="mg-zone" style="left:${zStart}%;width:${zWidth}%;"></div>
-        <div class="mg-pointer" id="steam-ptr" style="left:15%;"></div>
-      </div>
-      <div class="mg-feedback" id="steam-fb">白气正在升腾……</div>
-      <div class="mg-actions">
-        <button type="button" class="btn btn-primary" id="steam-hit">揭盖开笼</button>
-      </div>
-    `;
-
-    const ptr = document.getElementById("steam-ptr");
-    function tick() {
-      temp += dir * 1.15;
-      if (temp >= 96) { temp = 96; dir = -1; }
-      if (temp <= 8) { temp = 8; dir = 1; }
-      ptr.style.left = `${temp}%`;
-      activeLoopId = requestAnimationFrame(tick);
-    }
-    activeLoopId = requestAnimationFrame(tick);
-
-    document.getElementById("steam-hit").addEventListener("click", () => {
-      const dist = Math.abs(temp - (zStart + zWidth / 2));
-      const quality = temp >= zStart && temp <= zStart + zWidth ? "惊艳" : dist <= 22 ? "合格" : "普通";
-      completeMinigame(node, quality);
-    });
   }
 
   function renderEnding(node) {
-    const gradeLabel = { high: "烟火入心", mid: "守灶有声", low: "第一笼起步" }[state.chapter1_grade] || "第一笼完成";
+    const gradeLabel =
+      { high: "烟火入心", mid: "守灶有声", low: "第一笼起步" }[
+        state.chapter1_grade
+      ] || "第一笼完成";
+
+    const hasCooked = STEP_LABELS.some(([k]) => !!state.craft_metrics[k]);
+    const review =
+      hasCooked && window.SLXMiniGames
+        ? window.SLXMiniGames.getBasketReview(state.craft_metrics)
+        : null;
+
     const flagsHtml = state.flags.length
       ? state.flags.map((f) => `<span class="stat-pill">${f}</span>`).join(" ")
       : `<span class="stat-pill">初入灶台</span>`;
@@ -585,8 +589,20 @@
     els.endingBox.innerHTML = `
       <span class="ending-badge">获得关键残页：失传老面配方 · 残页一</span>
       <h3>第一章完成 · ${gradeLabel}</h3>
+      ${
+        hasCooked
+          ? `<div class="basket-showcase">
+               <canvas class="basket-canvas" id="ending-basket-canvas" data-size="168"></canvas>
+               ${
+                 review
+                   ? `<p class="basket-review-note">笼宝：「${review.comment}」</p>`
+                   : ""
+               }
+             </div>`
+          : ""
+      }
       <p style="color:var(--paper-dim);font-size:14.5px;margin-bottom:12px;">
-        「这不是林叔的包子。」张思铭的话留在门外。明天清晨，店门还要继续开——更多街坊、四项非遗与其余五片老面配方在完整版 PC 端等你解锁。
+        「这不是林叔的包子。」张思铭的话留在门外。明天清晨，店门还要继续开——更多街坊、非遗手艺与其余五片老面配方在完整版 PC 端等你解锁。
       </p>
       <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">${flagsHtml}</div>
       <div class="ending-stats-grid">
@@ -600,7 +616,17 @@
         <a href="https://github.com/Ziranhuan/shenglongxiang-game" target="_blank" rel="noopener" class="btn btn-ghost">GitHub 完整 6 章源码</a>
       </div>
     `;
-    document.getElementById("btn-replay-end").addEventListener("click", restartChapter);
+
+    if (hasCooked && window.SLXMiniGames) {
+      window.SLXMiniGames.renderBasketCanvas(
+        document.getElementById("ending-basket-canvas"),
+        state.craft_metrics
+      );
+    }
+
+    document
+      .getElementById("btn-replay-end")
+      .addEventListener("click", restartChapter);
   }
 
   function restartChapter() {
@@ -608,7 +634,7 @@
     state = clone(DEFAULT_STATE);
     historyStack = [];
     localStorage.removeItem(STORAGE_KEY);
-    gotoNode(gameData.start || "c001", false);
+    returnToCover();
   }
 
   /* =====================================================
@@ -657,7 +683,10 @@
       if (hint) {
         appendPetMsg(hint, "bot");
       } else {
-        appendPetMsg("先跟着小满的步子慢慢来，不急着追求满分，每一笼都会教人东西的~", "bot");
+        appendPetMsg(
+          "先跟着小满的步子慢慢来，不急着追求满分，每一笼都会教人东西的~",
+          "bot"
+        );
       }
       return;
     }
@@ -666,8 +695,14 @@
     const kb = gameData.kb || [];
     for (const item of kb) {
       if (item.name === q || (item.aliases || []).includes(q)) {
-        const bg = item.cultural_bg.length > 80 ? `${item.cultural_bg.slice(0, 80)}……` : item.cultural_bg;
-        appendPetMsg(`嘿嘿！你问的是【${item.name}】吧？${item.intro} ${item.features} ${bg}`, "bot");
+        const bg =
+          item.cultural_bg.length > 80
+            ? `${item.cultural_bg.slice(0, 80)}……`
+            : item.cultural_bg;
+        appendPetMsg(
+          `嘿嘿！你问的是【${item.name}】吧？${item.intro} ${item.features} ${bg}`,
+          "bot"
+        );
         return;
       }
     }
@@ -676,10 +711,17 @@
     let best = null;
     let bestScore = 0;
     for (const item of kb) {
-      const text = item.name + (item.aliases || []).join("") + item.intro + item.features + item.cultural_bg;
+      const text =
+        item.name +
+        (item.aliases || []).join("") +
+        item.intro +
+        item.features +
+        item.cultural_bg;
       const tBi = charBigrams(text);
       let overlap = 0;
-      qBi.forEach((g) => { if (tBi.has(g)) overlap += 1; });
+      qBi.forEach((g) => {
+        if (tBi.has(g)) overlap += 1;
+      });
       if (overlap > bestScore) {
         bestScore = overlap;
         best = item;
@@ -687,12 +729,20 @@
     }
 
     if (best && bestScore > 0) {
-      const bg = best.cultural_bg.length > 80 ? `${best.cultural_bg.slice(0, 80)}……` : best.cultural_bg;
-      appendPetMsg(`嘿嘿！你问的是【${best.name}】吧？${best.intro} ${best.features} ${bg}`, "bot");
+      const bg =
+        best.cultural_bg.length > 80
+          ? `${best.cultural_bg.slice(0, 80)}……`
+          : best.cultural_bg;
+      appendPetMsg(
+        `嘿嘿！你问的是【${best.name}】吧？${best.intro} ${best.features} ${bg}`,
+        "bot"
+      );
       return;
     }
 
-    const fallbacks = gameData.fallbacks || ["嘿嘿，俺笼宝就知道吃的，你问问嵊州小笼包、榨面、豆腐包试试？"];
+    const fallbacks = gameData.fallbacks || [
+      "嘿嘿，俺笼宝就知道吃的，你问问嵊州小笼包、榨面、豆腐包试试？",
+    ];
     appendPetMsg(fallbacks[Math.floor(Math.random() * fallbacks.length)], "bot");
   }
 
@@ -707,6 +757,7 @@
     if (saved) {
       els.btnPlayResume.classList.remove("hidden");
     }
+    updateHud();
 
     els.btnPlayStart.addEventListener("click", () => {
       state = clone(DEFAULT_STATE);
@@ -717,15 +768,29 @@
     els.btnPlayResume.addEventListener("click", () => {
       const s = loadSavedProgress();
       if (s) {
-        state = s.state;
+        state = mergeState(s.state);
         historyStack = s.historyStack || [];
         renderCurrentNode();
       }
     });
 
+    els.btnExpressCook.addEventListener("click", startExpressCooking);
+
     els.heroStartBtn?.addEventListener("click", () => {
       if (!els.startOverlay.classList.contains("hidden")) {
         els.btnPlayStart.click();
+      }
+    });
+
+    els.heroExpressBtn?.addEventListener("click", () => {
+      startExpressCooking();
+    });
+
+    els.demoVideo?.addEventListener("play", () => {
+      if (bgmPlaying) {
+        els.bgmAudio.pause();
+        bgmPlaying = false;
+        els.btnBgm.textContent = "音乐: 关";
       }
     });
 
@@ -740,25 +805,34 @@
       if (document.activeElement === els.petInput) return;
       if (e.code === "Space" || e.code === "Enter") {
         const node = gameData?.nodes[state.node];
-        if (!els.dialogueBar.classList.contains("hidden") && node?.type === "line") {
+        if (
+          isPlayingStage &&
+          !els.dialogueBar.classList.contains("hidden") &&
+          node?.type === "line"
+        ) {
           e.preventDefault();
           advanceDialogue();
           return;
         }
-        if (!els.minigameOverlay.classList.contains("hidden")) {
-          const hitBtn = document.getElementById("knead-hit") || document.getElementById("wrap-hit") || document.getElementById("steam-hit") || document.getElementById("pleat-hit") || document.getElementById("mg-continue-btn");
-          if (hitBtn && !hitBtn.classList.contains("hidden")) {
+        if (
+          isPlayingStage &&
+          !els.minigameOverlay.classList.contains("hidden")
+        ) {
+          const contBtn =
+            document.getElementById("mg-continue-btn") ||
+            document.getElementById("express-full-btn");
+          if (contBtn && !contBtn.classList.contains("hidden")) {
             e.preventDefault();
-            hitBtn.click();
+            contBtn.click();
           }
         }
       }
     });
 
     els.btnBack.addEventListener("click", () => {
-      if (historyStack.length === 0) return;
+      if (!isPlayingStage || historyStack.length === 0) return;
       stopAnimLoop();
-      state = historyStack.pop();
+      state = mergeState(historyStack.pop());
       saveProgress();
       renderCurrentNode();
     });
@@ -769,13 +843,20 @@
       if (bgmPlaying) {
         els.bgmAudio.pause();
         bgmPlaying = false;
-        els.btnBgm.textContent = "BGM: 关";
+        els.btnBgm.textContent = "音乐: 关";
       } else {
         els.bgmAudio.volume = 0.45;
         els.bgmAudio.play().catch(() => {});
         bgmPlaying = true;
-        els.btnBgm.textContent = "BGM: 开";
+        els.btnBgm.textContent = "音乐: 开";
       }
+    });
+
+    els.btnSfx?.addEventListener("click", () => {
+      if (!window.SLXMiniGames) return;
+      const nextMuted = !window.SLXMiniGames.isMuted();
+      window.SLXMiniGames.setMuted(nextMuted);
+      els.btnSfx.textContent = nextMuted ? "音效: 关" : "音效: 开";
     });
 
     els.btnFullscreen.addEventListener("click", () => {
@@ -787,7 +868,10 @@
     });
 
     // Pet widget
-    appendPetMsg("热乎着呢！俺是「笼宝」，关于嵊州小吃或者当前步骤卡壳了，随时问俺~", "bot");
+    appendPetMsg(
+      "热乎着呢！俺是「笼宝」，想了解嵊州小吃或者做包子卡壳了，随时问俺~",
+      "bot"
+    );
 
     els.petFab.addEventListener("click", () => {
       els.petPanel.classList.toggle("hidden");
