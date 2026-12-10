@@ -112,7 +112,7 @@
       "speaker": "",
       "portrait": "",
       "emotion": "",
-      "text": "外公的老厨房。江南老宅厨房，暖黄主色，木质橱柜、砖灶、竹蒸笼，窗外青瓦白墙。桌上摊着那本食谱，旁边没有老面——缺页了。",
+      "text": "外公的老厨房。木案、砖灶和竹蒸笼还在老地方。桌上摊着缺页手账，面粉旁多了一小碟普通酵母；外公养的那份老面却没有留下。",
       "next": "k002",
       "bg_src": "assets/bg_shop_interior.webp"
     },
@@ -123,7 +123,7 @@
       "speaker": "林小满",
       "portrait": "小满",
       "emotion": "思索",
-      "text": "没有老面……那就先上网查查普通馒头的做法吧。先把包子做出来再说。",
+      "text": "没有老面……先用普通酵母试试吧。把包子做出来再说。",
       "next": "k003",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_think.webp"
@@ -146,83 +146,46 @@
       "speaker": "林小满",
       "portrait": "小满",
       "emotion": "挽袖",
-      "text": "第一步，和面。倒面粉、加水、揉面。外公写的是「轻重有度，感受面的脾气」。",
-      "next": "s1_qa",
+      "text": "第一步，和面。外公写「轻重有度，感受面的脾气」。水多了加面，面多了加水，先试试手。",
+      "next": "s1_game__action",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_roll.webp"
     },
     "s1_qa__feedback_01": {
       "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "speaker": "文化札记",
-      "portrait": "",
-      "emotion": "",
-      "text": "正确答案：王羲之。王羲之晚年定居嵊州金庭，剡县的山水陪他走完最后一段。",
-      "next": "s1_game",
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "外公夹着一张金庭旧照：王羲之晚年曾在这里隐居。",
+      "next": "s1_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s1_qa__feedback_02": {
       "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "speaker": "文化札记",
-      "portrait": "",
-      "emotion": "",
-      "text": "正确答案：王羲之。王羲之晚年定居嵊州金庭，剡县的山水陪他走完最后一段。",
-      "next": "s1_game",
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "外公夹着一张金庭旧照：王羲之晚年曾在这里隐居。",
+      "next": "s1_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s1_qa__feedback_03": {
       "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "speaker": "文化札记",
-      "portrait": "",
-      "emotion": "",
-      "text": "正确答案：王羲之。王羲之晚年定居嵊州金庭，剡县的山水陪他走完最后一段。",
-      "next": "s1_game",
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "外公夹着一张金庭旧照：王羲之晚年曾在这里隐居。",
+      "next": "s1_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s1_qa": {
-      "type": "choice",
+      "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "portrait": "",
-      "emotion": "",
-      "prompt": "嵊州文化问答①：嵊州古称'剡县'，下面哪位历史名人曾在嵊州金庭隐居终老？",
-      "context": "选择会改变口碑、蒸汽值与人与人的距离。",
-      "options": [
-        {
-          "id": "s1_game",
-          "label": "王羲之",
-          "note": "",
-          "next": "s1_qa__feedback_01",
-          "effects": {
-            "craft": 1,
-            "city_taste": 1,
-            "flag_add": "文化通·一"
-          },
-          "primary": true
-        },
-        {
-          "id": "s1_game",
-          "label": "苏东坡",
-          "note": "",
-          "next": "s1_qa__feedback_02",
-          "effects": {},
-          "primary": false
-        },
-        {
-          "id": "s1_game",
-          "label": "陆游",
-          "note": "",
-          "next": "s1_qa__feedback_03",
-          "effects": {},
-          "primary": false
-        }
-      ],
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "手账边注留在厨房里，先继续手里的这一工序。",
+      "next": "s1_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s1_game": {
       "type": "line",
@@ -231,7 +194,7 @@
       "speaker": "系统",
       "portrait": "",
       "emotion": "",
-      "text": "倒面粉、加水、揉面。看准力度指针进入金色区域时点击或按空格，完成三次揉压。",
+      "text": "轻点或按住水勺、面粉筛调匀，再在面团上按住、松手，感受三次回弹。",
       "next": "s1_game__action",
       "bg_src": "assets/bg_shop_interior.webp"
     },
@@ -242,7 +205,21 @@
       "gameplay": "cooking_step",
       "game_config": {
         "step": "knead",
-        "instruction": "看准金色力度区域，点击或按空格完成三次揉压，让面团从粗糙变得光滑。"
+        "instruction": "轻点或按住水勺、面粉筛调匀，再在面团上按住、松手，感受三次回弹。",
+        "kitchen_observation": {
+          "id": "jin_ting",
+          "step": "knead",
+          "title": "金庭旧照 · 王羲之",
+          "text": "外公夹着一张金庭旧照：王羲之晚年曾在这里隐居。",
+          "detail": "王羲之晚年曾在今嵊州金庭隐居。手账夹着的旧照把这一段地方记忆留在厨房里；兰亭与金庭是不同的地点。",
+          "source": "https://www.qxzh.zj.cn/art/2023/4/6/art_1229723205_58921305.html?key="
+        },
+        "bun_count": 6,
+        "transition": {
+          "kind": "ferment",
+          "durationMs": 1500,
+          "text": "普通酵母已揉进面里。盖上湿布，等面团发起来。"
+        }
       },
       "tutorial": true,
       "order_key": "tutorial_basket",
@@ -251,7 +228,7 @@
         "惊艳": {
           "next": "s1_good",
           "effects": {
-            "craft": 2,
+            "craft": 1,
             "steam": 1
           }
         },
@@ -265,6 +242,7 @@
         "普通": {
           "next": "s1_miss",
           "effects": {
+            "craft": 1,
             "steam": 1
           }
         }
@@ -290,7 +268,7 @@
       "speaker": "林小满",
       "portrait": "小满",
       "emotion": "一般",
-      "text": "面团勉强成形，不过比外公揉的差远了——他的面团像有生命似的。",
+      "text": "总算揉成团了。先这样，等会儿看看发得怎么样。",
       "next": "s2_intro",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_normal.webp"
@@ -302,7 +280,7 @@
       "speaker": "林小满",
       "portrait": "小满",
       "emotion": "苦笑",
-      "text": "太粘了……外公的批注上写「水多了加面，面多了加水」，果然是经验之谈。",
+      "text": "水和面的量还是没调好……先往下做，下一回再试。",
       "next": "s2_intro",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_apology.webp"
@@ -314,82 +292,46 @@
       "speaker": "林小满",
       "portrait": "小满",
       "emotion": "看食谱",
-      "text": "第二步，调馅。加猪肉、葱、酱油、料酒，搅拌。外公写「顺着一个方向搅，馅才不会散」。",
-      "next": "s2_qa",
+      "text": "第二步，调馅。葱花切细，酱油和料酒慢慢添。「顺着一个方向搅，馅才不会散。」",
+      "next": "s2_game__action",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_dough.webp"
     },
     "s2_qa__feedback_01": {
       "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "speaker": "文化札记",
-      "portrait": "",
-      "emotion": "",
-      "text": "正确答案：落地唱书。越剧从嵊州乡间的落地唱书长出来，后来才走向更大的舞台。",
-      "next": "s2_game",
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "越剧的根，是嵊州乡间的落地唱书。",
+      "next": "s2_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s2_qa__feedback_02": {
       "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "speaker": "文化札记",
-      "portrait": "",
-      "emotion": "",
-      "text": "正确答案：落地唱书。越剧从嵊州乡间的落地唱书长出来，后来才走向更大的舞台。",
-      "next": "s2_game",
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "越剧的根，是嵊州乡间的落地唱书。",
+      "next": "s2_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s2_qa__feedback_03": {
       "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "speaker": "文化札记",
-      "portrait": "",
-      "emotion": "",
-      "text": "正确答案：落地唱书。越剧从嵊州乡间的落地唱书长出来，后来才走向更大的舞台。",
-      "next": "s2_game",
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "越剧的根，是嵊州乡间的落地唱书。",
+      "next": "s2_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s2_qa": {
-      "type": "choice",
+      "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "portrait": "",
-      "emotion": "",
-      "prompt": "嵊州文化问答②：越剧最早从哪种民间艺术形式发展而来？",
-      "context": "选择会改变口碑、蒸汽值与人与人的距离。",
-      "options": [
-        {
-          "id": "s2_game",
-          "label": "落地唱书",
-          "note": "",
-          "next": "s2_qa__feedback_01",
-          "effects": {
-            "city_taste": 1,
-            "flag_add": "文化通·二"
-          },
-          "primary": true
-        },
-        {
-          "id": "s2_game",
-          "label": "京剧",
-          "note": "",
-          "next": "s2_qa__feedback_02",
-          "effects": {},
-          "primary": false
-        },
-        {
-          "id": "s2_game",
-          "label": "黄梅戏",
-          "note": "",
-          "next": "s2_qa__feedback_03",
-          "effects": {},
-          "primary": false
-        }
-      ],
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "手账边注留在厨房里，先继续手里的这一工序。",
+      "next": "s2_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s2_game": {
       "type": "line",
@@ -398,7 +340,7 @@
       "speaker": "系统",
       "portrait": "",
       "emotion": "",
-      "text": "将食材按正确顺序加入，顺时针搅拌至馅料均匀。",
+      "text": "轻点或按住调料瓶控量，过量可添肉；在碗中顺时针画圈，松手还能接着搅。",
       "next": "s2_game__action",
       "bg_src": "assets/bg_shop_interior.webp"
     },
@@ -409,7 +351,16 @@
       "gameplay": "cooking_step",
       "game_config": {
         "step": "filling",
-        "instruction": "按顺序加入猪肉、葱、酱油与料酒，再顺时针搅拌。"
+        "instruction": "轻点或按住调料瓶控量，过量可添肉；在碗中顺时针画圈，松手还能接着搅。",
+        "kitchen_observation": {
+          "id": "yue_opera",
+          "step": "filling",
+          "title": "窗外唱腔 · 越剧",
+          "text": "越剧的根，是嵊州乡间的落地唱书。",
+          "detail": "越剧发源于嵊县一带，在落地唱书基础上吸收其他曲种、剧种的艺术发展。窗外的一句唱腔可以陪着搅馅，不用停手作答。",
+          "source": "https://www.ihchina.cn/project_details/13267.html"
+        },
+        "bun_count": 6
       },
       "tutorial": false,
       "order_key": "note_puzzle",
@@ -418,7 +369,7 @@
         "惊艳": {
           "next": "s2_good",
           "effects": {
-            "craft": 2,
+            "craft": 1,
             "steam": 1
           }
         },
@@ -432,6 +383,7 @@
         "普通": {
           "next": "s2_miss",
           "effects": {
+            "craft": 1,
             "steam": 1
           }
         }
@@ -457,7 +409,7 @@
       "speaker": "林小满",
       "portrait": "小满",
       "emotion": "一般",
-      "text": "味道出来了，但搅拌的方向搅反了一半，不知道会不会有影响。",
+      "text": "搅起来比刚才费劲了，应该差不多了吧。",
       "next": "s3_intro",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_normal.webp"
@@ -469,7 +421,7 @@
       "speaker": "林小满",
       "portrait": "小满",
       "emotion": "苦笑",
-      "text": "酱油倒多了……外公说「馅咸了救不回来」，只能多包一点了。",
+      "text": "调料放多少、要搅多久，还是拿不准。先包起来试试。",
       "next": "s3_intro",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_apology.webp"
@@ -481,82 +433,46 @@
       "speaker": "林小满",
       "portrait": "小满",
       "emotion": "专注",
-      "text": "第三步，制皮。搓条、切12个剂子、擀皮。外公写「中间留骨，边上留路」。",
-      "next": "s3_qa",
+      "text": "第三步，制皮。把面分成六份，先擀好手边这一张。「中间留骨，边上留路。」",
+      "next": "s3_game__action",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_focused.webp"
     },
     "s3_qa__feedback_01": {
       "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "speaker": "文化札记",
-      "portrait": "",
-      "emotion": "",
-      "text": "正确答案：老面。嵊州小笼包用老面发酵，不靠泡打粉；面种要靠日子慢慢养。",
-      "next": "s3_game",
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "老面，是从上一回发好的面里留的引子。",
+      "next": "s3_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s3_qa__feedback_02": {
       "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "speaker": "文化札记",
-      "portrait": "",
-      "emotion": "",
-      "text": "正确答案：老面。嵊州小笼包用老面发酵，不靠泡打粉；面种要靠日子慢慢养。",
-      "next": "s3_game",
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "老面，是从上一回发好的面里留的引子。",
+      "next": "s3_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s3_qa__feedback_03": {
       "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "speaker": "文化札记",
-      "portrait": "",
-      "emotion": "",
-      "text": "正确答案：老面。嵊州小笼包用老面发酵，不靠泡打粉；面种要靠日子慢慢养。",
-      "next": "s3_game",
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "老面，是从上一回发好的面里留的引子。",
+      "next": "s3_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s3_qa": {
-      "type": "choice",
+      "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "portrait": "",
-      "emotion": "",
-      "prompt": "嵊州文化问答③：嵊州小笼包用传统______发酵法，不加泡打粉。",
-      "context": "选择会改变口碑、蒸汽值与人与人的距离。",
-      "options": [
-        {
-          "id": "s3_game",
-          "label": "老面",
-          "note": "",
-          "next": "s3_qa__feedback_01",
-          "effects": {
-            "craft": 1,
-            "flag_add": "文化通·三"
-          },
-          "primary": true
-        },
-        {
-          "id": "s3_game",
-          "label": "酵母",
-          "note": "",
-          "next": "s3_qa__feedback_02",
-          "effects": {},
-          "primary": false
-        },
-        {
-          "id": "s3_game",
-          "label": "泡打粉",
-          "note": "",
-          "next": "s3_qa__feedback_03",
-          "effects": {},
-          "primary": false
-        }
-      ],
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "手账边注留在厨房里，先继续手里的这一工序。",
+      "next": "s3_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s3_game": {
       "type": "line",
@@ -565,7 +481,7 @@
       "speaker": "系统",
       "portrait": "",
       "emotion": "",
-      "text": "为每一张皮选择最合适的形状和厚薄。中间厚、边缘薄，才能兜住汤汁。",
+      "text": "从面皮外圈短短向外推，松手自动转皮；中心误触无损，薄洞可以贴补。",
       "next": "s3_game__action",
       "bg_src": "assets/bg_shop_interior.webp"
     },
@@ -576,7 +492,16 @@
       "gameplay": "cooking_step",
       "game_config": {
         "step": "wrapper",
-        "instruction": "完成三张皮：控制中心厚、边缘薄，给汤汁留出空间。"
+        "instruction": "从面皮外圈短短向外推，松手自动转皮；中心误触无损，薄洞可以贴补。",
+        "kitchen_observation": {
+          "id": "old_dough",
+          "step": "wrapper",
+          "title": "缺页边角 · 老面",
+          "text": "老面，是从上一回发好的面里留的引子。",
+          "detail": "保留发酵面团作引子是传统老面工艺。老面含发酵微生物；它与商品酵母粉、泡打粉并非一物。本次先用普通酵母做起，外公养面、留面的经验仍待寻找。",
+          "source": "http://www.zj.xinhuanet.com/20230821/97b95436d0a94afba6b0e61b852e8ce1/c.html"
+        },
+        "bun_count": 6
       },
       "tutorial": false,
       "order_key": "photo_order",
@@ -585,7 +510,7 @@
         "惊艳": {
           "next": "s3_good",
           "effects": {
-            "craft": 2,
+            "craft": 1,
             "steam": 1
           }
         },
@@ -599,6 +524,7 @@
         "普通": {
           "next": "s3_miss",
           "effects": {
+            "craft": 1,
             "steam": 1
           }
         }
@@ -612,7 +538,7 @@
       "speaker": "林小满",
       "portrait": "小满",
       "emotion": "满意",
-      "text": "皮擀得又圆又匀，中间厚边上薄，像外公说的一样——给汤汁留了路。",
+      "text": "中间厚，边上薄。好，这张能包了。",
       "next": "s4_intro",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_ponder.webp"
@@ -624,7 +550,7 @@
       "speaker": "林小满",
       "portrait": "小满",
       "emotion": "一般",
-      "text": "有几张皮厚薄不一，不过凑合能用。",
+      "text": "这边厚、那边薄……先包一个看看。",
       "next": "s4_intro",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_normal.webp"
@@ -636,7 +562,7 @@
       "speaker": "林小满",
       "portrait": "小满",
       "emotion": "苦笑",
-      "text": "皮擀破了……只能重来几张。外公要是看见，肯定会说「手太快，心太急」。",
+      "text": "还是没擀匀。下张轻一点，别一使劲就把皮擀破了。",
       "next": "s4_intro",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_apology.webp"
@@ -648,82 +574,46 @@
       "speaker": "林小满",
       "portrait": "小满",
       "emotion": "专注",
-      "text": "第四步，包馅。捏22个褶，顺时针捏，顶部收口。外公写「褶是给汤走的路，不多不少」。",
-      "next": "s4_qa",
+      "text": "第四步，包馅。沿着边慢慢捏，二十二道褶……外公的手怎么那么快？",
+      "next": "s4_game__action",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_focused.webp"
     },
     "s4_qa__feedback_01": {
       "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "speaker": "文化札记",
-      "portrait": "",
-      "emotion": "",
-      "text": "正确答案：溪滩榨面。当地相传它是一位孝子为牙口不好的母亲研制的嵊州非遗小吃。",
-      "next": "s4_game",
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "溪滩榨面有个孝子为母制面的老传说。",
+      "next": "s4_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s4_qa__feedback_02": {
       "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "speaker": "文化札记",
-      "portrait": "",
-      "emotion": "",
-      "text": "正确答案：溪滩榨面。当地相传它是一位孝子为牙口不好的母亲研制的嵊州非遗小吃。",
-      "next": "s4_game",
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "溪滩榨面有个孝子为母制面的老传说。",
+      "next": "s4_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s4_qa__feedback_03": {
       "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "speaker": "文化札记",
-      "portrait": "",
-      "emotion": "",
-      "text": "正确答案：溪滩榨面。当地相传它是一位孝子为牙口不好的母亲研制的嵊州非遗小吃。",
-      "next": "s4_game",
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "溪滩榨面有个孝子为母制面的老传说。",
+      "next": "s4_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s4_qa": {
-      "type": "choice",
+      "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "portrait": "",
-      "emotion": "",
-      "prompt": "嵊州文化问答④：嵊州还有一样非遗小吃，相传是孝子为母亲研制的，它是？",
-      "context": "选择会改变口碑、蒸汽值与人与人的距离。",
-      "options": [
-        {
-          "id": "s4_game",
-          "label": "溪滩榨面",
-          "note": "",
-          "next": "s4_qa__feedback_01",
-          "effects": {
-            "city_taste": 1,
-            "flag_add": "文化通·四"
-          },
-          "primary": true
-        },
-        {
-          "id": "s4_game",
-          "label": "油条",
-          "note": "",
-          "next": "s4_qa__feedback_02",
-          "effects": {},
-          "primary": false
-        },
-        {
-          "id": "s4_game",
-          "label": "烧饼",
-          "note": "",
-          "next": "s4_qa__feedback_03",
-          "effects": {},
-          "primary": false
-        }
-      ],
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "手账边注留在厨房里，先继续手里的这一工序。",
+      "next": "s4_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s4_game": {
       "type": "line",
@@ -732,7 +622,7 @@
       "speaker": "系统",
       "portrait": "",
       "emotion": "",
-      "text": "在限时内包完12个包子，每个包子捏出22个褶。",
+      "text": "落一勺馅，沿固定圆环顺时针走一圈收出22褶；可停手接续、补捏，再按住中心封口。",
       "next": "s4_game__action",
       "bg_src": "assets/bg_shop_interior.webp"
     },
@@ -743,9 +633,24 @@
       "gameplay": "cooking_step",
       "game_config": {
         "step": "pleat",
-        "instruction": "完成22褶，分上、下两轮各11褶，最后收紧顶部。",
+        "instruction": "落一勺馅，沿固定圆环顺时针走一圈收出22褶；可停手接续、补捏，再按住中心封口。",
+        "kitchen_observation": {
+          "id": "xi_tan_noodles",
+          "step": "pleat",
+          "title": "碟下食单 · 溪滩榨面",
+          "text": "溪滩榨面有个孝子为母制面的老传说。",
+          "detail": "当地相传，溪滩榨面与孝子为病中不能进食的母亲制面有关。这是流传的故事，不是已证实的起源史，也不把食物写成治病秘方。",
+          "source": "https://www.shaoxing.com.cn/p/2937654.html"
+        },
+        "bun_count": 6,
         "pleats": 22,
-        "rounds": 2
+        "rounds": 1,
+        "gesture": "continuous_circle",
+        "transition": {
+          "kind": "proof",
+          "durationMs": 1500,
+          "text": "六只包子一同覆上湿布，稍稍醒一醒；案边茶杯的热气淡了。"
+        }
       },
       "tutorial": false,
       "order_key": "rush_order",
@@ -754,8 +659,7 @@
         "惊艳": {
           "next": "s4_good",
           "effects": {
-            "craft": 2,
-            "reputation": 1,
+            "craft": 1,
             "steam": 1
           }
         },
@@ -769,6 +673,7 @@
         "普通": {
           "next": "s4_miss",
           "effects": {
+            "craft": 1,
             "steam": 1
           }
         }
@@ -782,7 +687,7 @@
       "speaker": "林小满",
       "portrait": "小满",
       "emotion": "满意",
-      "text": "12个包子整整齐齐码在竹屉上，褶子虽然不如外公的漂亮，但每一个都没破。",
+      "text": "六只都包好了！收口还挺像样的。",
       "next": "s5_intro",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_ponder.webp"
@@ -794,7 +699,7 @@
       "speaker": "林小满",
       "portrait": "小满",
       "emotion": "一般",
-      "text": "有几个包得歪了，但总算把馅都包进去了。",
+      "text": "六只，总算包齐了。褶子还不太整齐，先蒸一笼看看。",
       "next": "s5_intro",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_normal.webp"
@@ -806,7 +711,7 @@
       "speaker": "林小满",
       "portrait": "小满",
       "emotion": "苦笑",
-      "text": "两个包子的褶没捏紧，馅露出来了……露馅的包子。先蒸了再说。",
+      "text": "这几只包得还不熟练……下次收褶、封口都得再留意些。",
       "next": "s5_intro",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_apology.webp"
@@ -818,82 +723,46 @@
       "speaker": "林小满",
       "portrait": "小满",
       "emotion": "期待",
-      "text": "第五步，蒸制。摆笼、盖盖、点火。外公写「火候是包子的最后一道手艺，急不得」。",
-      "next": "s5_qa",
+      "text": "第五步，蒸。外公写着「火候急不得」。这会儿倒只能等着了。",
+      "next": "s5_game__action",
       "bg_src": "assets/bg_food_craft.webp",
       "portrait_src": "assets/p_xm_serious.webp"
     },
     "s5_qa__feedback_01": {
       "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "speaker": "文化札记",
-      "portrait": "",
-      "emotion": "",
-      "text": "正确答案：家族世代相传。竹编等手艺常在师徒与家人之间靠长期实践传下去，正像外公想把手艺交给小满。",
-      "next": "s5_game",
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "一根压一根，手艺也是这样教到手上的。",
+      "next": "s5_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s5_qa__feedback_02": {
       "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "speaker": "文化札记",
-      "portrait": "",
-      "emotion": "",
-      "text": "正确答案：家族世代相传。竹编等手艺常在师徒与家人之间靠长期实践传下去，正像外公想把手艺交给小满。",
-      "next": "s5_game",
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "一根压一根，手艺也是这样教到手上的。",
+      "next": "s5_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s5_qa__feedback_03": {
       "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "speaker": "文化札记",
-      "portrait": "",
-      "emotion": "",
-      "text": "正确答案：家族世代相传。竹编等手艺常在师徒与家人之间靠长期实践传下去，正像外公想把手艺交给小满。",
-      "next": "s5_game",
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "一根压一根，手艺也是这样教到手上的。",
+      "next": "s5_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s5_qa": {
-      "type": "choice",
+      "type": "line",
       "bg": "shop_interior",
-      "brightness": 1.0,
-      "portrait": "",
-      "emotion": "",
-      "prompt": "嵊州文化问答⑤：嵊州竹编这样的非遗技艺，通常是怎样传承的？",
-      "context": "选择会改变口碑、蒸汽值与人与人的距离。",
-      "options": [
-        {
-          "id": "s5_game",
-          "label": "家族世代相传",
-          "note": "",
-          "next": "s5_qa__feedback_01",
-          "effects": {
-            "city_taste": 1,
-            "flag_add": "文化通·五"
-          },
-          "primary": true
-        },
-        {
-          "id": "s5_game",
-          "label": "学校统一教授",
-          "note": "",
-          "next": "s5_qa__feedback_02",
-          "effects": {},
-          "primary": false
-        },
-        {
-          "id": "s5_game",
-          "label": "工厂批量培训",
-          "note": "",
-          "next": "s5_qa__feedback_03",
-          "effects": {},
-          "primary": false
-        }
-      ],
-      "bg_src": "assets/bg_shop_interior.webp"
+      "speaker": "",
+      "text": "手账边注留在厨房里，先继续手里的这一工序。",
+      "next": "s5_game__action",
+      "bg_src": "assets/bg_shop_interior.webp",
+      "legacy_redirect": true
     },
     "s5_game": {
       "type": "line",
@@ -902,7 +771,7 @@
       "speaker": "系统",
       "portrait": "",
       "emotion": "",
-      "text": "控制火候和蒸汽，在最佳时机揭开蒸笼盖。火候是包子的最后一道手艺。",
+      "text": "用风门加减火，保持蒸汽平稳；熟度到了，点把手或向上提起笼盖。",
       "next": "s5_game__action",
       "bg_src": "assets/bg_shop_interior.webp"
     },
@@ -913,7 +782,16 @@
       "gameplay": "cooking_step",
       "game_config": {
         "step": "steam",
-        "instruction": "控制火候，在蒸汽进入金色区间时开笼。"
+        "instruction": "用风门加减火，保持蒸汽平稳；熟度到了，点把手或向上提起笼盖。",
+        "kitchen_observation": {
+          "id": "bamboo_weave",
+          "step": "steam",
+          "title": "盖沿篾纹 · 竹编",
+          "text": "一根压一根，手艺也是这样教到手上的。",
+          "detail": "嵊州竹编通过长期实践、师徒教学、非遗工坊、研修与体验课程等方式传习。家族相传是其中一种经历，认真学的人也能把手艺接过来。",
+          "source": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/zj/202303/t20230324_940880.html"
+        },
+        "bun_count": 6
       },
       "tutorial": false,
       "order_key": "chen_order",
@@ -922,8 +800,7 @@
         "惊艳": {
           "next": "s5_good",
           "effects": {
-            "craft": 2,
-            "reputation": 1,
+            "craft": 1,
             "steam": 1
           }
         },
@@ -937,6 +814,7 @@
         "普通": {
           "next": "s5_miss",
           "effects": {
+            "craft": 1,
             "steam": 1
           }
         }
@@ -950,7 +828,7 @@
       "speaker": "",
       "portrait": "",
       "emotion": "",
-      "text": "蒸笼打开，白气弥漫，一笼包子出现了。褶子微微张开，像刚从梦里醒来。",
+      "text": "蒸笼一打开，白气扑了满脸。六只包子蒸好了。",
       "next": "t001",
       "bg_src": "assets/bg_shop_interior.webp"
     },
@@ -961,7 +839,7 @@
       "speaker": "",
       "portrait": "",
       "emotion": "",
-      "text": "蒸笼打开，白气散去。包子热气腾腾，虽然形状不太规整。",
+      "text": "白气散开，六只包子露了出来，还冒着热气。",
       "next": "t001",
       "bg_src": "assets/bg_shop_interior.webp"
     },
@@ -972,7 +850,7 @@
       "speaker": "",
       "portrait": "",
       "emotion": "",
-      "text": "蒸笼打开，有一两个包子塌了。白气升起来，像是叹了口气。",
+      "text": "盖子揭开，热气扑了过来。林小满低头看了看，挑出一只来尝。",
       "next": "t001",
       "bg_src": "assets/bg_shop_interior.webp"
     },
@@ -1029,7 +907,7 @@
       "speaker": "林小满",
       "portrait": "小满",
       "emotion": "思索",
-      "text": "这几行字不能告诉我老面该发多久，却把外公记得的我留在了纸上……我想找回的，也许不只是那个味道。",
+      "text": "葱要切细，醋里点糖……这些事，外公都记着呢。",
       "next": "t006",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_think.webp"
@@ -1041,7 +919,7 @@
       "portrait": "小满",
       "emotion": "思索",
       "prompt": "这张便签要怎么收好？",
-      "context": "按自己的心意收好，两个选择都会继续故事。",
+      "context": "选一种方式收好便签。",
       "options": [
         {
           "id": "t006a",
@@ -1070,7 +948,7 @@
       "speaker": "",
       "portrait": "",
       "emotion": "",
-      "text": "林小满把几行字认真抄在食谱边上。她仍想先照着外公的做法试一遍。",
+      "text": "林小满把几行字认真抄在食谱边上，又看了一遍。",
       "next": "t007",
       "bg_src": "assets/bg_shop_interior.webp"
     },
@@ -1092,7 +970,7 @@
       "speaker": "",
       "portrait": "",
       "emotion": "",
-      "text": "她还说不清这张便签意味着什么，只知道自己仍想先做出一笼像外公的包子。",
+      "text": "她把便签收好，又翻到缺页的地方。还是得弄清楚，外公的老面到底怎么养。",
       "next": "q_grade",
       "bg_src": "assets/bg_shop_interior.webp"
     },
@@ -1103,33 +981,19 @@
       "speaker": "系统",
       "portrait": "",
       "emotion": "",
-      "text": "第一笼包子完成，五步制作与文化问答的综合评价。",
+      "text": "林小满把手账放回案边，将案板上的面粉拢到一旁。",
       "next": "q_grade__action",
       "bg_src": "assets/bg_shop_interior.webp"
     },
     "q_grade__action": {
-      "type": "grade_check",
-      "grade_routes": {
-        "high": "q_high1",
-        "mid": "q_mid1",
-        "low": "q_low1"
-      },
-      "grade_effects": {
-        "high": {
-          "chapter1_grade": "high",
-          "bond_qiu": 1
-        },
-        "mid": {
-          "chapter1_grade": "mid"
-        },
-        "low": {
-          "chapter1_grade": "low"
-        }
-      },
-      "grade_when": {
-        "high": "craft >= 6 and city_taste >= 3",
-        "mid": "craft >= 3 or city_taste >= 1",
-        "low": ""
+      "type": "line",
+      "bg": "shop_interior",
+      "speaker": "",
+      "portrait": "",
+      "text": "六只包子摆在竹屉里，窗外传来了脚步声。",
+      "next": "q_mid1",
+      "effects": {
+        "chapter1_grade": "memory"
       },
       "bg_src": "assets/bg_shop_interior.webp"
     },
@@ -1140,7 +1004,7 @@
       "speaker": "",
       "portrait": "",
       "emotion": "",
-      "text": "虽然比不上外公的手艺，但这一笼包子有模有样，每一个褶子都是认真的痕迹。",
+      "text": "厨房收拾好了，包子还在冒热气。",
       "next": "z001",
       "bg_src": "assets/bg_shop_interior.webp"
     },
@@ -1151,7 +1015,7 @@
       "speaker": "",
       "portrait": "",
       "emotion": "",
-      "text": "第一笼包子做完了。味道差了些，但至少把外公的食谱走了一遍。",
+      "text": "第一笼做完了。林小满把蒸笼挪到案边。",
       "next": "z001",
       "bg_src": "assets/bg_shop_interior.webp"
     },
@@ -1162,7 +1026,7 @@
       "speaker": "",
       "portrait": "",
       "emotion": "",
-      "text": "第一笼包子做坏了几个，但外公说过——做坏的那只最会教人。",
+      "text": "林小满把蒸笼挪到案边，打算下次再试试。",
       "next": "z001",
       "bg_src": "assets/bg_shop_interior.webp"
     },
@@ -1255,7 +1119,7 @@
       "speaker": "",
       "portrait": "",
       "emotion": "",
-      "text": "林小满点头。张思铭拿起一个包子，咬了一口。停顿片刻。张思铭的表情慢慢凝重下来。",
+      "text": "林小满点头。张思铭拿起一个包子，咬了一口。停顿片刻，表情慢慢凝重下来。",
       "next": "z009",
       "bg_src": "assets/bg_shop_interior.webp"
     },
@@ -1278,7 +1142,7 @@
       "speaker": "",
       "portrait": "小满",
       "emotion": "侧影",
-      "text": "画面定格。窗外，青瓦白墙的老街在晨光里沉默。",
+      "text": "林小满没有接话。案边的手账还摊着，那页老面配方依旧空白。",
       "next": "q018",
       "bg_src": "assets/bg_shop_interior.webp",
       "portrait_src": "assets/p_xm_side.webp"
@@ -1290,7 +1154,7 @@
       "speaker": "系统",
       "portrait": "小满",
       "emotion": "独自",
-      "text": "第一章完成：获得「失传老面配方·残页一」，城味 +1。「这不是林叔的包子。」张思铭这句话扎了一根刺。明天清晨，店门还要开——外公那时候，也遇到过没人来的早晨吗？",
+      "text": "第一章 · 第一笼包子 · 完。「这不是林叔的包子。」小满还想着这句话。明天清晨，店门还要开。",
       "next": "q018__action",
       "bg_src": "assets/bg_street.webp",
       "portrait_src": "assets/p_xm_alone.webp"
@@ -1300,7 +1164,6 @@
       "bg": "street",
       "quote": "老面，到底差在哪里呢？",
       "effects": {
-        "city_taste": 1,
         "recipe_page_1": true,
         "route_qiu": true,
         "location_chongren": true
@@ -8056,14 +7919,14 @@
         "肉包",
         "笼包"
       ],
-      "intro": "嵊州小笼包是嵊州最具代表性的小吃，用老面发酵不加泡打粉，皮薄馅大汤汁鲜。",
-      "features": "老面发酵、七褶收口、现包现蒸不隔夜，皮薄如纸，咬破后一包热汤。",
-      "cultural_bg": "嵊州小笼包历史悠久，讲究「老面」传承——上辈留下的面种代代续，是嵊州人做包子的灵魂。七褶收口象征「七星聚会」，外公那辈人管这叫「收口如花」。",
+      "intro": "嵊州小笼包的传统工艺讲究老面发酵、手工包制。小满这一回先用普通酵母，把第一笼做起来。",
+      "features": "调水粉、顺向搅馅、中厚边薄地制皮，再收口蒸熟；过湿、调味过重和小破洞都能尝试补救。",
+      "cultural_bg": "本关用一圈连续动作收出二十二道褶纹，作为手账里的造型目标，并不宣称它是嵊州小笼包唯一的褶数标准。面种养护与留面的经验仍藏在缺页之后。",
       "key_facts": [
-        "老面发酵不加泡打粉",
-        "七褶收口",
-        "现包现蒸不隔夜",
-        "皮薄兜汤"
+        "传统老面工艺",
+        "手工包制",
+        "本关一圈二十二褶",
+        "补救后的状态保留"
       ]
     },
     {
@@ -8072,11 +7935,12 @@
         "榨面",
         "面",
         "早面",
-        "嵊州面"
+        "嵊州面",
+        "溪滩榨面"
       ],
       "intro": "嵊州榨面是嵊州非遗小吃，纯手工榨制，细如银丝，爽滑不烂。",
       "features": "用早米浸泡磨浆压榨成条，晒干后下汤煮食，汤里卧蛋加葱花，是嵊州人的晨起底味。",
-      "cultural_bg": "榨面在嵊州有数百年历史，「榨」是压榨工艺——米浆装入布袋压去水分再过榨床。嵊州人婚丧嫁娶、待客送礼都少不了榨面。",
+      "cultural_bg": "溪滩流传孝子为病中不能进食的母亲制面的故事。手账把它记作一则老传说，不把口述故事当作已经证实的起源史。",
       "key_facts": [
         "纯手工榨制",
         "细如银丝",
@@ -8186,6 +8050,52 @@
         "软糯入味",
         "配冬笋肉丝"
       ]
+    },
+    {
+      "name": "王羲之",
+      "aliases": [
+        "金庭",
+        "书圣"
+      ],
+      "intro": "外公夹着一张金庭旧照：王羲之晚年曾在这里隐居。",
+      "features": "王羲之晚年曾在今嵊州金庭隐居。手账夹着的旧照把这一段地方记忆留在厨房里；兰亭与金庭是不同的地点。",
+      "cultural_bg": "厨房见闻随手作出现，也可以在手账里回看；不需要答题。",
+      "key_facts": []
+    },
+    {
+      "name": "越剧",
+      "aliases": [
+        "落地唱书",
+        "唱腔"
+      ],
+      "intro": "越剧的根，是嵊州乡间的落地唱书。",
+      "features": "越剧发源于嵊县一带，在落地唱书基础上吸收其他曲种、剧种的艺术发展。窗外的一句唱腔可以陪着搅馅，不用停手作答。",
+      "cultural_bg": "厨房见闻随手作出现，也可以在手账里回看；不需要答题。",
+      "key_facts": []
+    },
+    {
+      "name": "老面",
+      "aliases": [
+        "老面发酵",
+        "面种",
+        "酵母"
+      ],
+      "intro": "老面，是从上一回发好的面里留的引子。",
+      "features": "保留发酵面团作引子是传统老面工艺。老面含发酵微生物；它与商品酵母粉、泡打粉并非一物。本次先用普通酵母做起，外公养面、留面的经验仍待寻找。",
+      "cultural_bg": "厨房见闻随手作出现，也可以在手账里回看；不需要答题。",
+      "key_facts": []
+    },
+    {
+      "name": "嵊州竹编",
+      "aliases": [
+        "竹编",
+        "师徒",
+        "工坊"
+      ],
+      "intro": "一根压一根，手艺也是这样教到手上的。",
+      "features": "嵊州竹编通过长期实践、师徒教学、非遗工坊、研修与体验课程等方式传习。家族相传是其中一种经历，认真学的人也能把手艺接过来。",
+      "cultural_bg": "厨房见闻随手作出现，也可以在手账里回看；不需要答题。",
+      "key_facts": []
     }
   ],
   "fallbacks": [
@@ -8195,16 +8105,16 @@
     "这个俺答不上来……但俺知道嵊州有八样小吃：小笼包、榨面、炖鸭、麦禾、豆腐包、烤饺、春饼、炒年糕！"
   ],
   "hints": {
-    "s1_qa": "别有压力，嵊州古称「剡县」，当年有位大书法家晚年就隐居在金庭哦！答错也不会扣分。",
-    "s2_qa": "想想看哪种民间说唱从嵊州乡间长出来，后来一路唱响全国大舞台？",
-    "s3_qa": "外公最看重的那种「会呼吸的发酵面种」，靠时间慢慢养出来，不靠化学膨松剂。",
-    "s4_qa": "相传一位孝子为了让牙口不好的母亲吃得爽滑，用早米榨出了细如银丝的小吃。",
-    "s5_qa": "手艺就像外公留在厨房里的规矩，往往在师徒与家人朝夕相处里口传心授。",
-    "s2_game__action": "调馅讲究顺序和方向！先把食材依次下盆，再顺着一个方向慢慢搅匀，肉馅才不散。",
-    "s4_game__action": "22 个褶分两轮捏出，像给汤汁留好走的路，最后再轻轻收紧顶部就好。",
-    "s5_game__action": "火候最考验耐心——等蒸汽指针稳稳游进金色区间再揭盖开笼！",
-    "s1_game__action": "第一笼先别急。看清这一段的操作提示，稳稳落手；做得不齐，也能从结果里看看下一次怎么改。",
-    "s3_game__action": "制皮讲究中间能承住馅、边缘方便收口。先看清画面给你的目标，再动手试一遍。",
+    "s1_qa": "轻点或按住水勺、面粉筛调匀，再在面团上按住、松手，感受三次回弹。 不用赶时间，做错了可以补救。",
+    "s2_qa": "轻点或按住调料瓶控量，过量可添肉；在碗中顺时针画圈，松手还能接着搅。 不用赶时间，做错了可以补救。",
+    "s3_qa": "从面皮外圈短短向外推，松手自动转皮；中心误触无损，薄洞可以贴补。 不用赶时间，做错了可以补救。",
+    "s4_qa": "落一勺馅，沿固定圆环顺时针走一圈收出22褶；可停手接续、补捏，再按住中心封口。 不用赶时间，做错了可以补救。",
+    "s5_qa": "用风门加减火，保持蒸汽平稳；熟度到了，点把手或向上提起笼盖。 不用赶时间，做错了可以补救。",
+    "s2_game__action": "轻点或按住调料瓶控量，过量可添肉；在碗中顺时针画圈，松手还能接着搅。 不用赶时间，做错了可以补救。",
+    "s4_game__action": "落一勺馅，沿固定圆环顺时针走一圈收出22褶；可停手接续、补捏，再按住中心封口。 不用赶时间，做错了可以补救。",
+    "s5_game__action": "用风门加减火，保持蒸汽平稳；熟度到了，点把手或向上提起笼盖。 不用赶时间，做错了可以补救。",
+    "s1_game__action": "轻点或按住水勺、面粉筛调匀，再在面团上按住、松手，感受三次回弹。 不用赶时间，做错了可以补救。",
+    "s3_game__action": "从面皮外圈短短向外推，松手自动转皮；中心误触无损，薄洞可以贴补。 不用赶时间，做错了可以补救。",
     "z2_2A_001": "先听听迟迟怎么形容这一口。做的人在看形状，吃的人也许在意的是另一件事。",
     "z2_2B_intro": "同样一张老面皮，换一种馅就有一种味道。连连看先记住翻过的食材，别急着连点。",
     "z2_2C_001": "露了馅，小满先看见的是缺口。迟迟会看见什么？听完她的话，再下结论。",
@@ -8216,6 +8126,80 @@
     "z4_s4_intro": "看看尺寸单、竹片和旧物上的字。一个人不肯说出口的惦记，有时已经留在这些东西上了。",
     "z5_s3_game": "赵叔第一次亲手练。先把这一遍做完，再看面团和褶口的变化；比上一只稳一点，也是进步。",
     "z5_s4_game": "水温、引子和醒发要一起看。每一步都留意面团的反应，不合适就记下来，下一回再调整。",
-    "z6_puzzle": "按小满找到线索的先后回想，不是按按钮的位置。先想起那位尝过第一笼包子的人，再往后接；放错了也能继续试。"
+    "z6_puzzle": "按小满找到线索的先后回想，不是按按钮的位置。先想起那位尝过第一笼包子的人，再往后接；放错了也能继续试。",
+    "s1_intro": "轻点或按住水勺、面粉筛调匀，再在面团上按住、松手，感受三次回弹。 不用赶时间，做错了可以补救。",
+    "s1_game": "轻点或按住水勺、面粉筛调匀，再在面团上按住、松手，感受三次回弹。 不用赶时间，做错了可以补救。",
+    "s2_intro": "轻点或按住调料瓶控量，过量可添肉；在碗中顺时针画圈，松手还能接着搅。 不用赶时间，做错了可以补救。",
+    "s2_game": "轻点或按住调料瓶控量，过量可添肉；在碗中顺时针画圈，松手还能接着搅。 不用赶时间，做错了可以补救。",
+    "s3_intro": "从面皮外圈短短向外推，松手自动转皮；中心误触无损，薄洞可以贴补。 不用赶时间，做错了可以补救。",
+    "s3_game": "从面皮外圈短短向外推，松手自动转皮；中心误触无损，薄洞可以贴补。 不用赶时间，做错了可以补救。",
+    "s4_intro": "落一勺馅，沿固定圆环顺时针走一圈收出22褶；可停手接续、补捏，再按住中心封口。 不用赶时间，做错了可以补救。",
+    "s4_game": "落一勺馅，沿固定圆环顺时针走一圈收出22褶；可停手接续、补捏，再按住中心封口。 不用赶时间，做错了可以补救。",
+    "s5_intro": "用风门加减火，保持蒸汽平稳；熟度到了，点把手或向上提起笼盖。 不用赶时间，做错了可以补救。",
+    "s5_game": "用风门加减火，保持蒸汽平稳；熟度到了，点把手或向上提起笼盖。 不用赶时间，做错了可以补救。"
+  },
+  "kitchen_observations": [
+    {
+      "id": "jin_ting",
+      "step": "knead",
+      "title": "金庭旧照 · 王羲之",
+      "text": "外公夹着一张金庭旧照：王羲之晚年曾在这里隐居。",
+      "detail": "王羲之晚年曾在今嵊州金庭隐居。手账夹着的旧照把这一段地方记忆留在厨房里；兰亭与金庭是不同的地点。",
+      "source": "https://www.qxzh.zj.cn/art/2023/4/6/art_1229723205_58921305.html?key="
+    },
+    {
+      "id": "yue_opera",
+      "step": "filling",
+      "title": "窗外唱腔 · 越剧",
+      "text": "越剧的根，是嵊州乡间的落地唱书。",
+      "detail": "越剧发源于嵊县一带，在落地唱书基础上吸收其他曲种、剧种的艺术发展。窗外的一句唱腔可以陪着搅馅，不用停手作答。",
+      "source": "https://www.ihchina.cn/project_details/13267.html"
+    },
+    {
+      "id": "old_dough",
+      "step": "wrapper",
+      "title": "缺页边角 · 老面",
+      "text": "老面，是从上一回发好的面里留的引子。",
+      "detail": "保留发酵面团作引子是传统老面工艺。老面含发酵微生物；它与商品酵母粉、泡打粉并非一物。本次先用普通酵母做起，外公养面、留面的经验仍待寻找。",
+      "source": "http://www.zj.xinhuanet.com/20230821/97b95436d0a94afba6b0e61b852e8ce1/c.html"
+    },
+    {
+      "id": "xi_tan_noodles",
+      "step": "pleat",
+      "title": "碟下食单 · 溪滩榨面",
+      "text": "溪滩榨面有个孝子为母制面的老传说。",
+      "detail": "当地相传，溪滩榨面与孝子为病中不能进食的母亲制面有关。这是流传的故事，不是已证实的起源史，也不把食物写成治病秘方。",
+      "source": "https://www.shaoxing.com.cn/p/2937654.html"
+    },
+    {
+      "id": "bamboo_weave",
+      "step": "steam",
+      "title": "盖沿篾纹 · 竹编",
+      "text": "一根压一根，手艺也是这样教到手上的。",
+      "detail": "嵊州竹编通过长期实践、师徒教学、非遗工坊、研修与体验课程等方式传习。家族相传是其中一种经历，认真学的人也能把手艺接过来。",
+      "source": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/zj/202303/t20230324_940880.html"
+    }
+  ],
+  "legacy_redirects": {
+    "s1_qa": "s1_game__action",
+    "s2_qa": "s2_game__action",
+    "s3_qa": "s3_game__action",
+    "s4_qa": "s4_game__action",
+    "s5_qa": "s5_game__action",
+    "s1_qa__feedback_01": "s1_game__action",
+    "s1_qa__feedback_02": "s1_game__action",
+    "s1_qa__feedback_03": "s1_game__action",
+    "s2_qa__feedback_01": "s2_game__action",
+    "s2_qa__feedback_02": "s2_game__action",
+    "s2_qa__feedback_03": "s2_game__action",
+    "s3_qa__feedback_01": "s3_game__action",
+    "s3_qa__feedback_02": "s3_game__action",
+    "s3_qa__feedback_03": "s3_game__action",
+    "s4_qa__feedback_01": "s4_game__action",
+    "s4_qa__feedback_02": "s4_game__action",
+    "s4_qa__feedback_03": "s4_game__action",
+    "s5_qa__feedback_01": "s5_game__action",
+    "s5_qa__feedback_02": "s5_game__action",
+    "s5_qa__feedback_03": "s5_game__action"
   }
 }

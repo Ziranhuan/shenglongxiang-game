@@ -1,0 +1,218 @@
+[
+  {
+    "file": "filling-640.webp",
+    "source": "新版实机截图-20261210/桌面版/03-调馅上劲.png",
+    "sourceSha256": "3e6bae30ca4dc52bcd70ffb3a510d7856671fbcf34372aaf9bd71e402804bdcb",
+    "method": "Chapter 1 desktop; normal gameplay UI capture",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      640,
+      360
+    ],
+    "bytes": 14782
+  },
+  {
+    "file": "filling-960.webp",
+    "source": "新版实机截图-20261210/桌面版/03-调馅上劲.png",
+    "sourceSha256": "3e6bae30ca4dc52bcd70ffb3a510d7856671fbcf34372aaf9bd71e402804bdcb",
+    "method": "Chapter 1 desktop; normal gameplay UI capture",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      960,
+      540
+    ],
+    "bytes": 27414
+  },
+  {
+    "file": "filling-full.webp",
+    "source": "新版实机截图-20261210/桌面版/03-调馅上劲.png",
+    "sourceSha256": "3e6bae30ca4dc52bcd70ffb3a510d7856671fbcf34372aaf9bd71e402804bdcb",
+    "method": "Chapter 1 desktop; normal gameplay UI capture",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 64026
+  },
+  {
+    "file": "pleating-640.webp",
+    "source": "新版实机截图-20261210/桌面版/06-连续收褶.png",
+    "sourceSha256": "2cac75ed03b48b0e967d085cdb27168fbfe89347de620ace642f75673e7c272d",
+    "method": "Chapter 1 desktop; normal gameplay UI capture",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      640,
+      360
+    ],
+    "bytes": 10446
+  },
+  {
+    "file": "pleating-960.webp",
+    "source": "新版实机截图-20261210/桌面版/06-连续收褶.png",
+    "sourceSha256": "2cac75ed03b48b0e967d085cdb27168fbfe89347de620ace642f75673e7c272d",
+    "method": "Chapter 1 desktop; normal gameplay UI capture",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      960,
+      540
+    ],
+    "bytes": 19148
+  },
+  {
+    "file": "pleating-full.webp",
+    "source": "新版实机截图-20261210/桌面版/06-连续收褶.png",
+    "sourceSha256": "2cac75ed03b48b0e967d085cdb27168fbfe89347de620ace642f75673e7c272d",
+    "method": "Chapter 1 desktop; normal gameplay UI capture",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 47806
+  },
+  {
+    "file": "tasting-640.webp",
+    "source": "新版实机截图-20261210/桌面版/11-品尝断面.png",
+    "sourceSha256": "0923ce105d4ad2652bd5c12b158db0707d676ef884eb45af0d5222a2902943d5",
+    "method": "Chapter 1 desktop; normal gameplay UI capture",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      640,
+      360
+    ],
+    "bytes": 15706
+  },
+  {
+    "file": "tasting-960.webp",
+    "source": "新版实机截图-20261210/桌面版/11-品尝断面.png",
+    "sourceSha256": "0923ce105d4ad2652bd5c12b158db0707d676ef884eb45af0d5222a2902943d5",
+    "method": "Chapter 1 desktop; normal gameplay UI capture",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      960,
+      540
+    ],
+    "bytes": 30440
+  },
+  {
+    "file": "tasting-full.webp",
+    "source": "新版实机截图-20261210/桌面版/11-品尝断面.png",
+    "sourceSha256": "0923ce105d4ad2652bd5c12b158db0707d676ef884eb45af0d5222a2902943d5",
+    "method": "Chapter 1 desktop; normal gameplay UI capture",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 72568
+  },
+  {
+    "file": "keepsake-640.webp",
+    "source": "新版实机截图-20261210/网页版/11-油纸便签选择.png",
+    "sourceSha256": "b45f08a52d3ca688750c5b10eb04f2f10dcc3e9a63e7affa559739b8e6f07a9c",
+    "method": "Chapter 1 web; actual browser rendering during gameplay",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      640,
+      381
+    ],
+    "bytes": 10374
+  },
+  {
+    "file": "keepsake-960.webp",
+    "source": "新版实机截图-20261210/网页版/11-油纸便签选择.png",
+    "sourceSha256": "b45f08a52d3ca688750c5b10eb04f2f10dcc3e9a63e7affa559739b8e6f07a9c",
+    "method": "Chapter 1 web; actual browser rendering during gameplay",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      960,
+      571
+    ],
+    "bytes": 19056
+  },
+  {
+    "file": "keepsake-full.webp",
+    "source": "新版实机截图-20261210/网页版/11-油纸便签选择.png",
+    "sourceSha256": "b45f08a52d3ca688750c5b10eb04f2f10dcc3e9a63e7affa559739b8e6f07a9c",
+    "method": "Chapter 1 web; actual browser rendering during gameplay",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      1140,
+      678
+    ],
+    "bytes": 37416
+  },
+  {
+    "file": "confrontation-640.webp",
+    "source": ".capture-review/gallery-sources/04-心灵对质-第一轮.png",
+    "sourceSha256": "e08764d2b68e936a2b77de86861f4a62d4606f7d4530f0ce52a537c51d6f5cb1",
+    "method": "Production desktop GameApp, chapter 2 node z2_2E_round1, staged scene capture with chapter evidence available, standard 96-DPI Tk scaling; actual window capture, not a full-playthrough claim",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      640,
+      360
+    ],
+    "bytes": 23794
+  },
+  {
+    "file": "confrontation-960.webp",
+    "source": ".capture-review/gallery-sources/04-心灵对质-第一轮.png",
+    "sourceSha256": "e08764d2b68e936a2b77de86861f4a62d4606f7d4530f0ce52a537c51d6f5cb1",
+    "method": "Production desktop GameApp, chapter 2 node z2_2E_round1, staged scene capture with chapter evidence available, standard 96-DPI Tk scaling; actual window capture, not a full-playthrough claim",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      960,
+      540
+    ],
+    "bytes": 45226
+  },
+  {
+    "file": "confrontation-full.webp",
+    "source": ".capture-review/gallery-sources/04-心灵对质-第一轮.png",
+    "sourceSha256": "e08764d2b68e936a2b77de86861f4a62d4606f7d4530f0ce52a537c51d6f5cb1",
+    "method": "Production desktop GameApp, chapter 2 node z2_2E_round1, staged scene capture with chapter evidence available, standard 96-DPI Tk scaling; actual window capture, not a full-playthrough claim",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 170588
+  },
+  {
+    "file": "calligraphy-640.webp",
+    "source": ".capture-review/gallery-sources/05-书法-永字八法.png",
+    "sourceSha256": "8177293ff7427b0b4b06192465b8d09dcc6640ed558a39632c0cd1c20ae19bba",
+    "method": "Production desktop GameApp, chapter 3 node z3_s2_game, staged scene capture, standard 96-DPI Tk scaling; actual window capture, not a full-playthrough claim",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      640,
+      360
+    ],
+    "bytes": 22770
+  },
+  {
+    "file": "calligraphy-960.webp",
+    "source": ".capture-review/gallery-sources/05-书法-永字八法.png",
+    "sourceSha256": "8177293ff7427b0b4b06192465b8d09dcc6640ed558a39632c0cd1c20ae19bba",
+    "method": "Production desktop GameApp, chapter 3 node z3_s2_game, staged scene capture, standard 96-DPI Tk scaling; actual window capture, not a full-playthrough claim",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      960,
+      540
+    ],
+    "bytes": 46758
+  },
+  {
+    "file": "calligraphy-full.webp",
+    "source": ".capture-review/gallery-sources/05-书法-永字八法.png",
+    "sourceSha256": "8177293ff7427b0b4b06192465b8d09dcc6640ed558a39632c0cd1c20ae19bba",
+    "method": "Production desktop GameApp, chapter 3 node z3_s2_game, staged scene capture, standard 96-DPI Tk scaling; actual window capture, not a full-playthrough claim",
+    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 191868
+  }
+]

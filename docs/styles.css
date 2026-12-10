@@ -1057,6 +1057,174 @@ body {
   box-shadow: 0 20px 46px rgba(0, 0, 0, 0.62);
 }
 
+/* Story artwork leads; each illustration is paired with one playable scene. */
+.gallery-band {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 52px 24px 64px;
+  border-top: 1px solid var(--gold-line);
+  scroll-margin-top: 24px;
+}
+.gallery-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+.gallery-heading h2 {
+  font: 400 38px/1.35 var(--calligraphy);
+  color: var(--parchment);
+}
+.gallery-hint { flex-shrink: 0; font-size: 14px; color: var(--parchment-soft); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 32px 24px;
+  align-items: end;
+}
+.gallery-shot { min-width: 0; }
+.gallery-shot-lead {
+  grid-column: 1 / span 6;
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 100%;
+  max-width: 510px;
+}
+.gallery-shot-detail { grid-column: 8 / span 5; }
+.gallery-shot-small { grid-column: span 3; }
+.gallery-shot-wide { grid-column: span 6; }
+.gallery-shot-small figcaption { flex-wrap: wrap; gap: 0 12px; }
+.gallery-image {
+  display: block;
+  position: relative;
+  color: var(--parchment);
+  background: var(--theater);
+  text-decoration: none;
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.gallery-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+.gallery-shot-cg .gallery-image img { aspect-ratio: 1; }
+.gallery-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--parchment);
+  background: var(--desk);
+  border: 1px solid var(--gold-line);
+  border-radius: 3px;
+  transition: color .18s;
+}
+.gallery-zoom svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.5; }
+.gallery-image:hover .gallery-zoom,
+.gallery-image:focus-visible .gallery-zoom { color: var(--gold); }
+.gallery-image:focus-visible { outline-offset: 4px; }
+.gallery-shot figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+}
+.gallery-shot h3 {
+  font: 600 21px/1.55 var(--serif);
+  color: var(--parchment);
+  text-wrap: balance;
+}
+.gallery-shot-lead h3 { font-size: 26px; }
+.gallery-shot-wide h3 { font-size: 23px; }
+.gallery-shot-small h3 { font-size: 19px; }
+.gallery-shot-small figcaption { gap: 0 12px; }
+.gallery-kind { flex-shrink: 0; color: var(--gold); font-size: 14px; }
+.gallery-footer { display: flex; justify-content: flex-end; margin-top: 32px; }
+body.is-viewing-gallery { overflow: hidden; }
+.gallery-viewer {
+  position: fixed;
+  inset: 0;
+  width: min(1328px, calc(100% - 48px));
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--gold-line);
+  border-radius: 4px;
+  background: var(--ink-surface);
+  color: var(--parchment);
+  overscroll-behavior: contain;
+}
+.gallery-viewer:not([open]) { display: none; }
+.gallery-viewer::backdrop { background: rgba(7, 8, 6, .94); }
+.viewer-shell { padding: 16px 20px 18px; }
+.viewer-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 12px; }
+.viewer-heading h2 { font: 600 19px/1.5 var(--serif); }
+.viewer-heading form { flex-shrink: 0; }
+.gallery-viewer button {
+  min-height: 44px;
+  min-width: 68px;
+  padding: 9px 14px;
+  border: 1px solid var(--gold-line);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--parchment);
+  font: 14px var(--sans);
+  cursor: pointer;
+}
+.gallery-viewer button:hover { background: var(--ink-raised); color: var(--gold); }
+.viewer-media { position: relative; background: var(--theater); }
+.viewer-media[aria-busy="true"] img { visibility: hidden; }
+#viewer-load-status { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; color: var(--parchment-soft); font-size: 14px; }
+#viewer-load-status[hidden] { display: none; }
+.viewer-figure img {
+  display: block;
+  width: 100%;
+  height: min(66dvh, 720px);
+  object-fit: contain;
+  background: var(--theater);
+  touch-action: pan-y pinch-zoom;
+}
+.viewer-figure figcaption { padding-top: 12px; font-size: 13px; color: var(--parchment-soft); line-height: 1.75; }
+.viewer-controls { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 14px; }
+#viewer-position { min-width: 44px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--gold); }
+#viewer-original { margin-left: auto; padding: 10px 0; color: var(--gold); font-size: 13px; text-underline-offset: 4px; }
+@media (max-width: 900px) {
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery-shot { grid-column: auto; grid-row: auto; }
+  .gallery-shot-lead { grid-column: 1 / -1; justify-self: center; }
+  .gallery-shot-wide { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .gallery-band { padding: 36px 18px 48px; }
+  .gallery-heading { align-items: flex-start; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+  .gallery-heading h2 { font-size: 32px; }
+  .gallery-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .gallery-shot { grid-column: 1; width: 100%; }
+  .gallery-shot figcaption { flex-wrap: wrap; gap: 0 12px; }
+  .gallery-shot h3 { font-size: 21px; }
+  .gallery-shot-lead h3 { font-size: 24px; }
+  .gallery-viewer { width: calc(100% - 20px); max-height: calc(100dvh - 20px); }
+  .viewer-shell { padding: 12px; }
+  .viewer-heading { gap: 8px; }
+  .viewer-heading h2 { font-size: 18px; }
+  .viewer-figure img { height: auto; max-height: 56dvh; }
+  .viewer-controls { gap: 10px; flex-wrap: wrap; }
+  #viewer-original { width: 100%; margin-left: 0; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-zoom { transition: none; }
+}
+
 /* =========================================================
    ZONE 5: MINIMAL FILM-STYLE COLOPHON
    ========================================================= */
@@ -1293,6 +1461,14 @@ body {
   .theater-band {
     padding: 18px 10px 36px;
   }
+  .theater-controls {
+    gap: 8px;
+  }
+  .theater-controls .ctrl-link {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 4px;
+  }
   .stage {
     aspect-ratio: auto;
     min-height: 500px;
@@ -1337,4 +1513,55 @@ body {
   .pet-fab-label {
     display: none;
   }
+}
+
+/* First chapter: tactile materials replace timing bars and cultural quizzes. */
+.stage.is-crafting { min-height: 650px; aspect-ratio: auto; }
+.stage.is-crafting .minigame-overlay { padding: 12px; align-items: flex-start; overflow-y: auto; background: rgba(24,32,24,.45); }
+.minigame-box.craft-host { width: min(100%, 980px); max-width: 980px; position: relative; padding: 16px 20px 14px; background: #1f2421; border: 1px solid #9b9e7955; border-radius: 7px; box-shadow: 0 12px 32px #111b1666; }
+.craft-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:38px; }
+.craft-heading h3 { font:400 25px var(--calligraphy); color:#f3ebd8; margin:0; }
+.craft-status { flex:1; font-size:12px; color:#d1a44e; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.craft-notebook { min-height:38px; padding:5px 12px; border:1px solid #a7af8d66; background:transparent; color:#ece3cc; font-size:12px; border-radius:4px; cursor:pointer; }
+.craft-notebook:hover { background:#384332; }
+.craft-annotation { color:#d6c7a6; font:14px/1.6 var(--serif); margin:1px 0 10px; }
+.craft-surface { position:relative; overflow:hidden; border-radius:5px; background:#39432f; }
+.craft-canvas { display:block; width:100%; height:520px; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; cursor:grab; }
+.craft-canvas:active { cursor:grabbing; }
+.craft-canvas:focus-visible { outline-offset:-3px; }
+.craft-line { min-height:38px; padding:9px 4px 2px; color:#efe4c9; text-align:center; font-size:14px; line-height:1.6; }
+.craft-observation { min-height:27px; color:#c3d0b7; text-align:center; font:12px/1.8 var(--serif); }
+.craft-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:7px; }
+.craft-actions .btn { min-height:44px; padding:8px 15px; font-size:13px; }
+.craft-transition { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; background:#354731ee; text-align:center; color:#f3ebd8; padding:22px; }
+.craft-transition[hidden],.craft-reading[hidden] { display:none; }
+.craft-transition span { font:23px/1.7 var(--calligraphy); }
+.craft-transition p { margin-top:14px; color:#cfccb4; font-size:13px; }
+.craft-transition::before { content:''; width:150px; height:70px; border-radius:50% 50% 8px 8px; background:#e9dec4; box-shadow:0 12px 20px #18231b55; margin-bottom:22px; transform:rotate(-3deg); }
+.craft-reading { position:absolute; inset:12px; z-index:10; padding:24px; color:#302f24; background:#f3ebd8; border-radius:4px; overflow:auto; box-shadow:0 12px 28px #15221888; }
+.craft-reading h4 { font:24px var(--calligraphy); margin-bottom:14px; }
+.craft-reading h5 { font:600 16px var(--serif); margin:15px 0 5px; }
+.craft-reading p { font-size:14px; line-height:1.8; max-width:65ch; }
+.craft-reading button { position:sticky; bottom:0; margin-top:18px; }
+.kitchen-observations { text-align:left; max-width:640px; margin:18px auto 0; color:var(--parchment-soft); }
+.kitchen-observations summary { padding:12px 0; cursor:pointer; color:var(--gold); }
+.kitchen-observations h4 { margin:13px 0 5px; font-size:15px; color:var(--parchment); }
+.kitchen-observations p { font-size:13px; line-height:1.8; }
+.basket-showcase .basket-canvas { width:min(300px, 75vw); height:auto; }
+@media(max-width:600px) {
+  .stage.is-crafting { min-height:790px; }
+  .stage.is-crafting .minigame-overlay { padding:7px; }
+  .minigame-box.craft-host { padding:12px 10px; }
+  .craft-canvas { height:480px; }
+  .craft-heading { flex-wrap:wrap; gap:8px; }
+  .craft-heading h3 { font-size:23px; }
+  .craft-notebook { min-height:44px; }
+  .craft-annotation { font-size:12px; }
+  .craft-line { font-size:13px; min-height:47px; }
+  .craft-observation { font-size:11px; min-height:41px; }
+  .craft-actions .btn { padding:9px 12px; min-height:44px; }
+  .craft-reading { inset:8px; padding:18px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .craft-host *, .stage.is-crafting * { animation:none!important; transition:none!important; }
 }

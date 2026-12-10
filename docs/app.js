@@ -32,6 +32,16 @@
     "s5_game",
   ]);
 
+  const LEGACY_QUIZ_NODE = /^s([1-5])_qa(?:__feedback_\d+)?$/;
+
+  function normalizeChapterNode(nodeId) {
+    const oldQuiz = LEGACY_QUIZ_NODE.exec(String(nodeId || ""));
+    if (oldQuiz) return `s${oldQuiz[1]}_game__action`;
+    if (SKIP_PRE_MINIGAME_NODES.has(nodeId)) return `${nodeId}__action`;
+    if (nodeId === "q_grade") return "q_grade__action";
+    return gameData?.legacy_redirects?.[nodeId] || nodeId;
+  }
+
   const EXPRESS_CHAIN = {
     s1_game__action: "s2_game__action",
     s2_game__action: "s3_game__action",
@@ -57,6 +67,9 @@
   let activeLoopId = null;
   let activeMinigameDestroy = null;
   let isPlayingStage = false;
+  let minigameSession = 0;
+  let pendingMinigameAdvance = null;
+  let completedMinigameSession = null;
 
   const els = {
     shell: document.getElementById("game-shell"),
@@ -115,11 +128,12 @@
     const base = clone(DEFAULT_STATE);
     if (!saved || typeof saved !== "object") return base;
     return Object.assign(base, saved, {
+      node: normalizeChapterNode(saved.node || base.node),
       craft_metrics: Object.assign(
         clone(DEFAULT_STATE.craft_metrics),
         saved.craft_metrics || {}
       ),
-      flags: Array.isArray(saved.flags) ? saved.flags : [],
+      flags: Array.isArray(saved.flags) ? saved.flags.filter((flag) => !/^文化通/.test(flag)) : [],
       applied_nodes: Array.isArray(saved.applied_nodes) ? saved.applied_nodes : [],
       minigame_results:
         saved.minigame_results && typeof saved.minigame_results === "object"
@@ -129,6 +143,11 @@
   }
 
   function stopActiveMinigame() {
+    minigameSession += 1;
+    if (pendingMinigameAdvance !== null) {
+      clearTimeout(pendingMinigameAdvance);
+      pendingMinigameAdvance = null;
+    }
     if (typeof activeMinigameDestroy === "function") {
       try {
         activeMinigameDestroy();
@@ -251,30 +270,17 @@
   }
 
   function evalGrade(node) {
-    if (state.craft >= 6 && state.city_taste >= 3) {
-      applyEffects(node.grade_effects.high, state.node + ":high");
-      return node.grade_routes.high;
-    }
-    if (state.craft >= 3 || state.city_taste >= 1) {
-      applyEffects(node.grade_effects.mid, state.node + ":mid");
-      return node.grade_routes.mid;
-    }
-    applyEffects(node.grade_effects.low, state.node + ":low");
-    return node.grade_routes.low;
+    // Compatibility for old grade nodes: the chapter now closes as a memory,
+    // without a score threshold or a relationship reward for perfect answers.
+    state.chapter1_grade = "memory";
+    return node.grade_routes?.mid || node.grade_routes?.low || node.grade_routes?.high;
   }
 
   function gotoNode(nodeId, pushHist = true) {
     stopAnimLoop();
     if (!gameData) return;
 
-    let targetId = nodeId;
-    if (
-      SKIP_PRE_MINIGAME_NODES.has(targetId) &&
-      gameData.nodes[targetId] &&
-      gameData.nodes[targetId].next
-    ) {
-      targetId = gameData.nodes[targetId].next;
-    }
+    const targetId = normalizeChapterNode(nodeId);
 
     if (!gameData.nodes[targetId]) return;
     if (pushHist) pushSnapshot();
@@ -285,6 +291,7 @@
   }
 
   function renderCurrentNode() {
+    state.node = normalizeChapterNode(state.node);
     const node = gameData.nodes[state.node];
     if (!node) return;
     isPlayingStage = true;
@@ -309,7 +316,7 @@
       } else {
         els.speakerTag.classList.add("hidden");
       }
-      startTypewriter(node.text || "");
+      startTypewriter(resolveChapterText(state.node, node.text || ""));
       return;
     }
 
@@ -322,18 +329,9 @@
     }
 
     if (node.type === "choice") {
-      const rawPrompt = node.prompt || "请做出选择";
-      const isCultureQuiz = /^嵊州文化问答/.test(rawPrompt);
-      const cleanPrompt = rawPrompt.replace(/^嵊州文化问答[①②③④⑤][：:]\s*/, "");
-      if (els.choicesBadge) {
-        els.choicesBadge.textContent = isCultureQuiz
-          ? "外公手账边注 · 嵊州风物"
-          : "这一刻的选择";
-      }
-      els.choicesPrompt.textContent = cleanPrompt;
-      els.choicesContext.textContent = isCultureQuiz
-        ? "答错不扣分，随口聊聊剡城里的老讲究。"
-        : node.context || "按自己的心意选择，故事会继续。";
+      if (els.choicesBadge) els.choicesBadge.textContent = "这一刻的选择";
+      els.choicesPrompt.textContent = node.prompt || "按自己的心意选择";
+      els.choicesContext.textContent = node.context || "按自己的心意选择，故事会继续。";
       els.choicesList.innerHTML = "";
       (node.options || []).forEach((opt) => {
         const btn = document.createElement("button");
@@ -407,140 +405,80 @@
   /* =====================================================
      5 TACTILE CANVAS COOKING MINI-GAMES
      ===================================================== */
-  function completeMinigame(node, quality, stepMetrics) {
-    stopAnimLoop();
-    const cfg = node.game_config || {};
-    const step = cfg.step || "knead";
-    const route =
-      (node.quality_routes &&
-        (node.quality_routes[quality] ||
-          node.quality_routes["合格"] ||
-          node.quality_routes["普通"])) ||
-      {};
-
-    state.minigame_results[node.order_key || state.node] = quality;
-    state.craft_metrics[step] = stepMetrics || { quality };
-
-    if (!state.express_mode) {
-      setPetMood(quality === "惊艳" ? "cheer" : "happy");
-    }
-
-    if (state.express_mode && step === "steam") {
-      applyEffects(route.effects, `${state.node}:${quality}`);
-      renderExpressSummary();
-      return;
-    }
-
-    const isSteamStep = step === "steam";
-    const nextExpressId = EXPRESS_CHAIN[state.node];
-    const nextBtnLabel =
-      state.express_mode && nextExpressId ? "下一步工序" : "继续剧情";
-
-    const review =
-      isSteamStep && window.SLXMiniGames
-        ? window.SLXMiniGames.getBasketReview(state.craft_metrics)
-        : null;
-
-    if (review) {
-      setPetMood(review.mood);
-      appendPetMsg(review.comment, "bot");
-    }
-
-    els.minigameBox.innerHTML = `
-      <div class="mg-head">
-        <span class="mg-title">${node.order_label || "手作完成"}</span>
-        <span class="mg-progress">手艺判定：${quality}</span>
-      </div>
-      ${
-        isSteamStep
-          ? `<div class="basket-showcase">
-               <canvas class="basket-canvas" id="mg-basket-canvas" data-size="180"></canvas>
-               <p class="basket-review-note">笼宝：「${review ? review.comment : "热乎乎出笼啦！"}」</p>
-             </div>`
-          : `<div class="mg-feedback">本步手艺判定：<strong>${quality}</strong></div>
-             <p class="mg-inst" style="text-align:center;">${
-               quality === "惊艳"
-                 ? "手感恰到好处，像外公手把手教过一般。"
-                 : quality === "合格"
-                 ? "稳稳做成了这一步，继续往下走吧。"
-                 : "虽然手忙脚乱了些，但做坏的一笼最会教人。"
-             }</p>`
+  function completeMinigame(node, quality, stepMetrics, session, completedNodeId) {
+    // The producer is still inside onComplete: capture values first and leave its
+    // call stack before gotoNode tears down the canvas, audio and final particles.
+    if (session !== minigameSession || completedNodeId !== state.node || completedMinigameSession === session) return;
+    completedMinigameSession = session;
+    const safeQuality = ["惊艳", "合格", "普通"].includes(quality) ? quality : "普通";
+    const step = node.game_config?.step || "knead";
+    const route = node.quality_routes?.[safeQuality] || node.quality_routes?.["合格"] || {};
+    const result = stepMetrics && typeof stepMetrics === "object" ? clone(stepMetrics) : {};
+    state.minigame_results[node.order_key || completedNodeId] = safeQuality;
+    state.craft_metrics[step] = Object.assign(result, { quality: safeQuality });
+    applyEffects(route.effects, `${completedNodeId}:completed`);
+    saveProgress();
+    const nextId = state.express_mode && EXPRESS_CHAIN[completedNodeId]
+      ? EXPRESS_CHAIN[completedNodeId]
+      : route.next;
+    pendingMinigameAdvance = setTimeout(() => {
+      pendingMinigameAdvance = null;
+      if (session !== minigameSession || state.node !== completedNodeId) return;
+      if (state.express_mode && step === "steam") {
+        stopActiveMinigame();
+        renderExpressSummary();
+      } else if (nextId) {
+        gotoNode(nextId, true);
       }
-      <div class="mg-actions">
-        <button type="button" class="btn btn-primary" id="mg-continue-btn">${nextBtnLabel}</button>
-      </div>
-    `;
+    }, 0);
+  }
 
-    if (isSteamStep && window.SLXMiniGames) {
-      window.SLXMiniGames.renderBasketCanvas(
-        document.getElementById("mg-basket-canvas"),
-        state.craft_metrics
-      );
+  function basketState() {
+    return window.SLXMiniGames?.buildBasketState?.(state.craft_metrics) || null;
+  }
+
+  function resolveChapterText(nodeId, fallback) {
+    const basket = basketState();
+    const batch = basket?.batch || {};
+    const hero = basket?.hero || {};
+    const missing = Array.isArray(hero.pleatClosed) ? hero.pleatClosed.filter((v) => !v).length : 0;
+    const broken = (hero.wrapperHoles || []).some((hole) => !hole.patched);
+    if (nodeId === "t001" && basket) {
+      if (missing || broken) return "这里漏了点馅……下次得把皮补好，褶口也捏紧些。";
+      if ((batch.soyDose || 0) > 0.78) return "酱油好像放多了，下一回得少倒点。";
+      return "……好像没有外公做的好吃。";
     }
+    return fallback;
+  }
 
-    document
-      .getElementById("mg-continue-btn")
-      .addEventListener("click", () => {
-        if (state.express_mode && nextExpressId) {
-          applyEffects(route.effects, `${state.node}:${quality}`);
-          gotoNode(nextExpressId, false);
-        } else {
-          pushSnapshot();
-          applyEffects(route.effects, `${state.node}:${quality}`);
-          gotoNode(route.next, false);
-        }
-      });
+  function cultureReviewMarkup() {
+    const notes = window.SLXMiniGames?.cultureNotes || gameData.kitchen_observations || [];
+    if (!notes.length) return "";
+    return `<details class="kitchen-observations"><summary>翻翻手账 · 五件厨房见闻</summary>${notes.map((note) =>
+      `<p><strong>${escapeHtml(note.title || "厨房见闻")}</strong><br>${escapeHtml(note.detail || note.text || "")}</p>`
+    ).join("")}</details>`;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
   }
 
   function renderExpressSummary() {
-    const review = window.SLXMiniGames
-      ? window.SLXMiniGames.getBasketReview(state.craft_metrics)
-      : { mood: "cheer", comment: "第一笼热气腾腾出锅啦！" };
-
+    const review = window.SLXMiniGames?.getBasketReview(state.craft_metrics) || { mood: "happy", comment: "蒸好了，趁热尝尝吧。" };
     setPetMood(review.mood);
     appendPetMsg(review.comment, "bot");
-
-    const tagsHtml = STEP_LABELS.map(([key, label]) => {
-      const q = (state.craft_metrics[key] && state.craft_metrics[key].quality) || "完成";
-      return `<span class="stat-pill">${label} <strong>${q}</strong></span>`;
-    }).join("");
-
     els.minigameBox.innerHTML = `
-      <div class="mg-head">
-        <span class="mg-title">五步手作体验完成 · 第一笼出锅</span>
-        <span class="mg-progress">直奔厨房模式</span>
-      </div>
-      <div class="basket-showcase">
-        <canvas class="basket-canvas" id="express-basket-canvas" data-size="180"></canvas>
-        <p class="basket-review-note">笼宝：「${review.comment}」</p>
-      </div>
-      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-        ${tagsHtml}
-      </div>
+      <div class="mg-head"><span class="mg-title">第一笼 · 六只手作包子</span><span class="mg-progress">五步制作完成</span></div>
+      <div class="basket-showcase"><canvas class="basket-canvas" id="express-basket-canvas" data-size="300"></canvas>
+        <p class="basket-review-note">笼宝：「${escapeHtml(review.comment)}」</p></div>
+      ${cultureReviewMarkup()}
       <div class="mg-actions">
-        <button type="button" class="btn btn-primary" id="express-full-btn">从头体验第一章完整剧情</button>
+        <button type="button" class="btn btn-primary" id="express-story-btn">尝尝这一笼，继续故事</button>
         <button type="button" class="btn btn-ghost" id="express-retry-btn">再做一笼包子</button>
-      </div>
-    `;
-
-    if (window.SLXMiniGames) {
-      window.SLXMiniGames.renderBasketCanvas(
-        document.getElementById("express-basket-canvas"),
-        state.craft_metrics
-      );
-    }
-
-    document
-      .getElementById("express-full-btn")
-      .addEventListener("click", () => {
-        state = clone(DEFAULT_STATE);
-        historyStack = [];
-        gotoNode(gameData.start || "c001", false);
-      });
-
-    document
-      .getElementById("express-retry-btn")
-      .addEventListener("click", startExpressCooking);
+      </div>`;
+    window.SLXMiniGames?.renderBasketCanvas(document.getElementById("express-basket-canvas"), state.craft_metrics);
+    document.getElementById("express-story-btn").addEventListener("click", () => gotoNode("t001", true));
+    document.getElementById("express-retry-btn").addEventListener("click", startExpressCooking);
   }
 
   function renderCookingMinigame(node) {
@@ -549,6 +487,9 @@
     const craftBonus = Math.min(10, state.craft * 1.2);
 
     stopActiveMinigame();
+    const session = minigameSession;
+    const completedNodeId = state.node;
+    completedMinigameSession = null;
 
     if (window.SLXMiniGames) {
       activeMinigameDestroy = window.SLXMiniGames.mount(
@@ -563,7 +504,7 @@
             if (msg) appendPetMsg(msg, "bot");
           },
           onComplete(quality, stepMetrics) {
-            completeMinigame(node, quality, stepMetrics);
+            completeMinigame(node, quality, stepMetrics, session, completedNodeId);
           },
         }
       );
@@ -572,9 +513,9 @@
 
   function renderEnding(node) {
     const gradeLabel =
-      { high: "烟火入心", mid: "守灶有声", low: "第一笼起步" }[
+      { high: "第一笼包子", mid: "第一笼包子", low: "第一笼包子" }[
         state.chapter1_grade
-      ] || "第一笼完成";
+      ] || "第一笼包子";
 
     const hasCooked = STEP_LABELS.some(([k]) => !!state.craft_metrics[k]);
     const review =
@@ -587,12 +528,12 @@
       : `<span class="stat-pill">初入灶台</span>`;
 
     els.endingBox.innerHTML = `
-      <span class="ending-badge">获得关键残页：失传老面配方 · 残页一</span>
+      <span class="ending-badge">已收好外公的油纸便签</span>
       <h3>第一章完成 · ${gradeLabel}</h3>
       ${
         hasCooked
           ? `<div class="basket-showcase">
-               <canvas class="basket-canvas" id="ending-basket-canvas" data-size="168"></canvas>
+               <canvas class="basket-canvas" id="ending-basket-canvas" data-size="300"></canvas>
                ${
                  review
                    ? `<p class="basket-review-note">笼宝：「${review.comment}」</p>`
@@ -602,15 +543,11 @@
           : ""
       }
       <p style="color:var(--paper-dim);font-size:14.5px;margin-bottom:12px;">
-        「这不是林叔的包子。」张思铭的话留在门外。明天清晨，店门还要继续开——更多街坊、非遗手艺与其余五片老面配方在完整版 PC 端等你解锁。
+        「小满，这不是林叔的包子吧？」<br>手账上能照着做的，小满已经试了一遍。偏偏缺了那页老面配方。
       </p>
       <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">${flagsHtml}</div>
-      <div class="ending-stats-grid">
-        <div class="ending-stat"><strong>${state.craft}</strong><span>手艺</span></div>
-        <div class="ending-stat"><strong>${state.city_taste}</strong><span>城味</span></div>
-        <div class="ending-stat"><strong>${state.reputation}</strong><span>口碑</span></div>
-        <div class="ending-stat"><strong>${state.steam}</strong><span>蒸汽值</span></div>
-      </div>
+      ${cultureReviewMarkup()}
+      <p class="basket-review-note">网页试玩到这里结束。完整版还有五章故事，可在下方获取源码后继续体验。</p>
       <div class="overlay-actions">
         <button type="button" class="btn btn-primary" id="btn-replay-end">重新体验第一章</button>
         <a href="https://github.com/Ziranhuan/shenglongxiang-game" target="_blank" rel="noopener" class="btn btn-ghost">GitHub 完整 6 章源码</a>
@@ -684,7 +621,7 @@
         appendPetMsg(hint, "bot");
       } else {
         appendPetMsg(
-          "先跟着小满的步子慢慢来，不急着追求满分，每一笼都会教人东西的~",
+          "点一下对话框就能接着看。做包子时，可以试试画面下方的按钮。",
           "bot"
         );
       }
@@ -750,8 +687,11 @@
      INIT & EVENTS
      ===================================================== */
   async function init() {
-    const resp = await fetch("data/chapter1.json");
+    const resp = await fetch("data/chapter1.json?v=copy-20261210");
+    if (!resp.ok) throw new Error(`Chapter data could not load (${resp.status})`);
     gameData = await resp.json();
+    // Chapter one presents materials and memories, not a culture-score examination.
+    document.getElementById("hud-stats")?.classList.add("hidden");
 
     const saved = loadSavedProgress();
     if (saved) {
@@ -769,7 +709,7 @@
       const s = loadSavedProgress();
       if (s) {
         state = mergeState(s.state);
-        historyStack = s.historyStack || [];
+        historyStack = (Array.isArray(s.historyStack) ? s.historyStack : []).map(mergeState);
         renderCurrentNode();
       }
     });
@@ -802,7 +742,11 @@
     els.dialogueBar.addEventListener("click", advanceDialogue);
 
     document.addEventListener("keydown", (e) => {
-      if (document.activeElement === els.petInput) return;
+      if (
+        e.defaultPrevented ||
+        e.isComposing ||
+        e.target?.closest?.("button, input, textarea, select, option, a, details, summary, [contenteditable]")
+      ) return;
       if (e.code === "Space" || e.code === "Enter") {
         const node = gameData?.nodes[state.node];
         if (
@@ -820,7 +764,7 @@
         ) {
           const contBtn =
             document.getElementById("mg-continue-btn") ||
-            document.getElementById("express-full-btn");
+            document.getElementById("express-story-btn");
           if (contBtn && !contBtn.classList.contains("hidden")) {
             e.preventDefault();
             contBtn.click();
@@ -899,7 +843,17 @@
     });
   }
 
+  // Read-only snapshots for integration checks; no skip or state mutation API.
+  window.SLXChapter = Object.freeze({
+    getState: () => clone(state),
+    getCurrentNode: () => gameData?.nodes[state.node] ? clone(gameData.nodes[state.node]) : null,
+    getKitchenObservations: () => clone(window.SLXMiniGames?.cultureNotes || gameData?.kitchen_observations || []),
+  });
+
   init().catch((err) => {
     console.error("Failed to initialize web demo:", err);
+    const message = document.createElement("p");
+    message.textContent = "第一章数据未能读取。请在项目根目录运行 python -m http.server 8000，再打开 http://localhost:8000/docs/；也可以刷新重试。";
+    els.startOverlay.querySelector(".start-card")?.appendChild(message);
   });
 })();
