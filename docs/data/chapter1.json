@@ -492,7 +492,7 @@
       "gameplay": "cooking_step",
       "game_config": {
         "step": "wrapper",
-        "instruction": "从面皮外圈短短向外推，松手自动转皮；中心误触无损，薄洞可以贴补。",
+        "instruction": "握住面皮下方的擀杖，朝自己短拉后松手；八笔自动转完一圈，中间留厚，薄洞可以贴补。",
         "kitchen_observation": {
           "id": "old_dough",
           "step": "wrapper",

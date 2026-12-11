@@ -30,13 +30,29 @@ python -m http.server 8000
 
 - 和面：调水粉后按住面团、松手看三次回弹；材料可补救。
 - 调馅：按住调料瓶控量，过量可加肉；顺时针画圈上劲，反搅后还能恢复。
-- 制皮：外圈短推、自动转皮，中心误触无损，薄洞可贴补。
+- 制皮：握住下方擀杖，朝自己短拉，八笔自动转皮；中心误触无损，薄洞可贴补。
 - 收褶：固定圆环走一圈生成 22 道褶纹，也可六段点捏；没有踩点或超时失败。
 - 蒸制：风门加减火，熟度完成后揭盖；六只包子按五步最终材料状态绘制，不固定生成坏笼。
 
 和面后发酵、包好后醒发以短转场交代。王羲之、越剧、老面、溪滩榨面、竹编五项知识随厨房动作出现，成品与章末可回看；没有前置考试、文化积分门槛或全对成就。手机可在同一局域网通过电脑的局域网 IP 加 `:8000/docs/` 访问。
 
-网页各步保留 `SLXMiniGames.mount(container, step, { craftBonus, node, metrics, onPetReact, onComplete })` 接口，结束时返回原始 `metrics` 与 `quality`，再自然推进；`buildBasketState`、`getBasketReview`、`renderBasketCanvas` 供成品回看复用。桌面版第一章也已接入五步手作与统一视觉：按压回弹、顺时针搅拌、外圈擀皮、连续22褶和蒸制开笼均在正式游戏中运行；安装 Pillow 后使用新版抗锯齿渲染，缺少 Pillow 时保留 Canvas 兜底画面。新版截图与验证记录见 [第一章视觉升级说明](新版实机截图-20261210/升级说明.md)。
+网页各步保留 `SLXMiniGames.mount(container, step, { craftBonus, node, metrics, onPetReact, onComplete })` 接口，结束时返回原始 `metrics` 与 `quality`，再自然推进；`buildBasketState`、`getBasketReview`、`renderBasketCanvas` 供成品回看复用。桌面版第一章直接载入项目根目录的和面、调馅、制皮与收褶 HTML，画面和手势与对应独立试玩相同；完成后回传材料、评分与剧情路线。蒸制、开笼及六只成品沿用桌面实现。新版截图与验证记录见 [第一章视觉升级说明](新版实机截图-20261210/升级说明.md)。
+
+### 桌面直接复用 HTML 与新版和面（2026-12-11）
+
+桌面四道工序分别读取 `和面试玩.html`、`调馅试玩.html`、`制皮试玩.html`、`收褶试玩-视觉重做.html`，在与游戏画布对齐的内嵌浏览器场景中运行。试玩外层的调试参数收起，保留游戏操作，并提供“再试一次”“继续”和“返回主菜单”。请保留完整仓库目录；直接改对应 HTML 后，下一次进入工序即使用新版本。
+
+完成回调写入原有 `craft_metrics` 和存档，面皮破洞不会被收褶结果覆盖；重进未完成工序可恢复材料与制作进度。桌面依赖 `requirements.txt` 中的 `pywebview` 和系统 WebView2；蒸制继续读取四步材料绘制成品。
+
+网页第一章与独立和面试玩共用 `docs/knead-minigame.js`：添水或补粉、按压回弹，再点击或拖动湿布完成；电脑和手机都可操作。在线入口为上方 GitHub Pages 地址。
+
+### 第三步制皮升级（2026-12-11）
+
+双击 [制皮试玩.html](制皮试玩.html) 可单独试玩；第一章网页也已接入同一模块。握住面皮下方的擀杖，朝自己短拉后松手，面皮自动转 45°；八笔覆盖一圈。厚薄随行程变化，过薄先透光，继续停留才会出现小洞。点补皮可接好薄处，补丁和各处厚薄会保留到主包成品。
+
+支持鼠标、单指触屏及键盘：空格轻擀一笔、P 补皮、N 翻手账、Enter 收好、M 静音。“搭把手”与手势使用同一材料规则。八笔后静止交接，继续操作或翻手账会延后交接。
+
+独立模块为 `docs/wrapper-minigame.js`，入口 `mountWrapperMinigame(container, options)` 返回 `destroy / getState / setMuted`。输出保留 `wrapperEdge[8]`、`wrapperHoles`、`rollCount` 和最终 `quality`，与现有成品接口兼容。浏览器交互验证见 `tests/wrapper-interaction.test.cjs`。
 
 ---
 
@@ -64,9 +80,9 @@ python -m http.server 8000
 
 ## 本地运行完整版（PC 端 6 章全流程）
 
-1. 确保已安装 **Python 3.10+**（标准库自带 `tkinter`，建议同时安装 `Pillow` 以获得最佳立绘与背景渲染效果）：
+1. Windows 安装 **Python 3.10+**、**Microsoft Edge WebView2 Runtime**，再安装游戏依赖（`Pillow` 和 `pywebview`）：
    ```bash
-   pip install pillow
+   pip install -r "嵊笼乡：剡城寻味第一版/requirements.txt"
    ```
 2. 启动游戏：
    ```bash

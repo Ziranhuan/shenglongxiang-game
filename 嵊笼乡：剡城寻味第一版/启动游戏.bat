@@ -17,10 +17,11 @@ if errorlevel 1 (
   echo Game failed to start
   echo ============================================
   echo Please make sure:
-  echo   1. Python 3.8+ and Pillow are installed
+  echo   1. Python 3.10+, Pillow, pywebview and Edge WebView2 are installed
   echo   2. venv exists: venv\Scripts\pythonw.exe
   echo.
   echo Try manually:
+  echo   python -m pip install -r requirements.txt
   echo   venv\Scripts\pythonw.exe main.py
   echo.
   pause

@@ -103,10 +103,10 @@ function mountMinigame(containerEl,options={}) {
   const herbs=Array.from({length:29},()=>({a:random()*TAU,r:Math.sqrt(random())*.83,rot:random()*TAU,len:4+random()*5}));
   let W=1,H=1,L=null,back=null,raf=0,disposed=false,lastFrame=performance.now(),elapsed=0,realActive=0;
   const savedFilling=hostMetrics&&hostMetrics.filling&&typeof hostMetrics.filling==='object'?hostMetrics.filling:{};
-  let phase='soy', soy=clamp(Number(savedFilling.soyDose)||0,0,1.2),wine=clamp(Number(savedFilling.wineDose)||0,0,1.2),bind=clamp(Number(savedFilling.fillingBind)||0),cwAngle=0,reverseCount=0,rescueCount=0,settleAt=null,completed=false,completionSent=false,quality=null,completionTimer=null;
+  let phase='soy', soy=clamp(Number(savedFilling.soyDose)||0,0,1.2),wine=clamp(Number(savedFilling.wineDose)||0,0,1.2),bind=clamp(Number(savedFilling.fillingBind)||0),cwAngle=Math.max(0,Number(savedFilling.stirClockwiseTurns)||0)*TAU,reverseCount=Number(savedFilling.reverseMixCount)||0,rescueCount=Number(savedFilling.rescueCount)||0,settleAt=null,completed=false,completionSent=false,quality=null,completionTimer=null;
   let swirl=0,velocity=0,displayBind=0,squash=0,swash=0,liquidRipple=0,bottleTilt={soy:0,wine:0},bottleApproach={soy:0,wine:0},messageUntil=0,messageKey='',lastAction=0,lastGrainTone=0,reading=false,finishReady=false;
   let pointer=null,hover=null,keyboardAction=null,lastPointerSample=null,reverseTime=0,reverseAngle=0,reversePenalty=0,lastReverseClock=-10;
-  const particles=[],events=[];let soyWarned=false,wineWarned=false,shownStir=false,shownBind=false,idleHint=false;
+  const particles=[],events=JSON.parse(JSON.stringify(savedFilling.events||[]));let soyWarned=false,wineWarned=false,shownStir=!!savedFilling.cultureSeen?.length,shownBind=false,idleHint=false;
   function listen(target,type,fn,opts){target.addEventListener(type,fn,opts);cleanups.push(()=>target.removeEventListener(type,fn,opts));}
   function say(text,key='',hold=3){if(messageKey===key&&elapsed<messageUntil)return;dialogue.textContent=text;messageKey=key;messageUntil=elapsed+hold;}
   function record(type,corrected=false){events.push({step:2,type,corrected,at:round(elapsed)});}

@@ -1630,10 +1630,13 @@ from chapter1_cooking import build_cooking_class
 
 CookingStepMiniGame = build_cooking_class(MiniGame, WIDTH, HEIGHT, UI)
 
+from html_cooking import build_html_cooking_class
+HtmlCookingStepMiniGame = build_html_cooking_class(CookingStepMiniGame)
+
 
 MINIGAME_TYPES = {
   'craft': MiniGame,
-  'cooking_step': CookingStepMiniGame,
+  'cooking_step': HtmlCookingStepMiniGame,
   'note_sort': NoteSortMiniGame,
   'rush_pack': RushPackMiniGame,
   'photo_layout': PhotoLayoutMiniGame,
@@ -3929,7 +3932,9 @@ class GameApp:
 
     def on_close(self) -> "None":
         self.stop_bgm()
-        if self.mode == "story":
+        if self.mini_game is not None:
+            self.mini_game.stop()
+        if self.mode == "story" or self.mini_game is not None:
             if self.current_node_id:
                 self.autosave()
         # 通知宠物助手取消心跳并清理 sprite
