@@ -1086,12 +1086,13 @@ body {
 .gallery-shot { min-width: 0; }
 .gallery-shot-lead {
   grid-column: 1 / span 6;
-  grid-row: 1 / span 2;
+  grid-row: 1;
   align-self: center;
   width: 100%;
   max-width: 510px;
 }
 .gallery-shot-detail { grid-column: 8 / span 5; }
+.gallery-shot-wrapper { grid-column: 1 / span 6; }
 .gallery-shot-small { grid-column: span 3; }
 .gallery-shot-wide { grid-column: span 6; }
 .gallery-shot-small figcaption { flex-wrap: wrap; gap: 0 12px; }
@@ -1114,6 +1115,8 @@ body {
 }
 .gallery-shot-cg .gallery-image img { aspect-ratio: 1; }
 .gallery-shot-motion .gallery-image img { aspect-ratio: 1180 / 678; }
+.gallery-shot-wrapper .gallery-image img { aspect-ratio: 1180 / 571; }
+.gallery-shot-pleating .gallery-image img { aspect-ratio: 1120 / 660; }
 .gallery-zoom {
   position: absolute;
   right: 10px;

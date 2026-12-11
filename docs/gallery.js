@@ -2,6 +2,30 @@
 (() => {
   "use strict";
 
+  // Keep the recorded handwork still unless the visitor can see it.
+  const motionSources = Array.from(document.querySelectorAll('[data-motion-srcset]'));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const visiblePictures = new Set();
+  function syncMotion() {
+    motionSources.forEach(source => {
+      const active = visiblePictures.has(source.parentElement) && !document.hidden && !reducedMotion.matches;
+      if (active) source.setAttribute('srcset', source.dataset.motionSrcset);
+      else source.removeAttribute('srcset');
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) visiblePictures.add(entry.target);
+        else visiblePictures.delete(entry.target);
+      });
+      syncMotion();
+    });
+    motionSources.forEach(source => observer.observe(source.parentElement));
+    reducedMotion.addEventListener('change', syncMotion);
+    document.addEventListener('visibilitychange', syncMotion);
+  }
+
   const links = Array.from(document.querySelectorAll("[data-gallery]"));
   const viewer = document.getElementById("gallery-viewer");
   if (!links.length || !viewer || typeof viewer.showModal !== "function") return;

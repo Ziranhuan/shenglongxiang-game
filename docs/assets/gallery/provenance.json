@@ -64,39 +64,59 @@
   },
   {
     "file": "pleating-640.webp",
-    "source": "新版实机截图-20261210/桌面版/06-连续收褶.png",
-    "sourceSha256": "2cac75ed03b48b0e967d085cdb27168fbfe89347de620ace642f75673e7c272d",
-    "method": "Chapter 1 desktop; normal gameplay UI capture",
-    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "source": "收褶试玩-视觉重做.html",
+    "sourceSha256": "87cd80925507cc43b5d9f19a43c38614f5c33e2f87823184aab27d00a6de4dd3",
+    "method": "Actual pointer gameplay in Chromium: filling, clockwise folding with lift and resume, all 22 pleats, centered seal and excellent completion.",
+    "transform": "Game element capture, proportional resize and WebP encoding; no retouching or compositing.",
     "size": [
       640,
-      360
+      377
     ],
-    "bytes": 10446
+    "bytes": 12296,
+    "origin": "tools/record-pleating-gallery.cjs and tools/encode-pleating-gallery.py"
   },
   {
     "file": "pleating-960.webp",
-    "source": "新版实机截图-20261210/桌面版/06-连续收褶.png",
-    "sourceSha256": "2cac75ed03b48b0e967d085cdb27168fbfe89347de620ace642f75673e7c272d",
-    "method": "Chapter 1 desktop; normal gameplay UI capture",
-    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "source": "收褶试玩-视觉重做.html",
+    "sourceSha256": "87cd80925507cc43b5d9f19a43c38614f5c33e2f87823184aab27d00a6de4dd3",
+    "method": "Actual pointer gameplay in Chromium: filling, clockwise folding with lift and resume, all 22 pleats, centered seal and excellent completion.",
+    "transform": "Game element capture, proportional resize and WebP encoding; no retouching or compositing.",
     "size": [
       960,
-      540
+      566
     ],
-    "bytes": 19148
+    "bytes": 22670,
+    "origin": "tools/record-pleating-gallery.cjs and tools/encode-pleating-gallery.py"
   },
   {
     "file": "pleating-full.webp",
-    "source": "新版实机截图-20261210/桌面版/06-连续收褶.png",
-    "sourceSha256": "2cac75ed03b48b0e967d085cdb27168fbfe89347de620ace642f75673e7c272d",
-    "method": "Chapter 1 desktop; normal gameplay UI capture",
-    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "source": "收褶试玩-视觉重做.html",
+    "sourceSha256": "87cd80925507cc43b5d9f19a43c38614f5c33e2f87823184aab27d00a6de4dd3",
+    "method": "Actual pointer gameplay in Chromium: filling, clockwise folding with lift and resume, all 22 pleats, centered seal and excellent completion.",
+    "transform": "Game element capture, proportional resize and WebP encoding; no retouching or compositing.",
     "size": [
-      1280,
-      720
+      1120,
+      660
     ],
-    "bytes": 47806
+    "bytes": 28296,
+    "origin": "tools/record-pleating-gallery.cjs and tools/encode-pleating-gallery.py"
+  },
+  {
+    "file": "pleating-motion-640.webp",
+    "source": "收褶试玩-视觉重做.html",
+    "sourceSha256": "87cd80925507cc43b5d9f19a43c38614f5c33e2f87823184aab27d00a6de4dd3",
+    "method": "Actual pointer gameplay in Chromium: filling, clockwise folding with lift and resume, all 22 pleats, centered seal and excellent completion.",
+    "transform": "Game element capture, proportional resize and WebP encoding; no retouching or compositing.",
+    "size": [
+      640,
+      377
+    ],
+    "bytes": 98568,
+    "origin": "tools/record-pleating-gallery.cjs and tools/encode-pleating-gallery.py",
+    "frames": 65,
+    "durationMs": 15977,
+    "accessibility": "Static poster for reduced motion, offscreen content and hidden tabs.",
+    "capturedFrames": 70
   },
   {
     "file": "tasting-640.webp",
@@ -258,5 +278,68 @@
     "loop": "Continuous replay of inward soy pour, inward cooking-wine pour, clockwise three-turn mixing and completed filling; recording duration 22.20 s.",
     "accessibility": "Shown for prefers-reduced-motion: no-preference only; responsive screenshot remains the reduced-motion poster.",
     "pourDirection": "Bottle mouth turns toward the bowl; liquid starts at the transformed mouth and falls into the filling."
+  },
+  {
+    "file": "wrapper-640.webp",
+    "source": "制皮试玩.html",
+    "sourceSha256": "0d41d35bf2d5aea058c617aeebc33afe2596fc65f7ebc46991dc9a4d24ce45bd",
+    "gameScript": "docs/wrapper-minigame.js",
+    "gameScriptSha256": "00d012313d78a640c882551e1f375e7f49a0ac9998abebd0e613861cb85bce46",
+    "method": "Actual pointer gameplay recorded in Chromium; eight short pulls, overroll, repair and completed wrapper.",
+    "transform": "Proportional WebP encoding; no cropping, compositing or retouching.",
+    "size": [
+      640,
+      310
+    ],
+    "bytes": 8962,
+    "origin": "In-repository Canvas game rendered and recorded with tools/record-wrapper-gallery.cjs"
+  },
+  {
+    "file": "wrapper-960.webp",
+    "source": "制皮试玩.html",
+    "sourceSha256": "0d41d35bf2d5aea058c617aeebc33afe2596fc65f7ebc46991dc9a4d24ce45bd",
+    "gameScript": "docs/wrapper-minigame.js",
+    "gameScriptSha256": "00d012313d78a640c882551e1f375e7f49a0ac9998abebd0e613861cb85bce46",
+    "method": "Actual pointer gameplay recorded in Chromium; eight short pulls, overroll, repair and completed wrapper.",
+    "transform": "Proportional WebP encoding; no cropping, compositing or retouching.",
+    "size": [
+      960,
+      465
+    ],
+    "bytes": 16996,
+    "origin": "In-repository Canvas game rendered and recorded with tools/record-wrapper-gallery.cjs"
+  },
+  {
+    "file": "wrapper-full.webp",
+    "source": "制皮试玩.html",
+    "sourceSha256": "0d41d35bf2d5aea058c617aeebc33afe2596fc65f7ebc46991dc9a4d24ce45bd",
+    "gameScript": "docs/wrapper-minigame.js",
+    "gameScriptSha256": "00d012313d78a640c882551e1f375e7f49a0ac9998abebd0e613861cb85bce46",
+    "method": "Actual pointer gameplay recorded in Chromium; eight short pulls, overroll, repair and completed wrapper.",
+    "transform": "Proportional WebP encoding; no cropping, compositing or retouching.",
+    "size": [
+      1180,
+      571
+    ],
+    "bytes": 22370,
+    "origin": "In-repository Canvas game rendered and recorded with tools/record-wrapper-gallery.cjs"
+  },
+  {
+    "file": "wrapper-motion-640.webp",
+    "source": "制皮试玩.html",
+    "sourceSha256": "0d41d35bf2d5aea058c617aeebc33afe2596fc65f7ebc46991dc9a4d24ce45bd",
+    "gameScript": "docs/wrapper-minigame.js",
+    "gameScriptSha256": "00d012313d78a640c882551e1f375e7f49a0ac9998abebd0e613861cb85bce46",
+    "method": "Actual pointer gameplay recorded in Chromium; eight short pulls, overroll, repair and completed wrapper.",
+    "transform": "Proportional WebP encoding; no cropping, compositing or retouching.",
+    "size": [
+      640,
+      310
+    ],
+    "bytes": 189276,
+    "origin": "In-repository Canvas game rendered and recorded with tools/record-wrapper-gallery.cjs",
+    "frames": 126,
+    "durationMs": 17625,
+    "accessibility": "Animated only for prefers-reduced-motion: no-preference; static poster otherwise."
   }
 ]

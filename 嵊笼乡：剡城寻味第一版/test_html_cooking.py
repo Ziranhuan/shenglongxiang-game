@@ -80,6 +80,27 @@ class HtmlCookingContractTests(unittest.TestCase):
         again = HtmlCooking(app, {'game_config': {'step': 'wrapper'}})
         self.assertEqual(again.html_raw, raw)
 
+    def test_wrapper_patch_completes_and_survives_story_handoff(self):
+        calls = []
+        app = SimpleNamespace(state={}, apply_minigame_result=lambda *a, **k: calls.append(a))
+        node = {'game_config': {'step': 'wrapper'}, 'next': 'fallback',
+                'quality_routes': {'惊艳': {'next': 's3_good'}}}
+        game = HtmlCooking(app, node)
+        raw = {'version': 3, 'wrapperCenter': 1, 'wrapperEdge': [.532, .5] + [.532] * 6,
+               'wrapperHoles': [{'index': 1, 'angle': 2.356, 'size': .065, 'patched': True}],
+               'wrapperSectors': [True] * 8, 'rollCount': 8, 'torn': False,
+               'events': [{'type': 'wrapperHole', 'index': 1, 'corrected': True}]}
+        game._complete_html({'quality': '惊艳', 'metrics': raw})
+        game._complete_html({'quality': '惊艳', 'metrics': raw})
+        saved = app.state['craft_metrics']
+        self.assertEqual(game.result_next, 's3_good')
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(saved['hero']['wrapperEdge'], raw['wrapperEdge'])
+        self.assertTrue(saved['hero']['wrapperHoles'][0]['patched'])
+        self.assertTrue(saved['events'][0]['corrected'])
+        self.assertEqual(saved['steps']['wrapper']['html']['rollCount'], 8)
+        self.assertTrue(saved['steps']['wrapper']['complete'])
+
 
 if __name__ == '__main__':
     unittest.main()
