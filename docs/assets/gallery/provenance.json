@@ -2,62 +2,65 @@
   {
     "file": "filling-640.webp",
     "source": ".capture-review/filling-gallery/filling-default.png",
-    "sourceSha256": "3e38ea7e7647b2840e2a21f37af3202ed274124d7faac91159c4e6899c7b33da",
+    "sourceSha256": "edeff6923af8cac3a24d2e082ac15a31967a5939c3d56071a7455a767b354135",
     "method": "调馅试玩-完整替换版.html · current standalone Canvas mini-game; normal gameplay UI screenshot",
-    "transform": "Full viewport screenshot of the playable scene; proportional resize to 640 × 368; no cropping or retouching",
+    "transform": "Playable scene screenshot; proportional resize to 640 x 368; no cropping or retouching",
     "size": [
       640,
       368
     ],
-    "bytes": 18078,
+    "bytes": 18074,
     "session": {
       "source": "调馅试玩-完整替换版.html",
-      "sourceSha256": "b225fbac8fe9d4dc173f2a182a42aa5bd2510404aaeaa0df05bcc023dc4cf61d",
+      "sourceSha256": "44a2859f745014dbd65960fd22265110ea80d0470adc81d05fdb259f2fb0b282",
       "gameScript": "docs/filling-minigame.js",
-      "gameScriptSha256": "8e44b6a9652aed8bbd7cbdbdb91d255b1b48345316d8759726623df22dd7376e",
+      "gameScriptSha256": "1f674a1633b6b4d4d0853611f28058c8ce7e032409b065261a12da509bbecba6",
       "recording": "1440px desktop interactive browser session; held each bottle to target dose, clockwise stirring and excellent completion",
       "reducedMotion": "prefers-reduced-motion: reduce uses static poster"
-    }
+    },
+    "pourDirection": "Bottle mouth turns toward the bowl; liquid starts at the transformed mouth and falls into the filling."
   },
   {
     "file": "filling-960.webp",
     "source": ".capture-review/filling-gallery/filling-default.png",
-    "sourceSha256": "3e38ea7e7647b2840e2a21f37af3202ed274124d7faac91159c4e6899c7b33da",
+    "sourceSha256": "edeff6923af8cac3a24d2e082ac15a31967a5939c3d56071a7455a767b354135",
     "method": "调馅试玩-完整替换版.html · current standalone Canvas mini-game; normal gameplay UI screenshot",
-    "transform": "Full viewport screenshot of the playable scene; proportional resize to 960 × 552; no cropping or retouching",
+    "transform": "Playable scene screenshot; proportional resize to 960 x 552; no cropping or retouching",
     "size": [
       960,
       552
     ],
-    "bytes": 31918,
+    "bytes": 31656,
     "session": {
       "source": "调馅试玩-完整替换版.html",
-      "sourceSha256": "b225fbac8fe9d4dc173f2a182a42aa5bd2510404aaeaa0df05bcc023dc4cf61d",
+      "sourceSha256": "44a2859f745014dbd65960fd22265110ea80d0470adc81d05fdb259f2fb0b282",
       "gameScript": "docs/filling-minigame.js",
-      "gameScriptSha256": "8e44b6a9652aed8bbd7cbdbdb91d255b1b48345316d8759726623df22dd7376e",
+      "gameScriptSha256": "1f674a1633b6b4d4d0853611f28058c8ce7e032409b065261a12da509bbecba6",
       "recording": "1440px desktop interactive browser session; held each bottle to target dose, clockwise stirring and excellent completion",
       "reducedMotion": "prefers-reduced-motion: reduce uses static poster"
-    }
+    },
+    "pourDirection": "Bottle mouth turns toward the bowl; liquid starts at the transformed mouth and falls into the filling."
   },
   {
     "file": "filling-full.webp",
     "source": ".capture-review/filling-gallery/filling-default.png",
-    "sourceSha256": "3e38ea7e7647b2840e2a21f37af3202ed274124d7faac91159c4e6899c7b33da",
+    "sourceSha256": "edeff6923af8cac3a24d2e082ac15a31967a5939c3d56071a7455a767b354135",
     "method": "调馅试玩-完整替换版.html · current standalone Canvas mini-game; normal gameplay UI screenshot",
-    "transform": "Full viewport screenshot of the playable scene; proportional resize to 1280 × 736; no cropping or retouching",
+    "transform": "Playable scene screenshot; proportional resize to 1180 x 678; no cropping or retouching",
     "size": [
-      1280,
-      735
+      1180,
+      678
     ],
-    "bytes": 46710,
+    "bytes": 43474,
     "session": {
       "source": "调馅试玩-完整替换版.html",
-      "sourceSha256": "b225fbac8fe9d4dc173f2a182a42aa5bd2510404aaeaa0df05bcc023dc4cf61d",
+      "sourceSha256": "44a2859f745014dbd65960fd22265110ea80d0470adc81d05fdb259f2fb0b282",
       "gameScript": "docs/filling-minigame.js",
-      "gameScriptSha256": "8e44b6a9652aed8bbd7cbdbdb91d255b1b48345316d8759726623df22dd7376e",
+      "gameScriptSha256": "1f674a1633b6b4d4d0853611f28058c8ce7e032409b065261a12da509bbecba6",
       "recording": "1440px desktop interactive browser session; held each bottle to target dose, clockwise stirring and excellent completion",
       "reducedMotion": "prefers-reduced-motion: reduce uses static poster"
-    }
+    },
+    "pourDirection": "Bottle mouth turns toward the bowl; liquid starts at the transformed mouth and falls into the filling."
   },
   {
     "file": "pleating-640.webp",
@@ -242,17 +245,18 @@
   {
     "file": "filling-motion-640.webp",
     "source": "调馅试玩-完整替换版.html",
-    "sourceSha256": "b225fbac8fe9d4dc173f2a182a42aa5bd2510404aaeaa0df05bcc023dc4cf61d",
+    "sourceSha256": "44a2859f745014dbd65960fd22265110ea80d0470adc81d05fdb259f2fb0b282",
     "method": "Standalone HTML · real interactive browser gameplay recording with audio muted",
     "transform": "Canvas captureStream VP9; animated WebP at 7 fps, resized proportionally with no cropping",
     "size": [
       640,
       330
     ],
-    "bytes": 470864,
+    "bytes": 463032,
     "gameScript": "docs/filling-minigame.js",
-    "gameScriptSha256": "8e44b6a9652aed8bbd7cbdbdb91d255b1b48345316d8759726623df22dd7376e",
-    "loop": "Continuous replay of target-dose soy pour, cooking-wine pour, clockwise three-turn mixing and completed filling; duration 21.44 s.",
-    "accessibility": "Shown for prefers-reduced-motion: no-preference only; responsive screenshot remains the reduced-motion poster."
+    "gameScriptSha256": "1f674a1633b6b4d4d0853611f28058c8ce7e032409b065261a12da509bbecba6",
+    "loop": "Continuous replay of inward soy pour, inward cooking-wine pour, clockwise three-turn mixing and completed filling; recording duration 22.20 s.",
+    "accessibility": "Shown for prefers-reduced-motion: no-preference only; responsive screenshot remains the reduced-motion poster.",
+    "pourDirection": "Bottle mouth turns toward the bowl; liquid starts at the transformed mouth and falls into the filling."
   }
 ]
