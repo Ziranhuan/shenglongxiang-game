@@ -35,7 +35,7 @@ fs.mkdirSync(out, { recursive: true });
       assert((await page.locator('#viewer-image').getAttribute('src')).includes('pleating-full.webp?v=pleating-new'));
       assert.equal(await page.locator('#viewer-title').textContent(), '捏出二十二褶');
       await page.keyboard.press('ArrowLeft');
-      assert.equal(await page.locator('#viewer-title').textContent(), '擀一张，托住馅');
+      assert.equal(await page.locator('#viewer-title').textContent(), '调一碗肉馅');
       await page.keyboard.press('Escape');
       assert(!(await page.locator('#gallery-viewer').evaluate(element => element.open)));
       checks.push(`${width}px: updated full image, keyboard navigation and close work`);

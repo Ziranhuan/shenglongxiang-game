@@ -14,7 +14,7 @@
 - **GitHub 仓库地址**：  
   https://github.com/Ziranhuan/shenglongxiang-game
 - 网页端提供 **第一章完整交互剧情**：五步手作、非阻断厨房见闻、动态六只成品、品尝、油纸便签两种收纳选择与张思铭登场；还可使用本地知识库伴游桌宠「笼宝」并观看实机演示视频。直奔厨房完成后也能继续章末故事。
-- “完整版实机影像”后提供 **“玩法与剧情掠影”**：三张游戏原有剧情 CG（外公示范、第一笼开盖、老铺重开），搭配调馅、制皮、新版连续收褶、心灵对质实机画面。调馅、制皮与“捏出二十二褶”提供循环动画 WebP；新版收褶约 16 秒、96 KB，展示落馅、提边叠出 22 褶、抬手续捏与拧紧顶心，静态封面和高清图也同步更新。收褶动图离开视口或切到后台时恢复静态图。动画遵守减少动态效果设置，并保留响应式静态图与高清放大图；支持方向键、触屏滑动与 Esc 关闭。CG 保留完整画面，不放大源素材；来源记录在 `docs/assets/gallery/provenance.json`。
+- “完整版实机影像”后提供 **“玩法与剧情掠影”**：三张游戏原有剧情 CG（外公示范、第一笼开盖、老铺重开），搭配调馅、新版连续收褶、心灵对质实机画面。调馅与“捏出二十二褶”提供循环动画 WebP；新版收褶约 16 秒、96 KB，展示落馅、提边叠出 22 褶、抬手续捏与拧紧顶心，静态封面和高清图也同步更新。收褶动图离开视口或切到后台时恢复静态图。动画遵守减少动态效果设置，并保留响应式静态图与高清放大图；支持方向键、触屏滑动与 Esc 关闭。CG 保留完整画面，不放大源素材；来源记录在 `docs/assets/gallery/provenance.json`。
 
 新版收褶展示可先运行 `node tools/record-pleating-gallery.cjs`，再运行 `python tools/encode-pleating-gallery.py` 重新录制与编码；电脑、手机、静态回退及大图浏览验证见 `tests/gallery-pleating.test.cjs`。
 
@@ -56,7 +56,7 @@ python -m http.server 8000
 
 独立模块为 `docs/wrapper-minigame.js`，入口 `mountWrapperMinigame(container, options)` 返回 `destroy / getState / setMuted`。输出保留 `wrapperEdge[8]`、`wrapperHoles`、`rollCount` 和最终 `quality`，与现有成品接口兼容。浏览器交互验证见 `tests/wrapper-interaction.test.cjs`。
 
-网页第一章和 Python 实机内嵌场景均使用这版制皮：到线松手保留合适厚度，薄处柔和透光，过拉后才渐渐张开裂口。实机已验证短拉、破皮、贴补、退出后恢复进度，以及完成后返回 `s3_good` 剧情；材料与浅补丁写入原存档。制皮动图可用 `tools/record-wrapper-gallery.cjs` 重新录制，展示与减少动态效果检查见 `tests/gallery-wrapper.test.cjs`。
+网页第一章和 Python 实机内嵌场景均使用这版制皮：到线松手保留合适厚度，薄处柔和透光，过拉后才渐渐张开裂口。实机已验证短拉、破皮、贴补、退出后恢复进度，以及完成后返回 `s3_good` 剧情；材料与浅补丁写入原存档。
 
 ---
 
