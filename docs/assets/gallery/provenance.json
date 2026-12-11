@@ -1,39 +1,63 @@
 [
   {
     "file": "filling-640.webp",
-    "source": "新版实机截图-20261210/桌面版/03-调馅上劲.png",
-    "sourceSha256": "3e6bae30ca4dc52bcd70ffb3a510d7856671fbcf34372aaf9bd71e402804bdcb",
-    "method": "Chapter 1 desktop; normal gameplay UI capture",
-    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "source": ".capture-review/filling-gallery/filling-default.png",
+    "sourceSha256": "3e38ea7e7647b2840e2a21f37af3202ed274124d7faac91159c4e6899c7b33da",
+    "method": "调馅试玩-完整替换版.html · current standalone Canvas mini-game; normal gameplay UI screenshot",
+    "transform": "Full viewport screenshot of the playable scene; proportional resize to 640 × 368; no cropping or retouching",
     "size": [
       640,
-      360
+      368
     ],
-    "bytes": 14782
+    "bytes": 18078,
+    "session": {
+      "source": "调馅试玩-完整替换版.html",
+      "sourceSha256": "b225fbac8fe9d4dc173f2a182a42aa5bd2510404aaeaa0df05bcc023dc4cf61d",
+      "gameScript": "docs/filling-minigame.js",
+      "gameScriptSha256": "8e44b6a9652aed8bbd7cbdbdb91d255b1b48345316d8759726623df22dd7376e",
+      "recording": "1440px desktop interactive browser session; held each bottle to target dose, clockwise stirring and excellent completion",
+      "reducedMotion": "prefers-reduced-motion: reduce uses static poster"
+    }
   },
   {
     "file": "filling-960.webp",
-    "source": "新版实机截图-20261210/桌面版/03-调馅上劲.png",
-    "sourceSha256": "3e6bae30ca4dc52bcd70ffb3a510d7856671fbcf34372aaf9bd71e402804bdcb",
-    "method": "Chapter 1 desktop; normal gameplay UI capture",
-    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "source": ".capture-review/filling-gallery/filling-default.png",
+    "sourceSha256": "3e38ea7e7647b2840e2a21f37af3202ed274124d7faac91159c4e6899c7b33da",
+    "method": "调馅试玩-完整替换版.html · current standalone Canvas mini-game; normal gameplay UI screenshot",
+    "transform": "Full viewport screenshot of the playable scene; proportional resize to 960 × 552; no cropping or retouching",
     "size": [
       960,
-      540
+      552
     ],
-    "bytes": 27414
+    "bytes": 31918,
+    "session": {
+      "source": "调馅试玩-完整替换版.html",
+      "sourceSha256": "b225fbac8fe9d4dc173f2a182a42aa5bd2510404aaeaa0df05bcc023dc4cf61d",
+      "gameScript": "docs/filling-minigame.js",
+      "gameScriptSha256": "8e44b6a9652aed8bbd7cbdbdb91d255b1b48345316d8759726623df22dd7376e",
+      "recording": "1440px desktop interactive browser session; held each bottle to target dose, clockwise stirring and excellent completion",
+      "reducedMotion": "prefers-reduced-motion: reduce uses static poster"
+    }
   },
   {
     "file": "filling-full.webp",
-    "source": "新版实机截图-20261210/桌面版/03-调馅上劲.png",
-    "sourceSha256": "3e6bae30ca4dc52bcd70ffb3a510d7856671fbcf34372aaf9bd71e402804bdcb",
-    "method": "Chapter 1 desktop; normal gameplay UI capture",
-    "transform": "Proportional resize and WebP encoding; no cropping or retouching",
+    "source": ".capture-review/filling-gallery/filling-default.png",
+    "sourceSha256": "3e38ea7e7647b2840e2a21f37af3202ed274124d7faac91159c4e6899c7b33da",
+    "method": "调馅试玩-完整替换版.html · current standalone Canvas mini-game; normal gameplay UI screenshot",
+    "transform": "Full viewport screenshot of the playable scene; proportional resize to 1280 × 736; no cropping or retouching",
     "size": [
       1280,
-      720
+      735
     ],
-    "bytes": 64026
+    "bytes": 46710,
+    "session": {
+      "source": "调馅试玩-完整替换版.html",
+      "sourceSha256": "b225fbac8fe9d4dc173f2a182a42aa5bd2510404aaeaa0df05bcc023dc4cf61d",
+      "gameScript": "docs/filling-minigame.js",
+      "gameScriptSha256": "8e44b6a9652aed8bbd7cbdbdb91d255b1b48345316d8759726623df22dd7376e",
+      "recording": "1440px desktop interactive browser session; held each bottle to target dose, clockwise stirring and excellent completion",
+      "reducedMotion": "prefers-reduced-motion: reduce uses static poster"
+    }
   },
   {
     "file": "pleating-640.webp",
@@ -214,5 +238,21 @@
       720
     ],
     "bytes": 191868
+  },
+  {
+    "file": "filling-motion-640.webp",
+    "source": "调馅试玩-完整替换版.html",
+    "sourceSha256": "b225fbac8fe9d4dc173f2a182a42aa5bd2510404aaeaa0df05bcc023dc4cf61d",
+    "method": "Standalone HTML · real interactive browser gameplay recording with audio muted",
+    "transform": "Canvas captureStream VP9; animated WebP at 7 fps, resized proportionally with no cropping",
+    "size": [
+      640,
+      330
+    ],
+    "bytes": 470864,
+    "gameScript": "docs/filling-minigame.js",
+    "gameScriptSha256": "8e44b6a9652aed8bbd7cbdbdb91d255b1b48345316d8759726623df22dd7376e",
+    "loop": "Continuous replay of target-dose soy pour, cooking-wine pour, clockwise three-turn mixing and completed filling; duration 21.44 s.",
+    "accessibility": "Shown for prefers-reduced-motion: no-preference only; responsive screenshot remains the reduced-motion poster."
   }
 ]

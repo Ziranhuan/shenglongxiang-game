@@ -1113,6 +1113,7 @@ body {
   object-fit: contain;
 }
 .gallery-shot-cg .gallery-image img { aspect-ratio: 1; }
+.gallery-shot-motion .gallery-image img { aspect-ratio: 1180 / 678; }
 .gallery-zoom {
   position: absolute;
   right: 10px;
