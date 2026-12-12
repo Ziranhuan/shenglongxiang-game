@@ -74,6 +74,7 @@
   let minigameSession = 0;
   let pendingMinigameAdvance = null;
   let completedMinigameSession = null;
+  const portraitPreloads = new Map();
 
   const els = {
     shell: document.getElementById("game-shell"),
@@ -254,6 +255,29 @@
     } else {
       els.portraitWrap.classList.add("hidden");
     }
+    if (isChapter2()) warmUpcomingPortraits(node);
+  }
+
+  function warmUpcomingPortraits(node) {
+    // Warm a few nearby story steps while their dialogue is being read.
+    // The same cache serves direct entry, save/resume and choice branches.
+    const visited = new Set();
+    function visit(current, depth) {
+      if (!current || depth > 3 || visited.has(current)) return;
+      visited.add(current);
+      const src = current.portrait_src;
+      if (src && !portraitPreloads.has(src)) {
+        const image = new Image();
+        image.decoding = "async";
+        image.src = src;
+        portraitPreloads.set(src, image);
+      }
+      const targets = [current.next, current.success_next, current.fail_next,
+        ...(current.options || []).map((option) => option.next),
+        ...Object.values(current.quality_routes || {}).map((route) => route.next)];
+      for (const target of targets) visit(gameData.nodes[target], depth + 1);
+    }
+    visit(node, 0);
   }
 
   function startTypewriter(text) {
@@ -817,7 +841,7 @@
      ===================================================== */
   async function init() {
     const chapters = await Promise.all(["chapter1", "chapter2"].map(async (chapter) => {
-      const resp = await fetch(`data/${chapter}.json?v=chapters-20261212`);
+      const resp = await fetch(`data/${chapter}.json?v=chapter2-portraits-20261212`);
       if (!resp.ok) throw new Error(`Chapter data could not load (${resp.status})`);
       return resp.json();
     }));

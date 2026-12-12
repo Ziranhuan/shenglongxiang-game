@@ -3,18 +3,6 @@
     "source": "嵊笼乡：剡城寻味第一版/assets/portraits/林小满若有所思.png",
     "conversion": "WebP; original game asset"
   },
-  "焦急剪影.webp": {
-    "source": "嵊笼乡：剡城寻味第一版/assets/portraits/焦急剪影.png",
-    "conversion": "WebP; original game asset"
-  },
-  "兴奋剪影.webp": {
-    "source": "嵊笼乡：剡城寻味第一版/assets/portraits/兴奋剪影.png",
-    "conversion": "WebP; original game asset"
-  },
-  "微笑剪影.webp": {
-    "source": "嵊笼乡：剡城寻味第一版/assets/portraits/微笑剪影.png",
-    "conversion": "WebP; original game asset"
-  },
   "犹豫剪影.webp": {
     "source": "嵊笼乡：剡城寻味第一版/assets/portraits/犹豫剪影.png",
     "conversion": "WebP; original game asset"
@@ -27,10 +15,6 @@
     "source": "嵊笼乡：剡城寻味第一版/assets/backgrounds/shop_window.png",
     "conversion": "WebP; original game asset"
   },
-  "期待剪影.webp": {
-    "source": "嵊笼乡：剡城寻味第一版/assets/portraits/期待剪影.png",
-    "conversion": "WebP; original game asset"
-  },
   "林小满认真.webp": {
     "source": "嵊笼乡：剡城寻味第一版/assets/portraits/林小满认真.png",
     "conversion": "WebP; original game asset"
@@ -39,20 +23,12 @@
     "source": "嵊笼乡：剡城寻味第一版/assets/portraits/lin_xiaoman_urgent.png",
     "conversion": "WebP; original game asset"
   },
-  "认真剪影.webp": {
-    "source": "嵊笼乡：剡城寻味第一版/assets/portraits/认真剪影.png",
-    "conversion": "WebP; original game asset"
-  },
-  "工装剪影.webp": {
-    "source": "嵊笼乡：剡城寻味第一版/assets/portraits/工装剪影.png",
-    "conversion": "WebP; original game asset"
-  },
   "林小满直视.webp": {
     "source": "嵊笼乡：剡城寻味第一版/assets/portraits/林小满直视.png",
     "conversion": "WebP; original game asset"
   },
-  "意外剪影.webp": {
-    "source": "嵊笼乡：剡城寻味第一版/assets/portraits/意外剪影.png",
+  "林小满意外.webp": {
+    "source": "嵊笼乡：剡城寻味第一版/assets/portraits/林小满意外.png",
     "conversion": "WebP; original game asset"
   },
   "ch2_old_street_arch.webp": {
@@ -129,10 +105,6 @@
   },
   "林小满皱眉.webp": {
     "source": "嵊笼乡：剡城寻味第一版/assets/portraits/林小满皱眉.png",
-    "conversion": "WebP; original game asset"
-  },
-  "林小满意外.webp": {
-    "source": "嵊笼乡：剡城寻味第一版/assets/portraits/林小满意外.png",
     "conversion": "WebP; original game asset"
   },
   "修伞老金惊讶停顿.webp": {
@@ -297,6 +269,14 @@
   },
   "学生剪影.webp": {
     "source": "嵊笼乡：剡城寻味第一版/assets/portraits/学生剪影.png",
+    "conversion": "WebP; original game asset"
+  },
+  "期待剪影.webp": {
+    "source": "嵊笼乡：剡城寻味第一版/assets/portraits/期待剪影.png",
+    "conversion": "WebP; original game asset"
+  },
+  "认真剪影.webp": {
+    "source": "嵊笼乡：剡城寻味第一版/assets/portraits/认真剪影.png",
     "conversion": "WebP; original game asset"
   }
 }

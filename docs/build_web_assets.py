@@ -84,6 +84,16 @@ ZHANG_EMOTION_TO_FILE = {
     "凝重": "p_zhang_serious.webp",
 }
 
+# Web presentation: these two roles have no dedicated art yet. Keep their
+# dialogue off-screen, and give Xiaoman's alter ego her own existing face.
+CHAPTER2_OFFSTAGE_SPEAKERS = {"迟迟", "迟迟妈妈"}
+CHAPTER2_ENGINEER_PORTRAITS = {
+    "标准": "林小满认真.png",
+    "承认": "林小满若有所思.png",
+    "坦白": "林小满意外.png",
+    "_default": "林小满认真.png",
+}
+
 
 def resolve_portrait_src(portrait: str, emotion: str) -> str:
     if not portrait:
@@ -246,9 +256,14 @@ def export_chapter2_json() -> None:
             if not source.exists():
                 raise FileNotFoundError(source)
             node["bg_src"] = asset(source, "background")
+        if node.get("speaker") in CHAPTER2_OFFSTAGE_SPEAKERS:
+            node["portrait"] = ""
+            node["portrait_offstage"] = True
+            node.pop("portrait_src", None)
         portrait = node.get("portrait", "")
         if portrait:
-            variants = PORTRAIT_VARIANTS.get(portrait, {})
+            variants = (CHAPTER2_ENGINEER_PORTRAITS if portrait == "工程师小满"
+                        else PORTRAIT_VARIANTS.get(portrait, {}))
             filename = variants.get(node.get("emotion"), variants.get("_default", ""))
             if filename:
                 source = ASSETS_IN / "portraits" / filename

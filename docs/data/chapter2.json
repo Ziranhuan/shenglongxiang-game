@@ -52,36 +52,36 @@
       "bg": "shop_interior",
       "brightness": 0.78,
       "speaker": "迟迟妈妈",
-      "portrait": "顾客",
+      "portrait": "",
       "emotion": "焦急剪影",
       "text": "老板——不好意思！我送她去幼儿园走到一半，发现有东西没带！能不能让我女儿在这儿等十分钟？我马上回来！",
       "next": "z2_006",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/焦急剪影.webp"
+      "portrait_offstage": true
     },
     "z2_006": {
       "type": "line",
       "bg": "shop_interior",
       "brightness": 0.8,
       "speaker": "迟迟",
-      "portrait": "顾客",
+      "portrait": "",
       "emotion": "兴奋剪影",
       "text": "（仰头看林小满，眼睛亮晶晶的）",
       "next": "z2_007",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/兴奋剪影.webp"
+      "portrait_offstage": true
     },
     "z2_007": {
       "type": "line",
       "bg": "shop_interior",
       "brightness": 0.78,
       "speaker": "迟迟妈妈",
-      "portrait": "顾客",
+      "portrait": "",
       "emotion": "微笑剪影",
       "text": "乖乖坐着，妈妈十分钟就回来。",
       "next": "z2_008",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/微笑剪影.webp"
+      "portrait_offstage": true
     },
     "z2_008": {
       "type": "line",
@@ -202,12 +202,12 @@
       "bg": "shop_interior",
       "brightness": 0.78,
       "speaker": "迟迟",
-      "portrait": "顾客",
+      "portrait": "",
       "emotion": "期待剪影",
       "text": "谢谢姐姐，不用啦，我有汤包！不过其实我更爱吃包子。",
       "next": "z2_2A_003",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/期待剪影.webp"
+      "portrait_offstage": true
     },
     "z2_2A_003": {
       "type": "line",
@@ -236,12 +236,12 @@
       "bg": "shop_interior",
       "brightness": 0.84,
       "speaker": "迟迟",
-      "portrait": "顾客",
+      "portrait": "",
       "emotion": "兴奋剪影",
       "text": "姐姐，你的包子为什么都长得一模一样呀？",
       "next": "z2_2A_005",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/兴奋剪影.webp"
+      "portrait_offstage": true
     },
     "z2_2A_005": {
       "type": "line",
@@ -260,12 +260,12 @@
       "bg": "shop_interior",
       "brightness": 0.82,
       "speaker": "迟迟",
-      "portrait": "顾客",
+      "portrait": "",
       "emotion": "期待剪影",
       "text": "可是幼儿园的包子长得都不一样。有的胖有的瘦。我们都抢胖的那个。",
       "next": "z2_2A_choice",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/期待剪影.webp"
+      "portrait_offstage": true
     },
     "z2_2A_choice": {
       "type": "choice",
@@ -303,12 +303,12 @@
       "bg": "shop_interior",
       "brightness": 0.84,
       "speaker": "迟迟",
-      "portrait": "顾客",
+      "portrait": "",
       "emotion": "微笑剪影",
       "text": "因为胖的包子咬下去的时候，肉肉会先碰到嘴唇！瘦的就不会。肉肉跟我打招呼：「嗨！」",
       "next": "z2_2A_008",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/微笑剪影.webp"
+      "portrait_offstage": true
     },
     "z2_2A_008": {
       "type": "line",
@@ -439,12 +439,12 @@
       "bg": "shop_interior",
       "brightness": 0.88,
       "speaker": "迟迟",
-      "portrait": "顾客",
+      "portrait": "",
       "emotion": "兴奋剪影",
       "text": "姐姐！你的包子哭了！",
       "next": "z2_2C_004",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/兴奋剪影.webp"
+      "portrait_offstage": true
     },
     "z2_2C_004": {
       "type": "line",
@@ -463,12 +463,12 @@
       "bg": "shop_interior",
       "brightness": 0.88,
       "speaker": "迟迟",
-      "portrait": "顾客",
+      "portrait": "",
       "emotion": "微笑剪影",
       "text": "可是它最好吃！因为这个洞洞——味道会先跑出来跟我打招呼！它说：「你好呀迟迟！我在这里！」然后才到我嘴巴里！",
       "next": "z2_2C_006",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/微笑剪影.webp"
+      "portrait_offstage": true
     },
     "z2_2C_006": {
       "type": "line",
@@ -502,12 +502,12 @@
       "bg": "shop_interior",
       "brightness": 0.84,
       "speaker": "迟迟",
-      "portrait": "顾客",
+      "portrait": "",
       "emotion": "认真剪影",
       "text": "姐姐，你的包子好吃是好吃……但是下面的纸——那个纸不正！",
       "next": "z2_2D_003",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/认真剪影.webp"
+      "portrait_offstage": true
     },
     "z2_2D_003": {
       "type": "line",
@@ -526,12 +526,12 @@
       "bg": "shop_interior",
       "brightness": 0.88,
       "speaker": "迟迟",
-      "portrait": "顾客",
+      "portrait": "",
       "emotion": "微笑剪影",
       "text": "不用呀！纸歪歪的，包子看起来像在荡秋千！它开心的！",
       "next": "z2_2D_005",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/微笑剪影.webp"
+      "portrait_offstage": true
     },
     "z2_2D_005": {
       "type": "line",
@@ -569,7 +569,7 @@
       "text": "我们来复盘一下。包子——面皮 12 克，馅料 23 克，误差不超过 2 克，22 个褶。这些数据你全都做到了。你在纠结什么？",
       "next": "z2_2E_002",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/工装剪影.webp"
+      "portrait_src": "assets/chapter2/林小满认真.webp"
     },
     "z2_2E_002": {
       "type": "line",
@@ -593,7 +593,7 @@
       "text": "那是儿童的非理性偏好。不能作为生产标准。",
       "next": "z2_2E_004",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/工装剪影.webp"
+      "portrait_src": "assets/chapter2/林小满认真.webp"
     },
     "z2_2E_004": {
       "type": "line",
@@ -642,7 +642,7 @@
         }
       ],
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/工装剪影.webp"
+      "portrait_src": "assets/chapter2/林小满认真.webp"
     },
     "z2_2E_r1_hit": {
       "type": "line",
@@ -666,7 +666,7 @@
       "text": "……口感的优先级，我没有考虑进去。",
       "next": "z2_2E_round2",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/认真剪影.webp"
+      "portrait_src": "assets/chapter2/林小满若有所思.webp"
     },
     "z2_2E_r1_fail": {
       "type": "line",
@@ -678,7 +678,7 @@
       "text": "这件证物压不住这句证词。再想想——她到底是被什么「吸引」的？",
       "next": "z2_2E_round1",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/工装剪影.webp"
+      "portrait_src": "assets/chapter2/林小满认真.webp"
     },
     "z2_2E_round2": {
       "type": "confrontation",
@@ -715,7 +715,7 @@
         }
       ],
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/工装剪影.webp"
+      "portrait_src": "assets/chapter2/林小满认真.webp"
     },
     "z2_2E_r2_hit": {
       "type": "line",
@@ -739,7 +739,7 @@
       "text": "……你把「快乐」纳入了生产指标？这不科学。",
       "next": "z2_2E_r2_003",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/认真剪影.webp"
+      "portrait_src": "assets/chapter2/林小满若有所思.webp"
     },
     "z2_2E_r2_003": {
       "type": "line",
@@ -763,7 +763,7 @@
       "text": "（愣住了）",
       "next": "z2_2E_round3",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/意外剪影.webp"
+      "portrait_src": "assets/chapter2/林小满意外.webp"
     },
     "z2_2E_r2_fail": {
       "type": "line",
@@ -775,7 +775,7 @@
       "text": "再想想——如果这个「缺陷」被堵上，迟迟失去的是什么？",
       "next": "z2_2E_round2",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/工装剪影.webp"
+      "portrait_src": "assets/chapter2/林小满认真.webp"
     },
     "z2_2E_round3": {
       "type": "confrontation",
@@ -817,7 +817,7 @@
         }
       ],
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/工装剪影.webp"
+      "portrait_src": "assets/chapter2/林小满认真.webp"
     },
     "z2_2E_r3_hit": {
       "type": "line",
@@ -841,7 +841,7 @@
       "text": "（摘下眼镜，擦了擦）……你赢了。可是我还是想告诉你一句——外公的包子，也不是每笼都完美。他也有露馅的时候。只是吃的人，从来没说过不好。",
       "next": "z2_2E_r3_003",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/意外剪影.webp"
+      "portrait_src": "assets/chapter2/林小满意外.webp"
     },
     "z2_2E_r3_003": {
       "type": "line",
@@ -880,7 +880,7 @@
       "text": "再想想——外公真正的「标准」，藏在哪种东西里？是称上的数字，还是手里的分寸？",
       "next": "z2_2E_round3",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/工装剪影.webp"
+      "portrait_src": "assets/chapter2/林小满认真.webp"
     },
     "z2_2F_001": {
       "type": "line",
@@ -898,24 +898,24 @@
       "bg": "shop_interior",
       "brightness": 0.82,
       "speaker": "迟迟妈妈",
-      "portrait": "顾客",
+      "portrait": "",
       "emotion": "焦急剪影",
       "text": "不好意思不好意思！煤气关了！乖宝，我们走！",
       "next": "z2_2F_003",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/焦急剪影.webp"
+      "portrait_offstage": true
     },
     "z2_2F_003": {
       "type": "line",
       "bg": "shop_interior",
       "brightness": 0.86,
       "speaker": "迟迟",
-      "portrait": "顾客",
+      "portrait": "",
       "emotion": "兴奋剪影",
       "text": "姐姐！明天我还来！你要做那个——那个会打招呼的包子给我！不哭的也行！但是会打招呼的更香！",
       "next": "z2_2F_choice",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/兴奋剪影.webp"
+      "portrait_offstage": true
     },
     "z2_2F_choice": {
       "type": "choice",
@@ -953,12 +953,12 @@
       "bg": "shop_interior",
       "brightness": 0.88,
       "speaker": "迟迟",
-      "portrait": "顾客",
+      "portrait": "",
       "emotion": "微笑剪影",
       "text": "没关系！反正——不管是会打招呼的还是不会打招呼的，我都喜欢吃！因为你是做包子的人呀！",
       "next": "z2_2F_005",
       "bg_src": "assets/bg_shop_interior.webp",
-      "portrait_src": "assets/chapter2/微笑剪影.webp"
+      "portrait_offstage": true
     },
     "z2_2F_005": {
       "type": "line",
