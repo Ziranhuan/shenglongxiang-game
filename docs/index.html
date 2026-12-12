@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>《嵊笼乡：剡城寻味》— 剧情冒险与老面手作体验</title>
-  <meta name="description" content="浙江嵊州小吃非遗文化剧情冒险游戏《嵊笼乡：剡城寻味》第一章在线试玩、实机影像与伴游桌宠「笼宝」。" />
+  <meta name="description" content="《嵊笼乡：剡城寻味》第一、二章在线试玩：五步手作、迟迟的食材连连看、心灵对质与蒸笼盖拓印，还有伴游桌宠「笼宝」。" />
   <meta property="og:title" content="嵊笼乡：剡城寻味" />
   <meta property="og:image" content="https://ziranhuan.github.io/shenglongxiang-game/assets/brand/project-card-1600x900.png" />
   <meta property="og:image:width" content="1600" />
@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=pleating-original-layout-20261211" />
+  <link rel="stylesheet" href="styles.css?v=chapter2-20261212" />
 </head>
 <body>
   <!-- Floating Minimal Top Navigation -->
@@ -54,6 +54,7 @@
           <div class="title-actions">
             <a href="#play" id="hero-start-btn" class="action-seal">推门进铺</a>
             <a href="#play" id="hero-express-btn" class="action-ink">先做一笼 · 五步手作</a>
+            <a href="#play" id="hero-chapter2-btn" class="action-ink">第二章 · 会打招呼的包子</a>
           </div>
         </div>
       </div>
@@ -78,7 +79,7 @@
             <button type="button" class="ctrl-link" id="btn-bgm" title="背景音乐开关">音乐: 关</button>
             <button type="button" class="ctrl-link" id="btn-sfx" title="手作音效开关">音效: 开</button>
             <button type="button" class="ctrl-link" id="btn-back" title="回退上一步" disabled>回退</button>
-            <button type="button" class="ctrl-link" id="btn-restart" title="回到封面">重开</button>
+            <button type="button" class="ctrl-link" id="btn-restart" title="保留进度，返回章节选择">章节选择</button>
             <button type="button" class="ctrl-link" id="btn-fullscreen" title="全屏体验">全屏</button>
           </div>
         </div>
@@ -99,9 +100,10 @@
             <div class="stage-overlay start-overlay" id="start-overlay">
               <div class="overlay-card start-card">
                 <h2>林记老宅 · 晨起开笼</h2>
-                <p>林小满回到嵊州老宅，翻开外公留下的手账，却发现「老面配方」那一页空白一片。生起炉灶，试着做出第一笼属于自己的小笼包吧。</p>
+                <p>从第一笼包子学起，或直接迎接第二天的小客人迟迟。前两章故事，现已可以在这里完整体验。</p>
                 <div class="overlay-actions">
                   <button type="button" class="btn btn-primary" id="btn-play-start">从头体验第一章</button>
+                  <button type="button" class="btn btn-warm" id="btn-chapter2">第二章 · 会打招呼的包子</button>
                   <button type="button" class="btn btn-warm hidden" id="btn-play-resume">继续上次进度</button>
                   <button type="button" class="btn btn-ghost" id="btn-express-cook">直奔五步做包子</button>
                 </div>
@@ -201,7 +203,7 @@
         <div class="reel-meta">
           <h2 class="reel-title">完整版实机影像</h2>
           <p class="reel-desc">
-            除网页端第一章外，桌面完整版已收录六章完整剧情、竹编与越剧非遗关卡、双「对质」推理系统以及桌宠「笼宝」实时语音联动。
+            网页端现已开放前两章：五步手作、食材连连看、心灵对质与蒸笼盖拓印。桌面完整版收录六章完整剧情、竹编与越剧非遗关卡、双「对质」推理系统以及桌宠「笼宝」实时语音联动。
           </p>
           <a href="https://github.com/Ziranhuan/shenglongxiang-game" target="_blank" rel="noopener" class="reel-link">前往 GitHub 下载 PC 版 →</a>
         </div>
@@ -353,6 +355,7 @@
   <script src="knead-minigame.js?v=knead-html-20261211"></script>
   <script src="wrapper-minigame.js?v=wrapper-natural-20261211"></script>
   <script src="minigames.js?v=chapter1-html-20261211"></script>
-  <script src="app.js?v=chapter1-copy-20261210"></script>
+  <script src="chapter2-minigames.js?v=chapter2-20261212"></script>
+  <script src="app.js?v=chapter2-20261212"></script>
 </body>
 </html>

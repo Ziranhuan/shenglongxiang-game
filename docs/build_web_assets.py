@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import copy
 import subprocess
 import sys
 from pathlib import Path
@@ -203,7 +204,82 @@ def export_chapter1_json() -> None:
     out_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def export_chapter2_json() -> None:
+    """Export the playable desktop chapter without regenerating Chapter 1's web edits."""
+    sys.path.insert(0, str(GAME_DIR))
+    from chapter2_content import STORY
+    from engine import PORTRAIT_VARIANTS
+    from engine import IngredientMatchMiniGame
+
+    assets_dir = ASSETS_OUT / "chapter2"
+    assets_dir.mkdir(parents=True, exist_ok=True)
+    provenance = {}
+
+    def asset(source: Path, kind: str) -> str:
+        target = assets_dir / (source.stem + ".webp")
+        if target.name not in provenance:
+            if kind == "background":
+                convert_bg(source, target)
+            else:
+                convert_rgba(source, target, max_h=540)
+            provenance[target.name] = {"source": source.relative_to(REPO_ROOT).as_posix(), "conversion": "WebP; original game asset"}
+            target.with_suffix(".webp.json").write_text(json.dumps({
+                "prompt": "Original game asset from " + provenance[target.name]["source"] + "; converted to WebP for Chapter 2 web demo."
+            }, ensure_ascii=False, indent=2), encoding="utf-8")
+        return "assets/chapter2/" + target.name
+
+    nodes = copy.deepcopy(STORY)
+    nodes["chapter2_teaser"] = {
+        "type": "card", "chapter": "第二章", "title": "会打招呼的包子",
+        "subtitle": "标准之外还有温度", "bg": "ch2_title_card", "next": "z2_001",
+    }
+    nodes["chapter3_teaser"] = {
+        "type": "ending", "chapter": 2, "bg": "ch2_title_card",
+        "quote": "「对」是数据对了。「好」是吃的人笑了。",
+    }
+    for node in nodes.values():
+        bg = node.get("bg", "shop_interior")
+        if bg in BG_SPECS:
+            node["bg_src"] = "assets/" + BG_SPECS[bg][1]
+        else:
+            source = ASSETS_IN / "backgrounds" / (bg + ".png")
+            if not source.exists():
+                raise FileNotFoundError(source)
+            node["bg_src"] = asset(source, "background")
+        portrait = node.get("portrait", "")
+        if portrait:
+            variants = PORTRAIT_VARIANTS.get(portrait, {})
+            filename = variants.get(node.get("emotion"), variants.get("_default", ""))
+            if filename:
+                source = ASSETS_IN / "portraits" / filename
+                if not source.exists():
+                    raise FileNotFoundError(source)
+                node["portrait_src"] = asset(source, "portrait")
+        if node["type"] == "card":
+            node["type"] = "title_card"
+            node["chapter"] = node.get("kicker", node.get("chapter", "第二章"))
+    payload = {
+        "start": "chapter2_teaser", "nodes": nodes,
+        "ingredients": IngredientMatchMiniGame.INGREDIENTS,
+        "ingredient_rounds": IngredientMatchMiniGame.STAGE_PAIRS,
+        "hints": {
+            "z2_2B_game": "每次翻开两张卡，记住食材的位置。相同的食材配成一对，七种食材都会入册。",
+            "z2_2E_round1": "迟迟说的不是包子的大小。想想她的嘴唇先碰到了什么。",
+            "z2_2E_round2": "那个小洞，让什么先跑出来跟迟迟打招呼？",
+            "z2_2E_round3": "外公的分寸，可以从七味食材拼成的记忆或墙上的菜单里找到。",
+            "z2_hide_game": "先压纸，再轻轻涂铅，最后揭纸。按次序完成，就能读到外公的字。",
+        },
+    }
+    DATA_OUT.mkdir(parents=True, exist_ok=True)
+    (DATA_OUT / "chapter2.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    (assets_dir / "provenance.json").write_text(json.dumps(provenance, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Exported Chapter 2: {len(nodes)} nodes, {len(provenance)} original game assets.")
+
+
 def main() -> None:
+    if "--chapter2" in sys.argv:
+        export_chapter2_json()
+        return
     ASSETS_OUT.mkdir(parents=True, exist_ok=True)
     DATA_OUT.mkdir(parents=True, exist_ok=True)
 
@@ -227,6 +303,7 @@ def main() -> None:
 
     transcode_media()
     export_chapter1_json()
+    export_chapter2_json()
 
     total_bytes = sum(p.stat().st_size for p in ASSETS_OUT.rglob("*") if p.is_file())
     print(f"Built docs/assets ({total_bytes / (1024 * 1024):.2f} MB) and docs/data/chapter1.json successfully.")

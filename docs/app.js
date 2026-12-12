@@ -22,6 +22,10 @@
     },
     chapter1_grade: "unset",
     express_mode: false,
+    evidence: [],
+    recipes: [],
+    confrontation_misses: {},
+    chapter2_progress: {},
   };
 
   const SKIP_PRE_MINIGAME_NODES = new Set([
@@ -90,6 +94,7 @@
     portraitWrap: document.getElementById("portrait-wrap"),
     startOverlay: document.getElementById("start-overlay"),
     btnPlayStart: document.getElementById("btn-play-start"),
+    btnChapter2: document.getElementById("btn-chapter2"),
     btnPlayResume: document.getElementById("btn-play-resume"),
     btnExpressCook: document.getElementById("btn-express-cook"),
     titlecardOverlay: document.getElementById("titlecard-overlay"),
@@ -135,6 +140,10 @@
       ),
       flags: Array.isArray(saved.flags) ? saved.flags.filter((flag) => !/^文化通/.test(flag)) : [],
       applied_nodes: Array.isArray(saved.applied_nodes) ? saved.applied_nodes : [],
+      evidence: Array.isArray(saved.evidence) ? saved.evidence : [],
+      recipes: Array.isArray(saved.recipes) ? saved.recipes : [],
+      confrontation_misses: saved.confrontation_misses || {},
+      chapter2_progress: saved.chapter2_progress || {},
       minigame_results:
         saved.minigame_results && typeof saved.minigame_results === "object"
           ? saved.minigame_results
@@ -185,6 +194,8 @@
   }
 
   function updateHud() {
+    document.getElementById("hud-chapter").textContent = isChapter2()
+      ? "第二章 · 会打招呼的包子" : "第一章 · 第一笼包子";
     els.statCraft.textContent = state.craft;
     els.statTaste.textContent = state.city_taste;
     els.statRep.textContent = state.reputation;
@@ -200,6 +211,11 @@
     for (const [k, v] of Object.entries(effects)) {
       if (k === "flag_add") {
         if (!state.flags.includes(v)) state.flags.push(v);
+      } else if (["evidence_add", "evidence_add_list", "recipe_add"].includes(k)) {
+        const list = k === "recipe_add" ? state.recipes : state.evidence;
+        for (const item of Array.isArray(v) ? v : [v]) {
+          if (!list.includes(item)) list.push(item);
+        }
       } else if (typeof v === "number" && typeof state[k] === "number") {
         state[k] += v;
       } else {
@@ -305,6 +321,12 @@
 
     hideAllOverlays();
     setVisuals(node);
+    els.minigameOverlay.scrollTop = 0;
+    els.endingOverlay.scrollTop = 0;
+    if (node.effects && node.type !== "ending") {
+      applyEffects(node.effects, state.node);
+      saveProgress();
+    }
 
     if (node.type === "line") {
       if (node.effects) applyEffects(node.effects, state.node);
@@ -320,10 +342,11 @@
       return;
     }
 
-    if (node.type === "title_card") {
+    if (node.type === "title_card" || node.type === "card") {
       els.tcChap.textContent = node.chapter || "第一章";
       els.tcTitle.textContent = node.title || "第一笼包子";
       els.tcSub.textContent = node.subtitle || "嵊笼乡 · 剡城寻味";
+      els.btnTcNext.textContent = isChapter2() ? "继续故事" : "推开厨房门";
       els.titlecardOverlay.classList.remove("hidden");
       return;
     }
@@ -351,7 +374,13 @@
 
     if (node.type === "minigame") {
       els.minigameOverlay.classList.remove("hidden");
-      renderCookingMinigame(node);
+      if (isChapter2()) renderChapter2Minigame(node);
+      else renderCookingMinigame(node);
+      return;
+    }
+
+    if (node.type === "confrontation") {
+      renderConfrontation(node);
       return;
     }
 
@@ -400,6 +429,85 @@
     state.express_mode = true;
     historyStack = [];
     gotoNode("s1_game__action", false);
+  }
+
+  function isChapter2() {
+    return /^(z2_|chapter2|chapter3_teaser)/.test(state.node);
+  }
+
+  function startChapter2(carryProgress = false) {
+    stopAnimLoop();
+    if (!carryProgress) state = clone(DEFAULT_STATE);
+    state.express_mode = false;
+    historyStack = [];
+    gotoNode("chapter2_teaser", false);
+  }
+
+  function renderChapter2Minigame(node) {
+    stopActiveMinigame();
+    const session = minigameSession;
+    const nodeId = state.node;
+    activeMinigameDestroy = window.SLXChapter2Games.mount(els.minigameBox, node, {
+      data: gameData,
+      progress: state.chapter2_progress[nodeId],
+      onChange(progress) {
+        if (session !== minigameSession || state.node !== nodeId) return;
+        state.chapter2_progress[nodeId] = clone(progress);
+        saveProgress();
+      },
+      onComplete(quality) {
+        if (session !== minigameSession || state.node !== nodeId) return;
+        const route = node.quality_routes[quality] || node.quality_routes["合格"];
+        state.minigame_results[node.order_key] = quality;
+        applyEffects(route.effects, `${nodeId}:completed`);
+        gotoNode(route.next, true);
+      },
+    });
+  }
+
+  function renderConfrontation(node) {
+    els.minigameOverlay.classList.remove("hidden");
+    const nodeId = state.node;
+    const misses = state.confrontation_misses[nodeId] || 0;
+    // Match the desktop chapter: all evidence offered in this round enters the notebook.
+    for (const item of node.evidence || []) {
+      if (!state.evidence.includes(item.id)) state.evidence.push(item.id);
+    }
+    saveProgress();
+    els.minigameBox.innerHTML = `
+      <section class="chapter2-game confrontation">
+        <h3>${escapeHtml(node.title)}</h3>
+        <p class="confrontation-speaker">${escapeHtml(node.speaker)}</p>
+        <blockquote>${escapeHtml(node.statement)}</blockquote>
+        <p>${escapeHtml(node.prompt)}</p>
+        <p class="chapter2-feedback" role="status">${misses ? "这件证物压不住这句证词，再看看迟迟真正说了什么。" : "翻开证据册，选择一条证词回应。"}</p>
+        <p class="confrontation-patience">情绪余量 ${3 - misses} / 3 · 说错后可以重新举证</p>
+        <div class="evidence-list">${(node.evidence || []).map((item, i) => `
+          <button type="button" class="choice-btn evidence-item" data-evidence="${i}">
+            <strong>${escapeHtml(item.label)}</strong><span>${escapeHtml(item.detail)}</span>
+          </button>`).join("")}</div>
+      </section>`;
+    els.minigameBox.querySelectorAll("[data-evidence]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (state.node !== nodeId) return;
+        pushSnapshot();
+        const evidence = node.evidence[Number(button.dataset.evidence)].id;
+        if ([node.correct_evidence, ...(node.acceptable_evidence || [])].includes(evidence)) {
+          applyEffects(node.success_effects, `${nodeId}:success`);
+          state.confrontation_misses[nodeId] = 0;
+          gotoNode(node.success_next, false);
+        } else {
+          state.confrontation_misses[nodeId] = misses + 1;
+          if (misses + 1 >= 3) {
+            state.confrontation_misses[nodeId] = 0;
+            gotoNode(node.fail_next, false);
+          } else {
+            saveProgress();
+            renderConfrontation(node);
+          }
+        }
+      });
+    });
   }
 
   /* =====================================================
@@ -512,6 +620,25 @@
   }
 
   function renderEnding(node) {
+    if (isChapter2()) {
+      els.endingBox.innerHTML = `
+        <h3>第二章完成 · 会打招呼的包子</h3>
+        <p class="chapter2-ending-quote">${escapeHtml(node.quote)}</p>
+        <p>七味食材、迟迟的三句童言，还有蒸笼盖上的刻痕，都已收进手账。</p>
+        <details class="kitchen-observations"><summary>翻看这一章的证据与配方</summary>
+          ${state.evidence.map((item) => `<p>${escapeHtml(item)}</p>`).join("")}
+          ${state.recipes.map((item) => `<p>配方 · ${escapeHtml(item)}</p>`).join("")}
+        </details>
+        <p class="basket-review-note">网页试玩已开放前两章。第三章起的故事可在桌面完整版中继续。</p>
+        <div class="overlay-actions">
+          <button type="button" class="btn btn-primary" id="btn-replay-ch2">再见一次迟迟</button>
+          <button type="button" class="btn btn-ghost" id="btn-chapter-cover">返回章节选择</button>
+          <a href="https://github.com/Ziranhuan/shenglongxiang-game" target="_blank" rel="noopener" class="btn btn-ghost">获取桌面完整版</a>
+        </div>`;
+      document.getElementById("btn-replay-ch2").addEventListener("click", () => startChapter2());
+      document.getElementById("btn-chapter-cover").addEventListener("click", returnToCover);
+      return;
+    }
     const gradeLabel =
       { high: "第一笼包子", mid: "第一笼包子", low: "第一笼包子" }[
         state.chapter1_grade
@@ -547,12 +674,14 @@
       </p>
       <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">${flagsHtml}</div>
       ${cultureReviewMarkup()}
-      <p class="basket-review-note">网页试玩到这里结束。完整版还有五章故事，可在下方获取源码后继续体验。</p>
+      <p class="basket-review-note">第二天清晨，迟迟推开了包子铺的门。继续看看，什么样的包子会打招呼。</p>
       <div class="overlay-actions">
+        <button type="button" class="btn btn-primary" id="btn-next-chapter">继续第二章 · 会打招呼的包子</button>
         <button type="button" class="btn btn-primary" id="btn-replay-end">重新体验第一章</button>
         <a href="https://github.com/Ziranhuan/shenglongxiang-game" target="_blank" rel="noopener" class="btn btn-ghost">GitHub 完整 6 章源码</a>
       </div>
     `;
+    document.getElementById("btn-next-chapter").addEventListener("click", () => startChapter2(true));
 
     if (hasCooked && window.SLXMiniGames) {
       window.SLXMiniGames.renderBasketCanvas(
@@ -687,9 +816,17 @@
      INIT & EVENTS
      ===================================================== */
   async function init() {
-    const resp = await fetch("data/chapter1.json?v=copy-20261210");
-    if (!resp.ok) throw new Error(`Chapter data could not load (${resp.status})`);
-    gameData = await resp.json();
+    const chapters = await Promise.all(["chapter1", "chapter2"].map(async (chapter) => {
+      const resp = await fetch(`data/${chapter}.json?v=chapters-20261212`);
+      if (!resp.ok) throw new Error(`Chapter data could not load (${resp.status})`);
+      return resp.json();
+    }));
+    gameData = Object.assign({}, chapters[0], {
+      nodes: Object.assign({}, chapters[0].nodes, chapters[1].nodes),
+      hints: Object.assign({}, chapters[0].hints, chapters[1].hints),
+      ingredients: chapters[1].ingredients,
+      ingredient_rounds: chapters[1].ingredient_rounds,
+    });
     // Chapter one presents materials and memories, not a culture-score examination.
     document.getElementById("hud-stats")?.classList.add("hidden");
 
@@ -711,10 +848,13 @@
         state = mergeState(s.state);
         historyStack = (Array.isArray(s.historyStack) ? s.historyStack : []).map(mergeState);
         renderCurrentNode();
+        saveProgress();
       }
     });
 
     els.btnExpressCook.addEventListener("click", startExpressCooking);
+    els.btnChapter2.addEventListener("click", () => startChapter2());
+    document.getElementById("hero-chapter2-btn")?.addEventListener("click", () => startChapter2());
 
     els.heroStartBtn?.addEventListener("click", () => {
       if (!els.startOverlay.classList.contains("hidden")) {
@@ -781,7 +921,7 @@
       renderCurrentNode();
     });
 
-    els.btnRestart.addEventListener("click", restartChapter);
+    els.btnRestart.addEventListener("click", returnToCover);
 
     els.btnBgm.addEventListener("click", () => {
       if (bgmPlaying) {
@@ -853,7 +993,7 @@
   init().catch((err) => {
     console.error("Failed to initialize web demo:", err);
     const message = document.createElement("p");
-    message.textContent = "第一章数据未能读取。请在项目根目录运行 python -m http.server 8000，再打开 http://localhost:8000/docs/；也可以刷新重试。";
+    message.textContent = "章节暂时未能载入，请刷新页面重试。";
     els.startOverlay.querySelector(".start-card")?.appendChild(message);
   });
 })();

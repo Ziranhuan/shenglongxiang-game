@@ -69,6 +69,37 @@ body {
   display: none !important;
 }
 
+/* Chapter 2 inherits the theater's ink, paper and gold. */
+.chapter2-game h3 { font-family: var(--serif); font-size: clamp(20px, 3vw, 26px); color: var(--gold); margin-bottom: 12px; }
+.chapter2-game h4 { font-family: var(--serif); font-size: 22px; text-align: center; margin: 20px 0; }
+.chapter2-instruction, .chapter2-result { color: var(--parchment-soft); margin-bottom: 18px; font-size: 14px; }
+.chapter2-feedback { color: var(--gold); min-height: 3.3em; margin: 14px 0 8px; font-size: 14px; }
+.chapter2-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.ingredient-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ingredient-card { min-height: 90px; border: 1px solid var(--gold-dim); border-radius: 5px; background: var(--ink-raised); color: var(--gold); font-family: var(--serif); font-size: 24px; cursor: pointer; }
+.ingredient-card:hover:not(:disabled) { background: #283024; }
+.ingredient-card.is-open { background: var(--ledger-bg); color: var(--ledger-ink); }
+.ingredient-card.is-matched { background: #b7c3a1; color: #182016; opacity: 1; }
+.ingredient-notebook { margin: 20px 0; }
+.ingredient-notebook > div { display: grid; grid-template-columns: 4em 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--gold-line); font-size: 14px; }
+.ingredient-notebook dt { color: var(--gold); }
+.ingredient-notebook dd { color: var(--parchment-soft); }
+.confrontation blockquote { font-family: var(--serif); font-size: clamp(19px, 2.5vw, 25px); line-height: 1.7; margin: 8px 0 20px; }
+.confrontation-speaker, .confrontation-patience { color: var(--parchment-muted); font-size: 13px; }
+.confrontation > p { margin-bottom: 10px; }
+.evidence-list { display: grid; gap: 10px; margin-top: 18px; }
+.evidence-item { width: 100%; }
+.evidence-item strong, .evidence-item span { display: block; }
+.evidence-item strong { font-size: 14px; color: var(--gold); margin-bottom: 5px; }
+.evidence-item span { font-size: 13px; color: var(--parchment-soft); line-height: 1.7; }
+.rubbing-canvas { display: block; width: 100%; height: auto; touch-action: none; border-radius: 4px; cursor: crosshair; }
+.chapter2-ending-quote { font-family: var(--serif); font-size: 24px; color: var(--gold); margin: 24px 0; }
+@media (max-width: 600px) {
+  .ingredient-grid { gap: 8px; }
+  .ingredient-card { min-height: 76px; font-size: 20px; }
+  .chapter2-game h3 { line-height: 1.5; }
+}
+
 /* =========================================================
    FLOATING MINIMAL TOP NAV (OVERLAYS TITLE SCREEN)
    ========================================================= */
@@ -619,6 +650,7 @@ body {
   background: rgba(7, 8, 6, 0.84);
   display: grid;
   place-items: center;
+  align-items: safe center;
   padding: 20px;
   overflow-y: auto;
 }
