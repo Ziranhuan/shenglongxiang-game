@@ -7,6 +7,23 @@
 
 ---
 
+## 参赛资料（2026-12-12 更新）
+
+团队为「包子大王」：**彭俊哲、魏焕诚、苑鼎祥、文德武**。商业计划书已加入封面，更新四人团队和当前项目进度，覆盖六章桌面源码、已上线的第一章网页试玩、五步手作、动态成品、伴游桌宠与后续用户验证安排。
+
+![项目卡片封面](docs/assets/brand/project-card-1600x900.png)
+
+| 资料 | 下载 | 规格 |
+| --- | --- | --- |
+| 商业计划书 | [PDF](docs/downloads/business-plan-20261212.pdf) | 29 页，8.17 MiB，含用户提供的封面 |
+| 项目卡片封面 | [PNG](docs/assets/brand/project-card-1600x900.png) | 1600 × 900，1.20 MiB |
+| Logo 横版 | [透明 PNG](docs/assets/brand/logo-1600x900.png) · [SVG](docs/assets/brand/logo.svg) | 1600 × 900 |
+| Logo 方形版 | [透明 PNG](docs/assets/brand/logo-1024x1024.png) | 1024 × 1024 |
+| 展示海报上传版 | [PNG](docs/assets/brand/poster-upload.png) | 1900 × 2687，4.74 MiB，保留完整竖版内容 |
+| 商业计划书封面原图 | [PNG](docs/assets/brand/business-plan-cover.png) | 1090 × 1550 |
+
+卡片封面与横版 Logo 的主体和文字均位于中央 4:3 范围，即 1600 × 900 画布的 **x=200–1400** 区域。PNG 均小于 5 MiB，商业计划书小于 10 MiB。项目进度更新至 2026-12-12，封面保留原图中的 2026.11 日期。
+
 ## 在线体验（第一章网页试玩 + 实机演示）
 
 - **GitHub Pages 在线试玩地址**：  
@@ -76,7 +93,7 @@ python -m http.server 8000
 ├── 嵊笼乡：剡城寻味第一版/   # 完整 6 章 PC 端游戏源码与资产
 ├── docs/                     # GitHub Pages 静态官网 + 第一章 Web 试玩版
 ├── 海报设计/                 # A3 展示海报源码、印刷版 PDF、300 DPI PNG 与二维码工具
-├── 《嵊笼乡：剡城寻味》商业计划书（无封面版.pdf
+├── docs/downloads/            # 更新后的商业计划书（含封面）
 └── README.md
 ```
 
