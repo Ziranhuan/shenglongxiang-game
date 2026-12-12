@@ -15,7 +15,7 @@
 
 | 资料 | 下载 | 规格 |
 | --- | --- | --- |
-| 商业计划书 | [PDF](docs/downloads/business-plan-20261212.pdf) | 29 页，8.17 MiB，含用户提供的封面 |
+| 商业计划书 | [PDF](docs/downloads/嵊笼乡：剡城寻味商业计划书.pdf) | 29 页，8.17 MiB，含用户提供的封面 |
 | 项目卡片封面 | [PNG](docs/assets/brand/project-card-1600x900.png) | 1600 × 900，1.20 MiB |
 | Logo 横版 | [透明 PNG](docs/assets/brand/logo-1600x900.png) · [SVG](docs/assets/brand/logo.svg) | 1600 × 900 |
 | Logo 方形版 | [透明 PNG](docs/assets/brand/logo-1024x1024.png) | 1024 × 1024 |
