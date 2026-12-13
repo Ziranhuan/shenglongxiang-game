@@ -1630,8 +1630,11 @@ from chapter1_cooking import build_cooking_class
 
 CookingStepMiniGame = build_cooking_class(MiniGame, WIDTH, HEIGHT, UI)
 
-from html_cooking import build_html_cooking_class
+from html_cooking import build_html_cooking_class, build_html_chapter2_class
 HtmlCookingStepMiniGame = build_html_cooking_class(CookingStepMiniGame)
+from chapter2_native import build_native_games
+Chapter2NativeGame = build_native_games(MiniGame, IngredientMatchMiniGame.INGREDIENTS, IngredientMatchMiniGame.STAGE_PAIRS)
+HtmlChapter2Game = build_html_chapter2_class(Chapter2NativeGame)
 
 
 MINIGAME_TYPES = {
@@ -1641,7 +1644,8 @@ MINIGAME_TYPES = {
   'rush_pack': RushPackMiniGame,
   'photo_layout': PhotoLayoutMiniGame,
   'taste_balance': TasteBalanceMiniGame,
-  'ingredient_match': IngredientMatchMiniGame,
+  'ingredient_match': HtmlChapter2Game,
+  'steamer_rubbing': HtmlChapter2Game,
   'taste_id': TasteIDMiniGame}
 
 class GameApp:
@@ -2980,6 +2984,14 @@ class GameApp:
         self.render_confrontation(self.current_node)
 
     def render_confrontation(self, node: "Dict[str, Any]") -> "None":
+        if self.current_node_id in ('z2_2E_round1', 'z2_2E_round2', 'z2_2E_round3'):
+            owned = self.state.setdefault('evidence', [])
+            for item in node.get('evidence', []):
+                if item['id'] not in owned:
+                    owned.append(item['id'])
+            self.mini_game = HtmlChapter2Game(self, node)
+            self.mini_game.start()
+            return
         self.render_scene_base(node)
         self.draw_hud()
         self.draw_portrait(node.get("portrait", ""), node.get("emotion", ""))
@@ -3006,7 +3018,8 @@ class GameApp:
                 eid = item.get("id", item) if isinstance(item, dict) else item
                 if eid and eid not in self.state.get("evidence", []):
                     self.state.setdefault("evidence", []).append(eid)
-        owned_ids = list(self.state.get("evidence", []))
+        owned_ids = ([item['id'] for item in node_evidence] if node_evidence
+                     else list(self.state.get("evidence", [])))
         if node.get("correct_evidence") not in set(owned_ids):
             notice = "现有证据还不能击破这句证词。先返回调查其他地点。"
         if notice:
@@ -3042,11 +3055,7 @@ class GameApp:
             self.canvas.create_rectangle(card_x, y, card_x + 6, y + card_h,
                 fill=(UI["bamboo_bright"]), outline="", tags=(tag,))
             label = evidence.get("label", evidence_id)
-            if len(label) > 12:
-                label = label[:12] + "…"
             detail = evidence.get("detail", "")
-            if len(detail) > 18:
-                detail = detail[:18] + "…"
             self.canvas.create_text(card_x + 22, y + 12, anchor="nw",
                 text=label,
                 fill=(UI["paper"]), font=(self.font(13, "bold")),

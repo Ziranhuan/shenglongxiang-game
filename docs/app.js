@@ -26,6 +26,7 @@
     recipes: [],
     confrontation_misses: {},
     chapter2_progress: {},
+    choices: {},
   };
 
   const SKIP_PRE_MINIGAME_NODES = new Set([
@@ -145,6 +146,7 @@
       recipes: Array.isArray(saved.recipes) ? saved.recipes : [],
       confrontation_misses: saved.confrontation_misses || {},
       chapter2_progress: saved.chapter2_progress || {},
+      choices: saved.choices || {},
       minigame_results:
         saved.minigame_results && typeof saved.minigame_results === "object"
           ? saved.minigame_results
@@ -490,47 +492,32 @@
   }
 
   function renderConfrontation(node) {
+    stopActiveMinigame();
+    const session = minigameSession;
     els.minigameOverlay.classList.remove("hidden");
     const nodeId = state.node;
-    const misses = state.confrontation_misses[nodeId] || 0;
-    // Match the desktop chapter: all evidence offered in this round enters the notebook.
     for (const item of node.evidence || []) {
       if (!state.evidence.includes(item.id)) state.evidence.push(item.id);
     }
     saveProgress();
-    els.minigameBox.innerHTML = `
-      <section class="chapter2-game confrontation">
-        <h3>${escapeHtml(node.title)}</h3>
-        <p class="confrontation-speaker">${escapeHtml(node.speaker)}</p>
-        <blockquote>${escapeHtml(node.statement)}</blockquote>
-        <p>${escapeHtml(node.prompt)}</p>
-        <p class="chapter2-feedback" role="status">${misses ? "这件证物压不住这句证词，再看看迟迟真正说了什么。" : "翻开证据册，选择一条证词回应。"}</p>
-        <p class="confrontation-patience">情绪余量 ${3 - misses} / 3 · 说错后可以重新举证</p>
-        <div class="evidence-list">${(node.evidence || []).map((item, i) => `
-          <button type="button" class="choice-btn evidence-item" data-evidence="${i}">
-            <strong>${escapeHtml(item.label)}</strong><span>${escapeHtml(item.detail)}</span>
-          </button>`).join("")}</div>
-      </section>`;
-    els.minigameBox.querySelectorAll("[data-evidence]").forEach((button) => {
-      button.addEventListener("click", () => {
-        if (state.node !== nodeId) return;
+    activeMinigameDestroy = window.SLXChapter2Games.mountConfrontation(els.minigameBox, node, {
+      progress: state.chapter2_progress[nodeId],
+      misses: state.confrontation_misses[nodeId] || 0,
+      onChange(progress, misses) {
+        if (session !== minigameSession || state.node !== nodeId) return;
+        state.chapter2_progress[nodeId] = clone(progress);
+        state.confrontation_misses[nodeId] = misses;
+        saveProgress();
+      },
+      onResolve(accepted, evidence) {
+        if (session !== minigameSession || state.node !== nodeId) return;
         pushSnapshot();
-        const evidence = node.evidence[Number(button.dataset.evidence)].id;
-        if ([node.correct_evidence, ...(node.acceptable_evidence || [])].includes(evidence)) {
-          applyEffects(node.success_effects, `${nodeId}:success`);
-          state.confrontation_misses[nodeId] = 0;
-          gotoNode(node.success_next, false);
-        } else {
-          state.confrontation_misses[nodeId] = misses + 1;
-          if (misses + 1 >= 3) {
-            state.confrontation_misses[nodeId] = 0;
-            gotoNode(node.fail_next, false);
-          } else {
-            saveProgress();
-            renderConfrontation(node);
-          }
-        }
-      });
+        state.choices[nodeId] = evidence;
+        state.confrontation_misses[nodeId] = 0;
+        delete state.chapter2_progress[nodeId];
+        if (accepted) applyEffects(node.success_effects, `${nodeId}:success`);
+        gotoNode(accepted ? node.success_next : node.fail_next, false);
+      },
     });
   }
 
@@ -841,7 +828,7 @@
      ===================================================== */
   async function init() {
     const chapters = await Promise.all(["chapter1", "chapter2"].map(async (chapter) => {
-      const resp = await fetch(`data/${chapter}.json?v=chapter2-portraits-20261212`);
+      const resp = await fetch(`data/${chapter}.json?v=chapter2-shared-20261213`);
       if (!resp.ok) throw new Error(`Chapter data could not load (${resp.status})`);
       return resp.json();
     }));

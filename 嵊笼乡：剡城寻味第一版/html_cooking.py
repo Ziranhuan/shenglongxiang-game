@@ -85,20 +85,26 @@ def build_html_cooking_class(NativeCooking):
             self.html_queue = queue.Queue()
             base = Path(__file__).resolve().parent
             project = base.parent
-            scene = project / HTML_SCENES[self.step]
+            scene = project / ('docs/chapter2-minigames.js' if getattr(self, 'chapter2', False) else HTML_SCENES[self.step])
             if not scene.is_file():
                 raise FileNotFoundError('找不到小游戏文件：' + str(scene))
-            host_metrics = {key: copy.deepcopy(self.metrics.get(key, {}))
-                            for key in ('knead', 'filling', 'wrapper', 'pleat', 'steam')}
-            host_metrics[self.step] = copy.deepcopy(self.html_raw)
             payload = {'step': self.step, 'project': str(project),
                        'parent': self.html_frame.winfo_id(),
                        'width': self.html_frame.winfo_width(),
-                       'height': self.html_frame.winfo_height(),
-                       'craftBonus': self.craft_bonus,
-                       'metrics': host_metrics,
-                       'stepLabel': self.SPECS[self.step][0],
-                       'resultButton': self.RESULT_BUTTON}
+                       'height': self.html_frame.winfo_height()}
+            if getattr(self, 'chapter2', False):
+                from engine import IngredientMatchMiniGame
+                payload.update(chapter2=True, node=self.node,
+                               progress=copy.deepcopy(self.progress),
+                               misses=self.app.state.get('confrontation_misses', {}).get(self.node_id, 0),
+                               data={'ingredients': IngredientMatchMiniGame.INGREDIENTS,
+                                     'ingredient_rounds': IngredientMatchMiniGame.STAGE_PAIRS})
+            else:
+                host_metrics = {key: copy.deepcopy(self.metrics.get(key, {}))
+                                for key in ('knead', 'filling', 'wrapper', 'pleat', 'steam')}
+                host_metrics[self.step] = copy.deepcopy(self.html_raw)
+                payload.update(craftBonus=self.craft_bonus, metrics=host_metrics,
+                               stepLabel=self.SPECS[self.step][0], resultButton=self.RESULT_BUTTON)
             env = os.environ.copy()
             env['PYTHONIOENCODING'] = 'utf-8'
             self.html_process = subprocess.Popen(
@@ -141,13 +147,20 @@ def build_html_cooking_class(NativeCooking):
                 if kind == 'ready':
                     self.html_ready = True
                 elif kind == 'snapshot' and not self.html_completed:
-                    self.html_raw = merge_material(self.metrics, self.step, data)
+                    if getattr(self, 'chapter2', False):
+                        self.progress = copy.deepcopy(data.get('progress', {}))
+                        if self.node.get('type') == 'confrontation':
+                            self.app.state.setdefault('confrontation_misses', {})[self.node_id] = int(data.get('misses', 0))
+                    else:
+                        self.html_raw = merge_material(self.metrics, self.step, data)
                     self._persist()
                     if time.monotonic() - self.html_last_save >= 5:
                         self.app.autosave()
                         self.html_last_save = time.monotonic()
                 elif kind == 'complete':
                     self._complete_html(data)
+                    if getattr(self, 'chapter2', False):
+                        return
                 elif kind == 'continue' and self.html_completed:
                     self.continue_story()
                     return
@@ -264,3 +277,104 @@ def build_html_cooking_class(NativeCooking):
             self.app.draw_button(650, 450, 240, 50, '返回主菜单', self.app.show_main_menu)
 
     return HtmlCookingStepMiniGame
+
+
+def build_html_chapter2_class(NativeGame):
+    """Share the Chapter 1 WebView transport; all Chapter 2 content lives in docs/."""
+    Transport = build_html_cooking_class(NativeGame)
+
+    class HtmlChapter2Game(NativeGame):
+        chapter2 = True
+        _launch_html = Transport._launch_html
+        _poll_html = Transport._poll_html
+        _send_html = Transport._send_html
+
+        def __init__(self, app, node):
+            super().__init__(app, node)
+            self.node_id = app.current_node_id
+            self.step = node.get('gameplay', 'confrontation')
+            self.progress.update(copy.deepcopy(app.state.setdefault('chapter2_progress', {}).get(self.node_id, {})))
+            self.html_enabled = os.environ.get('SLX_DISABLE_WEBVIEW2', '').lower() not in ('1', 'true', 'yes')
+            self.html_frame = self.html_process = self.html_job = None
+            self.html_queue = queue.Queue()
+            self.html_ready = self.html_completed = False
+            self.html_last_save = time.monotonic()
+            self.active = False
+
+        def start(self):
+            if not self.html_enabled:
+                return super().start()
+            self.app.mode = 'minigame'
+            self.app.cancel_jobs()
+            self.app.clear_canvas()
+            self.active = True
+            self.html_frame = tk.Frame(self.app.canvas, background='#1f2421')
+            self.html_frame.place(x=0, y=0, relwidth=1, relheight=1)
+            tk.Label(self.html_frame, text='正在铺好外公的案台…', bg='#1f2421', fg='#f3ebd8', font=self.app.font(18)).pack(expand=True)
+            self.html_frame.update_idletasks()
+            try:
+                self._launch_html()
+            except (OSError, ValueError) as exc:
+                self._html_error(str(exc))
+
+        def _persist(self):
+            if self.app.current_node_id != self.node_id:
+                return
+            self.app.state.setdefault('chapter2_progress', {})[self.node_id] = copy.deepcopy(self.progress)
+            # GameApp.autosave historically only saves in story mode.
+            self.app.state['node'] = self.node_id
+            self.app.save_manager.save('auto', self.app.state)
+
+        def _complete_html(self, data):
+            if self.html_completed:
+                return
+            if self.node['type'] == 'confrontation':
+                evidence = data.get('evidence')
+                if evidence not in [item['id'] for item in self.node.get('evidence', [])]:
+                    return
+                self.html_completed = True
+                self.stop()
+                self.app.mini_game = None
+                self.app.mode = 'story'
+                # UI counts every wrong attempt. The native resolver applies the final one.
+                accepted = evidence in [self.node.get('correct_evidence')] + self.node.get('acceptable_evidence', [])
+                self.app.state.setdefault('confrontation_misses', {})[self.node_id] = 0 if accepted else 2
+                self.app.state.setdefault('chapter2_progress', {}).pop(self.node_id, None)
+                self.app.present_evidence(self.node, evidence)
+                return
+            quality = data.get('quality')
+            if quality not in ('惊艳', '合格', '普通'):
+                return
+            self.html_completed = True
+            self.stop()
+            self.app.mini_game = None
+            average = {'惊艳': 3., '合格': 2., '普通': 1.}[quality]
+            self.app.apply_minigame_result(self.node, quality, average, [average] * 3, replay=self.replay)
+            self.app.goto(self.node.get('quality_routes', {}).get(quality, {}).get('next', self.node.get('next')))
+            self.app.autosave()
+
+        def stop(self):
+            if self.html_enabled:
+                Transport.stop(self)
+            else:
+                super().stop()
+
+        def action(self, _event=None):
+            if not self.html_enabled:
+                return super().action(_event)
+
+        def render_stage(self):
+            if not self.html_enabled:
+                return super().render_stage()
+            if self.html_frame:
+                self.html_frame.lift()
+
+        def _html_error(self, message):
+            print('[Chapter 2 native fallback] ' + message, file=sys.stderr)
+            self.stop()
+            self.html_enabled = False
+            # Reconstruct the native scene from the most recent shared save.
+            NativeGame.__init__(self, self.app, self.node)
+            super().start()
+
+    return HtmlChapter2Game

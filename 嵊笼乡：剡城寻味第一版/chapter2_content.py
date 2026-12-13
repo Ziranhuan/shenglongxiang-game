@@ -1534,7 +1534,7 @@ STORY = {
         "bg": "shop_interior",
         "brightness": 0.58,
         "difficulty": "easy",
-        "gameplay": "note_sort",
+        "gameplay": "steamer_rubbing",
         "order_key": "chapter2_steamer_rubbing",
         "order_label": "蒸笼盖 · 铅笔拓印",
         "game_config": {

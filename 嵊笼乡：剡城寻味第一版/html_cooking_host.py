@@ -21,6 +21,20 @@ def emit(kind, data=None):
 
 
 def make_page(project, config):
+    if config.get('chapter2'):
+        payload = json.dumps(config, ensure_ascii=True).replace('<', '\\u003c')
+        return ('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width,initial-scale=1">'
+                '<link rel="stylesheet" href="/docs/chapter2-minigames.css">'
+                '<style>*{box-sizing:border-box}body{margin:0;background:#1f2421;color:#f3ebd8;'
+                'font-family:Microsoft YaHei,sans-serif}main{max-width:900px;margin:auto;padding:18px 20px}'
+                'nav{display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-size:13px;'
+                'color:#d1a44e}nav button{min-height:48px;background:none;border:0;color:#f3ebd8;padding:0 14px}'
+                '@media(max-width:600px){main{padding:12px}}</style></head><body>'
+                '<nav><span>第二章 · 会打招呼的包子</span><button id="desktop-menu">返回主菜单</button></nav>'
+                '<main id="chapter2-host"></main><script src="/docs/chapter2-minigames.js"></script>'
+                '<script>window.desktopCraftConfig=' + payload + ';</script>'
+                '<script src="/docs/chapter2-desktop.js"></script></body></html>')
     source = (project / SCENES[config['step']]).read_text(encoding='utf-8')
     bootstrap = (Path(__file__).parent / 'html_cooking_bridge.js').read_text(encoding='utf-8')
     payload = json.dumps(config, ensure_ascii=True).replace('<', '\\u003c')
@@ -39,9 +53,10 @@ def main():
             path = self.path.split('?', 1)[0]
             if path == '/':
                 content, content_type = page, 'text/html; charset=utf-8'
-            elif path in ('/docs/filling-minigame.js', '/docs/knead-minigame.js'):
+            elif path in ('/docs/filling-minigame.js', '/docs/knead-minigame.js',
+                          '/docs/chapter2-minigames.js', '/docs/chapter2-minigames.css', '/docs/chapter2-desktop.js'):
                 content = (project / path.lstrip('/')).read_bytes()
-                content_type = 'text/javascript; charset=utf-8'
+                content_type = ('text/css' if path.endswith('.css') else 'text/javascript') + '; charset=utf-8'
             else:
                 self.send_error(404)
                 return

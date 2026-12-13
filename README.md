@@ -46,6 +46,10 @@
 
 ## 本地运行网页试玩
 
+第二章三处交互现由网页与 PC 实机共用 `docs/chapter2-minigames.js` 和 `docs/chapter2-minigames.css`：七味插画翻牌与收集拼图、两步亮证与破绽演出、连续石墨笔触拓印。所有新增插画和声音均在本地生成。桌面需保留完整仓库目录，`html_cooking_host.py` 会直接读取这些文件；修改后两端同时生效。
+
+第二章进度保存在原存档的 `chapter2_progress[nodeId]`，对质失误保存在 `confrontation_misses[nodeId]`。网页刷新、桌面返回菜单后继续均可恢复。无 WebView2 时自动进入可完整通关的 Tkinter 玩法；设置 `SLX_DISABLE_WEBVIEW2=1` 可主动验证降级。拓印节点已规范为 `steamer_rubbing`。操作与验证命令见 [第二章共用交互说明](docs/CHAPTER2-INTERACTIONS.md)。
+
 在项目根目录启动静态服务器：
 
 ```bash

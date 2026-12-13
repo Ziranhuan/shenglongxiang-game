@@ -53,6 +53,7 @@ DEFAULT_STATE: Dict[str, Any] = {
     "flags": [],
     "choices": {},
     "confrontation_misses": {},
+    "chapter2_progress": {},
     "investigation_resume": {},
     "applied_nodes": [],
     "completed_minigames": [],

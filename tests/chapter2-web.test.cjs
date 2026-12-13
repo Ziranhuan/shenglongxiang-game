@@ -1,8 +1,9 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const http = require('node:http');
 const { chromium } = require('playwright');
-const base = process.env.CHAPTER_TEST_URL || 'http://127.0.0.1:58323/docs/';
+let base = process.env.CHAPTER_TEST_URL;
 const out = path.resolve('.impeccable/review-chapter2');
 fs.mkdirSync(out, { recursive: true });
 const chapter = JSON.parse(fs.readFileSync('docs/data/chapter2.json', 'utf8'));
@@ -16,6 +17,14 @@ for (const [id, node] of Object.entries(chapter.nodes)) {
 }
 
 (async () => {
+  const server = base ? null : http.createServer((req, res) => {
+    const target = path.resolve('.' + decodeURIComponent(req.url.split('?')[0]));
+    const file = fs.existsSync(target) && fs.statSync(target).isDirectory() ? path.join(target, 'index.html') : target;
+    if (!file.startsWith(path.resolve('.') + path.sep) || !fs.existsSync(file)) { res.writeHead(404).end(); return; }
+    res.setHeader('Content-Type', ({ '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.json': 'application/json', '.webp': 'image/webp' })[path.extname(file)] || 'application/octet-stream');
+    fs.createReadStream(file).pipe(res);
+  });
+  if (server) { await new Promise(resolve => server.listen(0, '127.0.0.1', resolve)); base = `http://127.0.0.1:${server.address().port}/docs/`; }
   const browser = await chromium.launch({ headless: true, executablePath: process.env.EDGE_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
   const errors = [], results = [];
   async function info(page) {
@@ -29,6 +38,9 @@ for (const [id, node] of Object.entries(chapter.nodes)) {
     const bounds = await overlay.boundingBox();
     const content = await overlay.locator(':scope > div').boundingBox();
     assert(content.y >= bounds.y, `overlay heading clipped: ${name}`);
+    for (const size of await page.locator('.c2-host button:visible').evaluateAll(buttons => buttons.map(b => { const r = b.getBoundingClientRect(); return { label: b.textContent.trim(), width: r.width, height: r.height }; }))) {
+      assert(size.width >= 48 && size.height >= 48, `touch target ${name}: ${JSON.stringify(size)}`);
+    }
     await page.screenshot({ path: path.join(out, name + '.jpg'), type: 'jpeg', quality: 65 });
   }
   async function seed(page, state) {
@@ -45,7 +57,7 @@ for (const [id, node] of Object.entries(chapter.nodes)) {
       const { state, node } = await info(page);
       if (node.type !== 'minigame') return;
       const progress = state.chapter2_progress[state.node];
-      if (progress.finished) { await click(page, '.chapter2-actions button'); return; }
+      if (progress.finished) { assert(await page.locator('.c2-puzzle').count()); await click(page, '.chapter2-actions button'); return; }
       if (!captured) { await saveShot(page, `matching-${width}`); captured = true; }
       if (progress.round === 0 && !progress.misses) {
         const different = progress.cards.findIndex(name => name !== progress.cards[0]);
@@ -56,8 +68,14 @@ for (const [id, node] of Object.entries(chapter.nodes)) {
       }
       const names = [...new Set(progress.cards)];
       for (const name of names) {
-        const pair = progress.cards.map((item, index) => item === name ? index : -1).filter(index => index >= 0 && !progress.matched.includes(index));
-        for (const index of pair) await click(page, `[data-card="${index}"]`);
+        const current = (await info(page)).state.chapter2_progress[state.node];
+        const pair = current.cards.map((item, index) => item === name ? index : -1).filter(index => index >= 0 && !current.matched.includes(index));
+        const previousStory = await page.locator('.c2-dialogue').textContent();
+        for (let n = 0; n < pair.length; n++) {
+          await click(page, `[data-card="${pair[n]}"]`);
+          if (n === 0) assert.equal(await page.locator('.c2-dialogue').textContent(), previousStory, 'first flip preserves the previous story');
+        }
+        assert((await page.locator('.c2-dialogue').textContent()).includes(chapter.ingredients[name]));
       }
       if (progress.round === 0) {
         // Reload after collecting a round: pairs and the shuffled deck survive.
@@ -72,14 +90,25 @@ for (const [id, node] of Object.entries(chapter.nodes)) {
   }
   async function playRubbing(page, width, touch) {
     await click(page, '.chapter2-actions button');
+    const canvas = page.locator('.rubbing-canvas');
+    await canvas.scrollIntoViewIfNeeded();
+    const rect = await canvas.boundingBox();
+    await page.mouse.move(rect.x + rect.width * .1, rect.y + rect.height * .25);
+    await page.mouse.down();
+    await page.mouse.move(rect.x + rect.width * .75, rect.y + rect.height * .35, { steps: 24 });
+    await page.mouse.up();
+    const midway = (await info(page)).state.chapter2_progress.z2_hide_game;
+    assert(midway.ink.some(Boolean) && midway.ink.some(v => v === 0), 'continuous partial graphite coverage');
+    assert(Number(await canvas.getAttribute('data-brush-samples')) > 60, 'high density brush samples');
+    await page.reload(); await click(page, '#btn-play-resume');
+    assert.deepEqual((await info(page)).state.chapter2_progress.z2_hide_game.ink, midway.ink, 'exact graphite restoration');
+    if (width === 960) { await canvas.focus(); await page.keyboard.press('Space'); }
     if (touch) {
-      const rect = await page.locator('.rubbing-canvas').boundingBox();
-      for (let y = 0; y < 3; y++) for (let x = 0; x < 5; x++) {
-        await page.touchscreen.tap(rect.x + rect.width * (x + .5) / 5, rect.y + rect.height * (y + .5) / 3);
-      }
-    } else {
-      for (let i = 0; i < 15; i++) await page.getByRole('button', { name: '轻涂一笔', exact: true }).click();
+      await canvas.scrollIntoViewIfNeeded(); const r = await canvas.boundingBox();
+      await page.touchscreen.tap(r.x + r.width * .7, r.y + r.height * .7);
     }
+    for (let i = 0; i < 15 && (await info(page)).state.chapter2_progress.z2_hide_game.rubbed.length < 15; i++) await page.getByRole('button', { name: '轻涂一笔', exact: true }).click();
+    await page.waitForFunction(() => SLXChapter.getState().chapter2_progress.z2_hide_game.rubbed.length === 15);
     assert.equal((await info(page)).state.chapter2_progress.z2_hide_game.rubbed.length, 15);
     const inscription = await page.locator('.rubbing-canvas').getAttribute('data-inscription');
     assert(chapter.nodes.z2_hide_game.game_config.result_lines['惊艳'].includes(inscription));
@@ -91,12 +120,14 @@ for (const [id, node] of Object.entries(chapter.nodes)) {
     await click(page, '#btn-play-resume');
     assert.equal((await info(page)).state.chapter2_progress.z2_hide_game.rubbed.length, 15);
     await page.getByRole('button', { name: '铅印好了，准备揭纸', exact: true }).click();
-    await click(page, '.chapter2-actions button');
-    await click(page, '.chapter2-actions button');
+    await page.getByRole('button', { name: '揭纸，读外公的字', exact: true }).click();
+    await page.locator('.c2-inscription').waitFor();
+    assert((await page.locator('.c2-inscription').textContent()).includes(inscription), 'complete inscription is readable and accessible');
+    await page.getByRole('button', { name: chapter.nodes.z2_hide_game.game_config.button, exact: true }).click();
   }
   try {
-    for (const width of [1280, 390]) {
-      const page = await browser.newPage({ viewport: { width, height: 950 }, hasTouch: width === 390, isMobile: width === 390 });
+    for (const width of [1280, 960, 390]) {
+      const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : width === 960 ? 540 : 720 }, hasTouch: width === 390, isMobile: width === 390, reducedMotion: width === 960 ? 'reduce' : 'no-preference' });
       page.on('pageerror', error => errors.push(error.message));
       page.on('response', response => { if (response.status() >= 400 && response.url().startsWith(base)) errors.push(`${response.status()} ${response.url()}`); });
       await page.goto(base);
@@ -124,7 +155,16 @@ for (const [id, node] of Object.entries(chapter.nodes)) {
           await saveShot(page, `confrontation-${width}`);
           if (!retried) {
             const wrong = node.evidence.findIndex(item => ![node.correct_evidence, ...(node.acceptable_evidence || [])].includes(item.id));
-            for (let n = 0; n < 3; n++) await click(page, `[data-evidence="${wrong}"]`);
+            for (let n = 0; n < 3; n++) {
+              await click(page, `[data-evidence="${wrong}"]`);
+              assert.equal((await info(page)).state.node, state.node, 'preview never submits');
+              await click(page, '[data-present]');
+              if (n === 0) {
+                await page.reload(); await click(page, '#btn-play-resume');
+                assert.equal((await info(page)).state.confrontation_misses[state.node], 1);
+                assert.equal(await page.locator('.is-tried').count(), 1);
+              }
+            }
             assert.equal((await info(page)).state.node, node.fail_next);
             await advanceLine(page);
             assert.equal((await info(page)).state.node, state.node);
@@ -132,6 +172,9 @@ for (const [id, node] of Object.entries(chapter.nodes)) {
           }
           const accepted = width === 390 && node.acceptable_evidence ? node.acceptable_evidence[1] : node.correct_evidence;
           await click(page, `[data-evidence="${node.evidence.findIndex(item => item.id === accepted)}"]`);
+          if (width === 960) await page.keyboard.press('Enter');
+          else await click(page, '[data-present]');
+          await page.waitForFunction(id => SLXChapter.getState().node !== id, state.node);
         } else throw new Error(`Unhandled ${state.node}: ${node.type}`);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `overflow ${width} ${state.node}`);
       }
@@ -168,5 +211,5 @@ for (const [id, node] of Object.entries(chapter.nodes)) {
     assert.deepEqual(errors, []);
     fs.writeFileSync(path.join(out, 'results.json'), JSON.stringify({ passed: true, results, errors }, null, 2));
     console.log(JSON.stringify({ passed: true, routes: results.map(row => ({ width: row.width, nodes: row.visited.length })), errors }));
-  } finally { await browser.close(); }
+  } finally { await browser.close(); server?.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
