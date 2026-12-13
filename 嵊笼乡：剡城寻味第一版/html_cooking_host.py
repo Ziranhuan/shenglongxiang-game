@@ -11,7 +11,8 @@ import sys
 import threading
 
 SCENES = {'knead': '和面试玩.html', 'filling': '调馅试玩.html',
-          'wrapper': '制皮试玩.html', 'pleat': '收褶试玩-视觉重做.html'}
+          'wrapper': '制皮试玩.html', 'pleat': '收褶试玩-视觉重做.html',
+          'steam': '蒸制试玩.html'}
 _output_lock = threading.Lock()
 
 

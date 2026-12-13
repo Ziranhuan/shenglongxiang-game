@@ -26,6 +26,42 @@ HtmlCooking = build_html_cooking_class(BaseCooking)
 
 
 class HtmlCookingContractTests(unittest.TestCase):
+    def test_steam_keeps_runtime_materials_and_frozen_basket(self):
+        metrics = fresh_metrics()
+        metrics['hero']['wrapperHoles'] = [{'angle': .7, 'size': .08, 'patched': True}]
+        metrics['events'] = [{'step': 'wrapper', 'type': 'patch', 'corrected': True}]
+        raw = {'version': 3, 'step': 'steam', 'steamWarmRatio': .9,
+               'steamLowSeconds': .2, 'steamActiveSeconds': 16,
+               'steamHeatStress': .4, 'hotDose': 1.2,
+               'steam': {'steamWarmRatio': .9},
+               'steamRuntime': {'version': 3, 'state': {'D': .6}},
+               'basketState': {'v': 3, 'buns': [{'collapsed': False}] * 6},
+               'events': [{'step': 'wrapper', 'type': 'patch'},
+                          {'step': 'steam', 'type': 'heatAdjusted'}]}
+        merge_material(metrics, 'steam', raw)
+        self.assertEqual(metrics['steam']['steamRuntime']['state']['D'], .6)
+        self.assertEqual(metrics['batch']['steamActiveSeconds'], 16)
+        self.assertEqual(metrics['batch']['hotDose'], 1.2)
+        self.assertTrue(metrics['hero']['wrapperHoles'][0]['patched'])
+        self.assertEqual([e['step'] for e in metrics['events']], ['wrapper', 'steam'])
+        raw['basketState']['buns'][0]['collapsed'] = True
+        self.assertFalse(metrics['basketState']['buns'][0]['collapsed'])
+
+    def test_steam_derived_buns_preserve_new_frozen_formula(self):
+        from chapter1_cooking import derive_buns
+        metrics = fresh_metrics()
+        metrics['basketState'] = {'v': 3, 'buns': [
+            {'collapsed': i < 2, 'collapseAmount': .7 if i < 2 else 0,
+             'lowRatio': .5, 'risk': .9, 'heightScale': .6439}
+            for i in range(6)], 'fillingColor': '#654330', 'fillingLoose': .2,
+            'freeLiquid': .8, 'wrapperBroken': True, 'pleatMissingCount': 2}
+        buns = derive_buns(metrics)
+        self.assertEqual(sum(b['collapsed'] for b in buns), 2)
+        self.assertEqual(buns[0]['collapseAmount'], .7)
+        self.assertEqual(buns[0]['fillingColor'], '#654330')
+        self.assertTrue(buns[0]['wrapperBroken'])
+        self.assertFalse(buns[1]['wrapperBroken'])
+
     def test_pleating_preserves_the_actual_wrapper_damage(self):
         metrics = fresh_metrics()
         edge = [.15] + [.53] * 7

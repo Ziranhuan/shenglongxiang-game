@@ -36,6 +36,7 @@
   }
 
   function buildBasketState(metrics={}) {
+    if(window.mountSteamMinigame?.buildBasketState)return window.mountSteamMinigame.buildBasketState(metrics);
     const k=metrics.knead||{},f=metrics.filling||{},w=metrics.wrapper||{},p=metrics.pleat||{},s=metrics.steam||{};
     const b={doughBalance:clamp(k.doughBalance??k.balance??0,-1,1),doughSmooth:clamp(k.doughSmooth??k.smooth??.75),soyDose:clamp(f.soyDose??(f.salty?.9:.5),0,1.2),wineDose:clamp(f.wineDose??.5,0,1.2),fillingBind:clamp(f.fillingBind??.85),steamWarmRatio:clamp(s.steamWarmRatio??s.warmRatio??.7),steamLowSeconds:Math.max(0,s.steamLowSeconds??0),steamHeatStress:clamp(s.steamHeatStress??(s.collapsedCount?.8:0))};
     const h={wrapperEdge:Array.isArray(w.wrapperEdge)&&w.wrapperEdge.length===8?w.wrapperEdge.map(v=>clamp(v,.1,1)):[.5,.5,.5,.5,.5,.5,.5,.5],wrapperHoles:copy(w.wrapperHoles||(w.torn?[{angle:1.57,size:.08,patched:false}]:[])),pleatClosed:Array.isArray(p.pleatClosed)&&p.pleatClosed.length===22?p.pleatClosed.slice():Array.from({length:22},(_,i)=>i<(p.leakCount||0)?0:1),pleatEvenness:clamp(p.pleatEvenness??.85),pleatStartAngle:Number.isFinite(p.pleatStartAngle)?p.pleatStartAngle:-Math.PI/2,seal:clamp(p.seal??1)};
@@ -63,22 +64,22 @@
     g.restore();
   }
   function drawBasket(g,x,y,r,metrics,bite=false){const model=metrics.v===2?metrics:buildBasketState(metrics);g.save();g.translate(x,y);oval(g,0,8,r*1.03,r*1.01,'#14201566');oval(g,0,0,r,r,'#ae8753','#d6b47d',r*.045);oval(g,0,0,r*.92,r*.92,'#77613f');g.save();g.beginPath();g.arc(0,0,r*.89,0,TAU);g.clip();for(let i=-12;i<=12;i++){line(g,-r,i*r*.085,r,i*r*.085,'#b4935e',r*.018);line(g,i*r*.085,-r,i*r*.085,r,'#b99f6e88',r*.012);}g.restore();for(let i=0;i<5;i++){const a=-Math.PI/2+i*TAU/5;drawBun(g,Math.cos(a)*r*.57,Math.sin(a)*r*.57,r*.255,model,i+1,i*.27);}drawBun(g,0,r*.03,r*.30,model,0,0,bite);g.restore();return model;}
-  function renderBasketCanvas(canvas,metrics){if(!canvas)return;const size=Math.max(180,Number(canvas.dataset.size)||260);const g=canvasSize(canvas,size,size);if(!g)return;g.clearRect(0,0,size,size);drawBasket(g,size/2,size/2,size*.46,metrics);}
+  function renderBasketCanvas(canvas,metrics){if(window.mountSteamMinigame?.renderBasketCanvas)return window.mountSteamMinigame.renderBasketCanvas(canvas,metrics);if(!canvas)return;const size=Math.max(180,Number(canvas.dataset.size)||260);const g=canvasSize(canvas,size,size);if(!g)return;g.clearRect(0,0,size,size);drawBasket(g,size/2,size/2,size*.46,metrics);}
   function getBasketReview(metrics){const m=buildBasketState(metrics);if(m.buns.some(b=>b.collapsed))return {mood:'think',comment:'有一只塌了点，下次试着把火收小些。'};if(m.pleatMissingCount||m.wrapperBroken)return {mood:'happy',comment:'这里有道缝，下次把皮补好，褶口也捏严些。'};if(m.hero.wrapperHoles.some(h=>h.patched))return {mood:'happy',comment:'补过的那处也没再破，先尝尝。'};if(m.batch.soyDose>.78)return {mood:'talk',comment:'酱油放多了些，下一笼少倒一点。'};if(m.events.some(e=>e.corrected))return {mood:'cheer',comment:'刚才那处已经补救好了，尝尝看吧。'};return {mood:'cheer',comment:'蒸好了，趁热尝尝吧。'};}
 
   const SPECS={knead:['和面','轻重有度，感受面的脾气。'],filling:['调馅','顺着一个方向搅，馅才不会散。'],wrapper:['制皮','中间留骨，边上留路。'],pleat:['收褶','沿边捏褶，最后收紧口。'],steam:['蒸制开笼','火候急不得。']};
   function mount(container,step,options={}) {
     if(!SPECS[step])throw new Error('Unknown cooking step: '+step);
-    if((step==='wrapper'&&typeof window.mountWrapperMinigame==='function')||(step==='knead'&&typeof window.mountKneadMinigame==='function')||(step==='pleat'&&typeof window.mountPleatMinigame==='function')){
+    if((step==='wrapper'&&typeof window.mountWrapperMinigame==='function')||(step==='knead'&&typeof window.mountKneadMinigame==='function')||(step==='pleat'&&typeof window.mountPleatMinigame==='function')||(step==='steam'&&typeof window.mountSteamMinigame==='function')){
       const stage=container.closest('.stage');
       container.classList.add('craft-host');
       container.replaceChildren();
       stage?.classList.add('is-crafting');
-      const factory={knead:window.mountKneadMinigame,wrapper:window.mountWrapperMinigame,pleat:window.mountPleatMinigame}[step];
+      const factory={knead:window.mountKneadMinigame,wrapper:window.mountWrapperMinigame,pleat:window.mountPleatMinigame,steam:window.mountSteamMinigame}[step];
       const instance=factory(container,{
         ...options,
         ...(step==='knead'?{onPetReact:reaction=>options.onPetReact?.(reaction.type==='finish'?'cheer':'happy',reaction.line)}:{}),
-        stepLabel:options.stepLabel||{knead:'第一步 · 和面',wrapper:'第三步 · 制皮',pleat:'第四步 · 收褶'}[step],
+        stepLabel:options.stepLabel||{knead:'第一步 · 和面',wrapper:'第三步 · 制皮',pleat:'第四步 · 收褶',steam:'第五步 · 蒸制开笼'}[step],
         finishDelay:options.finishDelay??650
       });
       instance.setMuted(muted);

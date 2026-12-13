@@ -19,26 +19,32 @@ HTML_SCENES = {
     'filling': '调馅试玩.html',
     'wrapper': '制皮试玩.html',
     'pleat': '收褶试玩-视觉重做.html',
+    'steam': '蒸制试玩.html',
 }
 FIELDS = {
     'knead': ('batch', ('doughBalance', 'doughSmooth')),
     'filling': ('batch', ('soyDose', 'wineDose', 'fillingBind')),
     'wrapper': ('hero', ('wrapperEdge', 'wrapperHoles')),
     'pleat': ('hero', ('pleatClosed', 'pleatEvenness', 'seal')),
+    'steam': ('batch', ('steamWarmRatio', 'steamLowSeconds', 'steamHeatStress', 'steamActiveSeconds', 'hotDose')),
 }
 
 
 def merge_material(metrics, step, result):
     """Each scene owns its fields; pleating must not erase wrapper damage."""
-    raw = copy.deepcopy(result.get(step, result))
+    raw = copy.deepcopy(result if step == 'steam' else result.get(step, result))
     source, names = FIELDS[step]
     for name in names:
         if name in raw:
             metrics[source][name] = copy.deepcopy(raw[name])
     metrics[step] = raw
+    if step == 'steam' and raw.get('basketState', {}).get('v') == 3:
+        metrics['basketState'] = copy.deepcopy(raw['basketState'])
     prior = [e for e in metrics['events'] if e.get('step') != step]
     for event in raw.get('events', []):
         if isinstance(event, dict):
+            if step == 'steam' and event.get('step', step) != step:
+                continue
             event = copy.deepcopy(event)
             event['step'] = step
             event.setdefault('corrected', bool(event.get('resolved', False)))
@@ -103,6 +109,9 @@ def build_html_cooking_class(NativeCooking):
                 host_metrics = {key: copy.deepcopy(self.metrics.get(key, {}))
                                 for key in ('knead', 'filling', 'wrapper', 'pleat', 'steam')}
                 host_metrics[self.step] = copy.deepcopy(self.html_raw)
+                if self.step == 'steam':
+                    host_metrics['batch'] = copy.deepcopy(self.metrics['batch'])
+                    host_metrics['hero'] = copy.deepcopy(self.metrics['hero'])
                 payload.update(craftBonus=self.craft_bonus, metrics=host_metrics,
                                stepLabel=self.SPECS[self.step][0], resultButton=self.RESULT_BUTTON)
             env = os.environ.copy()
@@ -199,8 +208,8 @@ def build_html_cooking_class(NativeCooking):
             self.result_average = {'惊艳': 3., '合格': 2., '普通': 1.}[quality]
             self.scores = [self.result_average] * 3
             self._remember_culture()
-            self._persist()
             self.metrics['buns'] = derive_buns(self.metrics)
+            self._persist()
             self.result_next = self.node.get('quality_routes', {}).get(quality, {}).get('next', self.node.get('next', ''))
             self.app.apply_minigame_result(self.node, quality, self.result_average, self.scores, replay=self.replay)
             self._send_html({'kind': 'result', 'quality': quality})
@@ -221,6 +230,9 @@ def build_html_cooking_class(NativeCooking):
                 'quality': self.result_quality if self.html_completed else '',
             }
             self.app.state['craft_metrics'] = self.metrics
+            if self.step == 'steam' and getattr(self.app, 'save_manager', None):
+                self.app.state['node'] = self.app.current_node_id
+                self.app.save_manager.save('auto', self.app.state)
 
         def render_stage(self):
             if not self.html_enabled:

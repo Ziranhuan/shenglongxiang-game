@@ -48,6 +48,16 @@ def fresh_metrics():
 
 def derive_buns(metrics):
     """Deterministic six-bun rendering inputs; only hero inherits local damage."""
+    basket = metrics.get('basketState') or metrics.get('steam', {}).get('basketState', {})
+    if basket.get('v') == 3 and len(basket.get('buns', [])) == 6:
+        return [{**copy.deepcopy(bun), 'index': index, 'hero': index == 0,
+                 'steamLift': 1 - .12 * bun.get('lowRatio', 0),
+                 'fillingColor': basket['fillingColor'],
+                 'fillingLoose': basket['fillingLoose'],
+                 'freeLiquid': basket['freeLiquid'],
+                 'wrapperBroken': basket['wrapperBroken'] if index == 0 else False,
+                 'pleatMissingCount': basket['pleatMissingCount'] if index == 0 else 0}
+                for index, bun in enumerate(basket['buns'])]
     batch = metrics.get('batch', {})
     hero = metrics.get('hero', {})
     holes = [h for h in hero.get('wrapperHoles', []) if not h.get('patched')]

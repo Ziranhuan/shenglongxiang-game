@@ -162,6 +162,11 @@
     }
     if (typeof activeMinigameDestroy === "function") {
       try {
+        const current = activeMinigameDestroy.getState?.();
+        if (current?.metrics?.step === "steam" && !current.done && completedMinigameSession !== minigameSession - 1) {
+          state.craft_metrics.steam = clone(current.metrics);
+          saveProgress();
+        }
         activeMinigameDestroy();
       } catch (_) {}
       activeMinigameDestroy = null;
@@ -618,6 +623,11 @@
           craftBonus,
           node,
           metrics: state.craft_metrics,
+          onProgress(stepMetrics) {
+            if (step !== "steam" || session !== minigameSession || state.node !== completedNodeId || completedMinigameSession === session) return;
+            state.craft_metrics.steam = clone(stepMetrics);
+            saveProgress();
+          },
           onPetReact(mood, msg) {
             if (mood) setPetMood(mood);
             if (msg) appendPetMsg(msg, "bot");

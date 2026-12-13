@@ -7,6 +7,12 @@
 
 ---
 
+## 第五步蒸制开笼升级（2026-12-13）
+
+第一章网页与 Python 实机现已接入同一版「蒸制开笼」：推拉老灶风门后开始蒸制，温火约 16 秒、弱火最多 18 秒熟透；熟后锁定结果，再揭盖散雾、近看六只、咬开主包，最后收下这一笼。面皮厚薄、破洞与浅补丁、收褶和馅料状态承接前四步，酱油只改变熟馅色泽。网页刷新和桌面重进均可恢复未完成的蒸制。
+
+独立体验为 [蒸制试玩.html](蒸制试玩.html)。网页内核 [docs/steam-minigame.js](docs/steam-minigame.js) 由 `node tools/sync-steam-web.cjs` 从 HTML 同步，入口为 `mountSteamMinigame(container, options)`；提供 `getState / getMetrics / setMuted / restart / destroy`，通过 `onProgress` 保存、`onComplete(quality, metrics)` 完成。桌面沿用现有 WebView2 桥接。验证包括 38 项玩法检查、30 项网页与真实 Tk/WebView2 章节接入检查，以及 Python 材料存档契约测试。
+
 ## 最新实机演示图片（2026-12-12）
 
 已整理 [22 张电脑端新实机图片](docs/assets/screenshots/20261212/README.md)，覆盖第一章五步手作与成品、第二章食材连连看与心灵对质、古镇剧情、蒸笼盖拓印和笼宝问答。全部为 1600 × 900 PNG、每张小于 5 MiB；[推荐上传总览](docs/assets/screenshots/20261212/overview.jpg)标出其中 14 张。
