@@ -69,16 +69,16 @@
   const SPECS={knead:['和面','轻重有度，感受面的脾气。'],filling:['调馅','顺着一个方向搅，馅才不会散。'],wrapper:['制皮','中间留骨，边上留路。'],pleat:['收褶','沿边捏褶，最后收紧口。'],steam:['蒸制开笼','火候急不得。']};
   function mount(container,step,options={}) {
     if(!SPECS[step])throw new Error('Unknown cooking step: '+step);
-    if((step==='wrapper'&&typeof window.mountWrapperMinigame==='function')||(step==='knead'&&typeof window.mountKneadMinigame==='function')){
+    if((step==='wrapper'&&typeof window.mountWrapperMinigame==='function')||(step==='knead'&&typeof window.mountKneadMinigame==='function')||(step==='pleat'&&typeof window.mountPleatMinigame==='function')){
       const stage=container.closest('.stage');
       container.classList.add('craft-host');
       container.replaceChildren();
       stage?.classList.add('is-crafting');
-      const factory=step==='knead'?window.mountKneadMinigame:window.mountWrapperMinigame;
+      const factory={knead:window.mountKneadMinigame,wrapper:window.mountWrapperMinigame,pleat:window.mountPleatMinigame}[step];
       const instance=factory(container,{
         ...options,
         ...(step==='knead'?{onPetReact:reaction=>options.onPetReact?.(reaction.type==='finish'?'cheer':'happy',reaction.line)}:{}),
-        stepLabel:options.stepLabel||(step==='knead'?'第一步 · 和面':'第三步 · 制皮'),
+        stepLabel:options.stepLabel||{knead:'第一步 · 和面',wrapper:'第三步 · 制皮',pleat:'第四步 · 收褶'}[step],
         finishDelay:options.finishDelay??650
       });
       instance.setMuted(muted);

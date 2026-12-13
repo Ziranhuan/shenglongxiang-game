@@ -30,6 +30,8 @@
 
 ## 在线体验（第一、二章网页试玩 + 实机演示）
 
+2026-12-13：第一章收褶已同步网页与 PC 实机。两端使用同一套柔软包肚、渐淡褶纹和涡旋顶心，保留落馅、续捏、补缝、按住封口与 v3 成品参数；补缝按下即反馈，260ms 贴合，提前松手回弹。实机直接读取根目录 `收褶试玩-视觉重做.html`；网页模块由 `node tools/sync-pleat-web.cjs` 从该文件同步。两端剧情交接验证见 `tests/pleat-deployment.test.cjs`。
+
 - **GitHub Pages 在线试玩地址**：  
   https://ziranhuan.github.io/shenglongxiang-game/
 - **GitHub 仓库地址**：  
